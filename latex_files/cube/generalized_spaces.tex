@@ -1,0 +1,3065 @@
+% !TeX program = xelatex
+% 使用 ctexart 文档类，支持现代中文排版
+\documentclass[UTF8, zihao=-4, oneside]{ctexart}
+
+% ===== 导言区 =====
+\usepackage[backend=biber, style=numeric, sorting=nty]{biblatex}
+% style=numeric 使用 [1] 这种数字引用样式
+% 如果喜欢作者-年份样式，可以改为 style=apa 或 style=authoryear
+
+% 使用 filecontents 包在文档中直接创建 .bib 文件
+\usepackage{filecontents}
+
+\begin{filecontents*}{generalized_spaces.bib}
+% === generalized-spaces.bib ===
+% 适用于 biblatex/biber 的参考文献数据库
+% 共 107 个条目
+
+@article{maietti:modular-correspondence,
+  author = {M. Maietti},
+  title = {Modular correspondence between dependent type theories and categories including pretopoi and topoi},
+  journal = {Math. Structures Comp. Sci.},
+  volume = {15},
+  number = {6},
+  pages = {1089--1149},
+  year = {2005}
+}
+
+@misc{crosilla:cst-izf,
+  author = {L. Crosilla},
+  title = {Set theory: constructive and intuitionistic {ZF}},
+  howpublished = {In ed. E. Zalta, \emph{The Stanford Encyclopedia of Philosophy}. Metaphysics Research Lab, Stanford University},
+  year = {2015},
+  url = {https://plato.stanford.edu/archives/sum2015/entries/set-theory-constructive/}
+}
+
+@incollection{johnstone:art,
+  author = {P. T. Johnstone},
+  title = {The art of pointless thinking: a student's guide to the category of locales},
+  booktitle = {Category theory at work (Bremen, 1990)},
+  number = {18},
+  series = {Res. Exp. Math.},
+  pages = {85--107},
+  publisher = {Heldermann},
+  year = {1991}
+}
+
+@article{johnstone:point,
+  author = {P. T. Johnstone},
+  title = {The point of pointless topology},
+  journal = {Bull. Amer. Math. Soc.},
+  volume = {8},
+  number = {1},
+  pages = {41--53},
+  year = {1983}
+}
+
+@article{vickers:continuity,
+  author = {S. Vickers},
+  title = {Continuity and geometric logic},
+  journal = {J. Appl. Log.},
+  volume = {12},
+  number = {1},
+  pages = {14--27},
+  year = {2014},
+  url = {https://www.cs.bham.ac.uk/~sjv/GeoAspects.pdf}
+}
+
+@incollection{vickers:locales-toposes,
+  author = {S. Vickers},
+  title = {Locales and Toposes as Spaces},
+  booktitle = {Handbook of Spatial Logics},
+  editor = {M. Aiello and I. Pratt-Hartmann and J. van Benthem},
+  pages = {429--496},
+  publisher = {Springer},
+  year = {2007},
+  url = {https://www.cs.bham.ac.uk/~sjv/LocTopSpaces.pdf}
+}
+
+@article{belanger-marquis:pointless,
+  author = {M. Bélanger and J.-P. Marquis},
+  title = {Menger and nöbeling on pointless topology},
+  journal = {Logic Log. Philos.},
+  volume = {22},
+  number = {2},
+  year = {2013}
+}
+
+@book{picado-pultr:frames-and-locales,
+  author = {J. Picado and A. Pultr},
+  title = {Frames and Locales. Topology without points},
+  series = {Front. Math.},
+  publisher = {Birkhäuser},
+  year = {2012}
+}
+
+@article{scott:bpit,
+  author = {D. Scott},
+  title = {Prime ideal theorems for rings, lattices, and boolean algebras},
+  journal = {Bull. Amer. Math. Soc.},
+  volume = {60},
+  number = {4},
+  pages = {390},
+  year = {1954}
+}
+
+@article{banaschewski-harting:lattice-aspects,
+  author = {B. Banaschewski and R. Harting},
+  title = {Lattice aspects of radical ideals and choice principles},
+  journal = {Proc. Lond. Math. Soc.},
+  volume = {s3-50},
+  pages = {385--404},
+  year = {1985}
+}
+
+@misc{savin:minimal-prime-ideals,
+  author = {W. Savin},
+  title = {Minimal prime ideals and the axiom of choice (answer on mathoverflow)},
+  url = {https://mathoverflow.net/a/98734},
+  year = {2012}
+}
+
+@book{johnstone:elephant,
+  author = {P. T. Johnstone},
+  title = {Sketches of an Elephant: A Topos Theory Compendium},
+  publisher = {Oxford University Press},
+  year = {2002}
+}
+
+@article{richman:trivial-rings,
+  author = {F. Richman},
+  title = {Nontrivial uses of trivial rings},
+  journal = {Proc. Amer. Math. Soc.},
+  volume = {103},
+  pages = {1012--1014},
+  year = {1988}
+}
+
+@book{lombardi-quitte:constructive-algebra,
+  author = {H. Lombardi and C. Quitté},
+  title = {Commutative Algebra: Constructive Methods},
+  publisher = {Springer},
+  year = {2015}
+}
+
+@article{leinster:introduction,
+  author = {T. Leinster},
+  title = {An informal introduction to topos theory},
+  journal = {Publications of the nLab},
+  volume = {1},
+  number = {1},
+  year = {2011}
+}
+
+@book{moerdijk-maclane:sheaves-logic,
+  author = {S. Mac Lane and I. Moerdijk},
+  title = {Sheaves in Geometry and Logic: a First Introduction to Topos Theory},
+  series = {Universitext},
+  publisher = {Springer},
+  year = {1992}
+}
+
+@article{sambin:some-points,
+  author = {G. Sambin},
+  title = {Some points in formal topology},
+  journal = {Theoret. Comput. Sci.},
+  volume = {305},
+  pages = {347--408},
+  year = {2003}
+}
+
+@incollection{sambin:ifs,
+  author = {G. Sambin},
+  title = {Intuitionistic formal spaces -- a first communication},
+  booktitle = {Mathematical Logic and its Applications, Proc. Adv. Internat. Summer School Conf., Druzhba, Bulgaria, 1986},
+  editor = {D. Skordev},
+  pages = {187--204},
+  publisher = {Plenum},
+  year = {1987}
+}
+
+@article{schuster:formal-zariski,
+  author = {P. Schuster},
+  title = {Formal Zariski topology: positivity and points},
+  journal = {Ann. Pure Appl. Logic},
+  volume = {137},
+  number = {1},
+  pages = {317--359},
+  year = {2006}
+}
+
+@article{cls:spectral-schemes,
+  author = {T. Coquand and H. Lombardi and P. Schuster},
+  title = {Spectral schemes as ringed lattices},
+  journal = {Ann. Math. Artif. Intell.},
+  volume = {56},
+  pages = {339--360},
+  year = {2009}
+}
+
+@article{cls:projective-spectrum,
+  author = {T. Coquand and H. Lombardi and P. Schuster},
+  title = {The projective spectrum as a distributive lattice},
+  journal = {Cah. Topol. Géom. Différ. Catég.},
+  volume = {48},
+  number = {3},
+  pages = {220--228},
+  year = {2007}
+}
+
+@misc{shulman:stack-semantics,
+  author = {M. Shulman},
+  title = {Stack semantics and the comparison of material and structural set theories},
+  url = {https://arxiv.org/abs/1004.3802},
+  year = {2010}
+}
+
+@book{kock:sdg,
+  author = {A. Kock},
+  title = {Synthetic Differential Geometry},
+  edition = {2},
+  number = {333},
+  series = {London Math. Soc. Lecture Note Ser.},
+  publisher = {Cambridge University Press},
+  year = {2006}
+}
+
+@incollection{hyland:synthetic-domain-theory,
+  author = {J. M. E. Hyland},
+  title = {First steps in synthetic domain theory},
+  booktitle = {Proc. of the International Conference held in Como, Italy, 1990},
+  editor = {A. Carbonia and M. Pedicchio and G. Rosolini},
+  volume = {1488},
+  series = {Lecture Notes in Math.},
+  pages = {131--156},
+  publisher = {Springer},
+  year = {1991}
+}
+
+@incollection{bauer:synthetic-computability-theory,
+  author = {A. Bauer},
+  title = {First steps in synthetic computability theory},
+  booktitle = {Proc. of the 21st Annual Conference on Mathematical Foundations of Programming Semantics},
+  editor = {M. Escardó and A. Jung and M. Mislove},
+  volume = {155},
+  series = {Electron. Notes Theor. Comput. Sci.},
+  pages = {5--31},
+  publisher = {Elsevier B.V.},
+  year = {2006}
+}
+
+@book{mines-richman-ruitenburg:constructive-algebra,
+  author = {R. Mines and F. Richman and W. Ruitenburg},
+  title = {A Course in Constructive Algebra},
+  series = {Universitext},
+  publisher = {Springer},
+  year = {1988}
+}
+
+@book{yengui:constructive-commutative-algebra,
+  author = {I. Yengui},
+  title = {Constructive Commutative Algebra. Projective Modules Over Polynomial Rings and Dynamical Gröbner Bases},
+  series = {Lecture Notes in Math.},
+  publisher = {Springer},
+  year = {2015}
+}
+
+@article{coste-lombardi-roy:dynamical-method,
+  author = {M. Coste and H. Lombardi and M.-F. Roy},
+  title = {Dynamical method in algebra: effective Nullstellensätze},
+  journal = {Ann. Pure Appl. Logic},
+  volume = {111},
+  number = {3},
+  pages = {203--256},
+  year = {2001}
+}
+
+@article{coquand-lombardi:logical-approach,
+  author = {T. Coquand and H. Lombardi},
+  title = {A logical approach to abstract algebra},
+  journal = {Math. Structures Comput. Sci.},
+  volume = {16},
+  number = {5},
+  pages = {885--900},
+  year = {2006}
+}
+
+@article{rinaldi-schuster-wessel:edde,
+  author = {D. Rinaldi and P. Schuster and D. Wessel},
+  title = {Eliminating disjunctions by disjunction elimination},
+  journal = {Indag. Math. (N.S.)},
+  volume = {29},
+  number = {1},
+  pages = {226--259},
+  year = {2018},
+  note = {Virtual Special Issue -- L.E.J. Brouwer, fifty years later}
+}
+
+@incollection{cederquist-coquand:entrel,
+  author = {J. Cederquist and T. Coquand},
+  title = {Entailment relations and distributive lattices},
+  booktitle = {Logic Colloquium '98. Proceedings of the Annual European Summer Meeting of the Association for Symbolic Logic, Prague, Czech Republic, August 9--15, 1998},
+  editor = {S. Buss and P. Hájek and P. Pudlák},
+  volume = {13},
+  series = {Lect. Notes Log.},
+  pages = {127--139},
+  publisher = {A. K. Peters},
+  year = {2000}
+}
+
+@incollection{coquand:site,
+  author = {T. Coquand},
+  title = {A completeness proof for geometrical logic},
+  booktitle = {Logic, Methodology and Philosophy of Science. Proceedings of the Twelfth International Congress},
+  editor = {P. Hájek and L. Valdés-Villanueva and D. Westerståhl},
+  pages = {79--90},
+  publisher = {King's College Publications},
+  year = {2005}
+}
+
+@article{aczel:russell-prawitz,
+  author = {P. Aczel},
+  title = {The Russell--Prawitz modality},
+  journal = {Math. Structures Comput. Sci.},
+  volume = {11},
+  number = {4},
+  pages = {541--554},
+  year = {2001}
+}
+
+@article{maietti:au,
+  author = {M. Maietti},
+  title = {Joyal's arithmetic universes as list-arithmetic pretoposes},
+  journal = {Theory Appl. Categ.},
+  volume = {23},
+  number = {3},
+  pages = {39--83},
+  year = {2010}
+}
+
+@misc{vickers:sketches,
+  author = {S. Vickers},
+  title = {Sketches for arithmetic universes},
+  url = {https://arxiv.org/abs/1608.01559},
+  year = {2016}
+}
+
+@misc{blechschmidt-hutzler:macneille,
+  author = {I. Blechschmidt and M. Hutzler},
+  title = {A constructive Knaster--Tarski proof of the uncountability of the reals},
+  url = {https://arxiv.org/abs/1902.07366},
+  year = {2019}
+}
+
+@book{joyal-tierney:galois-theory,
+  author = {A. Joyal and M. Tierney},
+  title = {An Extension of the Galois Theory of Grothendieck},
+  volume = {309},
+  series = {Mem. Amer. Math. Soc.},
+  publisher = {American Mathematical Society},
+  year = {1984}
+}
+
+@article{simpson:measure,
+  author = {A. Simpson},
+  title = {Measure, randomness and sublocales},
+  journal = {Ann. Pure Appl. Logic},
+  volume = {163},
+  number = {11},
+  pages = {1642--1659},
+  year = {2012}
+}
+
+@misc{bauer:kleene-tree,
+  author = {A. Bauer},
+  title = {König's lemma and the Kleene tree},
+  url = {http://math.andrej.com/wp-content/uploads/2006/05/kleene-tree.pdf},
+  year = {2006}
+}
+
+@incollection{cederquist-negri:heine-borel,
+  author = {J. Cederquist and S. Negri},
+  title = {A constructive proof of the Heine--Borel covering theorem for formal reals},
+  booktitle = {Types for Proofs and Programs},
+  editor = {S. Berardi and M. Coppo},
+  pages = {62--75},
+  publisher = {Springer},
+  year = {1996}
+}
+
+@incollection{vickers:tychonoff,
+  author = {S. Vickers},
+  title = {Some constructive roads to Tychonoff},
+  booktitle = {From Sets and Types to Analysis and Topology: Towards Practicable Foundations for Constructive Mathematics},
+  editor = {L. Crosilla and P. Schuster},
+  pages = {223--238},
+  publisher = {Oxford Univ. Press},
+  year = {2005}
+}
+
+@article{wraith:localic-groups,
+  author = {G. Wraith},
+  title = {Localic groups},
+  journal = {Cah. Topol. Géom. Différ. Catég.},
+  volume = {22},
+  pages = {61--66},
+  year = {1981}
+}
+
+@article{wraith:galois-topos,
+  author = {G. Wraith},
+  title = {Galois theory in a topos},
+  journal = {J. Pure Appl. Algebra},
+  volume = {19},
+  pages = {401--410},
+  year = {1980}
+}
+
+@article{banaschewski-mulvey:gelfand,
+  author = {B. Banaschewski and C. Mulvey},
+  title = {A globalisation of the Gelfand duality theorem},
+  journal = {Ann. Pure Appl. Logic},
+  volume = {137},
+  pages = {62--103},
+  year = {2006}
+}
+
+@article{coquand-spitters:gelfand,
+  author = {T. Coquand and B. Spitters},
+  title = {Constructive Gelfand duality for $C^\star$-algebras},
+  journal = {Math. Proc. Cambridge Philos. Soc.},
+  volume = {147},
+  year = {2009}
+}
+
+@misc{henry:gelfand,
+  author = {S. Henry},
+  title = {Constructive Gelfand duality for non-unital commutative $C^\star$-algebras},
+  url = {https://arxiv.org/abs/1412.2009},
+  year = {2014}
+}
+
+@article{butterfield-hamilton-isham:bohr,
+  author = {J. Butterfield and J. Hamilton and C. Isham},
+  title = {A topos perspective on the kochen--specker theorem, i. quantum states as generalized valuations},
+  journal = {Internat. J. Theoret. Phys.},
+  volume = {37},
+  number = {11},
+  pages = {2669--2733},
+  year = {1998}
+}
+
+@article{heunen-landsman-spitters:bohr,
+  author = {C. Heunen and N. Landsman and B. Spitters},
+  title = {A topos for algebraic quantum theory},
+  journal = {Comm. Math. Phys.},
+  volume = {291},
+  number = {1},
+  pages = {63--110},
+  year = {2009}
+}
+
+@misc{henry:bohr,
+  author = {S. Henry},
+  title = {A geometric bohr topos},
+  url = {https://arxiv.org/abs/1502.01896},
+  year = {2015}
+}
+
+@incollection{fourman-scott:sheaves-and-logic,
+  author = {M. Fourman and D. Scott},
+  title = {Sheaves and logic},
+  booktitle = {Applications of sheaves},
+  editor = {M. Fourman and C. Mulvey and D. Scott},
+  volume = {753},
+  series = {Lecture Notes in Math.},
+  pages = {302--401},
+  publisher = {Springer},
+  year = {1979}
+}
+
+@book{picado-pultr:covariant,
+  author = {J. Picado and A. Pultr},
+  title = {Locales mostly treated in a covariant way},
+  volume = {41},
+  series = {Textos Mat. Sér. B},
+  publisher = {Universidade de Coimbra, Departamento de Matemática},
+  year = {2008}
+}
+
+@incollection{rathjen:barr,
+  author = {M. Rathjen},
+  title = {Remarks on Barr's theorem: proofs in geometric theories},
+  booktitle = {Concepts of Proof in Mathematics, Philosophy, and Computer Science},
+  editor = {D. Probst and P. Schuster},
+  volume = {6},
+  series = {Ontos Math. Log.},
+  pages = {347--374},
+  publisher = {De Gruyter},
+  year = {2016}
+}
+
+@article{lawvere:icm-address,
+  author = {F. Lawvere},
+  title = {Quantifiers and sheaves},
+  journal = {Actes Congrès Intern. Math.},
+  volume = {1},
+  pages = {329--334},
+  year = {1970}
+}
+
+@incollection{tierney:spectrum,
+  author = {M. Tierney},
+  title = {On the spectrum of a ringed topos},
+  booktitle = {Algebra, Topology, and Category Theory. A Collection of Papers in Honor of Samuel Eilenberg},
+  editor = {A. Heller and M. Tierney},
+  pages = {189--210},
+  publisher = {Academic Press},
+  year = {1976}
+}
+
+@incollection{wraith:intuitionistic-algebra,
+  author = {G. Wraith},
+  title = {Intuitionistic algebra: some recent developments in topos theory},
+  booktitle = {Proceedings of the International Congress of Mathematicians (1978, Helsinki)},
+  pages = {331--337},
+  publisher = {Acad. Sci. Fennica, Helsinki},
+  year = {1980}
+}
+
+@book{johnstone:topos-theory,
+  author = {P. T. Johnstone},
+  title = {Topos Theory},
+  volume = {10},
+  series = {L.M.S. Monographs},
+  publisher = {Academic Press},
+  year = {1977}
+}
+
+@misc{henry:question-barr,
+  author = {S. Henry},
+  title = {Barr's theorem and constructivity? (question on MathOverflow)},
+  url = {https://mathoverflow.net/questions/142217/},
+  year = {2013}
+}
+
+@book{goldblatt:topoi,
+  author = {R. Goldblatt},
+  title = {Topoi: The Categorical Analysis of Logic},
+  volume = {98},
+  series = {Stud. Logic Found. Math.},
+  publisher = {Elsevier},
+  year = {1984}
+}
+
+@book{caramello:tst,
+  author = {O. Caramello},
+  title = {Theories, Sites, Toposes: Relating and studying mathematical theories through topos-theoretic `bridges'},
+  publisher = {Oxford University Press},
+  year = {2018}
+}
+
+@article{dyckhoff-negri:geometrisation,
+  author = {R. Dyckhoff and S. Negri},
+  title = {Geometrisation of first-order logic},
+  journal = {Bull. Symbolic Logic},
+  volume = {21},
+  number = {2},
+  pages = {123--163},
+  year = {2015}
+}
+
+@incollection{rathjen-toppel:reduction,
+  author = {M. Rathjen and M. Toppel},
+  title = {On relating theories: Proof-theoretical reduction},
+  booktitle = {Mathesis Universalis, Computability and Proof},
+  editor = {S. Centrone and S. Negri and D. Sarikaya and P. Schuster},
+  volume = {412},
+  series = {Synthese Library},
+  pages = {311--331},
+  publisher = {Springer},
+  year = {2019}
+}
+
+@misc{tarizadeh:flat,
+  author = {A. Tarizadeh},
+  title = {The flat topology and its duality aspects},
+  url = {https://arxiv.org/abs/1503.04299v9},
+  year = {2015}
+}
+
+@article{johnstone:rings-fields-and-spectra,
+  author = {P. T. Johnstone},
+  title = {Rings, fields, and spectra},
+  journal = {J. Algebra},
+  volume = {49},
+  number = {1},
+  pages = {238--260},
+  year = {1977}
+}
+
+@incollection{blechschmidt:custom-tailored,
+  author = {I. Blechschmidt},
+  title = {Exploring mathematical objects from custom-tailored mathematical universes},
+  booktitle = {Philosophy of mathematics. Objects, Structures, and Logics (forthcoming)},
+  editor = {G. Oliveri and S. Boscolo and C. Ternullo},
+  publisher = {Springer},
+  year = {2020},
+  url = {https://rawgit.com/iblech/internal-methods/master/paper-filmat.pdf}
+}
+
+@incollection{mulvey:repr,
+  author = {C. Mulvey},
+  title = {Intuitionistic algebra and representations of rings},
+  booktitle = {Recent Advances in the Representation Theory of Rings and $C^*$-algebras by Continuous Sections},
+  editor = {K. H. Hofmann and J. R. Liukkonen},
+  volume = {148},
+  series = {Mem. Amer. Math. Soc.},
+  pages = {3--57},
+  publisher = {American Mathematical Society},
+  year = {1974}
+}
+
+@misc{caramello:preliminaries,
+  author = {O. Caramello},
+  title = {Topos-theoretic background},
+  url = {https://www.oliviacaramello.com/Unification/ToposTheoreticPreliminariesOliviaCaramello.pdf},
+  year = {2014}
+}
+
+@misc{streicher:ctcl,
+  author = {T. Streicher},
+  title = {Introduction to category theory and categorical logic},
+  url = {https://www.mathematik.tu-darmstadt.de/~streicher/CTCL.pdf},
+  year = {2004}
+}
+
+@book{borceux:handbook3,
+  author = {F. Borceux},
+  title = {Handbook of Categorical Algebra: Volume 3, Sheaf Theory},
+  series = {Encyclopedia Math. Appl.},
+  publisher = {Cambridge University Press},
+  year = {1994}
+}
+
+@misc{shulman:categorical-logic,
+  author = {M. Shulman},
+  title = {Categorical logic from a categorical point of view (draft for AARMS Summer School 2016)},
+  url = {http://mikeshulman.github.io/catlog/catlog.pdf},
+  year = {2016}
+}
+
+@incollection{hyland:effective-topos,
+  author = {M. Hyland},
+  title = {The effective topos},
+  booktitle = {The L. E. J. Brouwer Centenary Symposium},
+  editor = {A. S. Troelstra and D. van Dalen},
+  pages = {165--216},
+  publisher = {North-Holland},
+  year = {1982}
+}
+
+@techreport{phoa:effective,
+  author = {W. Phoa},
+  title = {An introduction to fibrations, topos theory, the effective topos and modest sets},
+  institution = {University of Edinburgh},
+  year = {1992},
+  url = {http://www.lfcs.inf.ed.ac.uk/reports/92/ECS-LFCS-92-208/},
+  note = {ECS-LFCS-92-208}
+}
+
+@misc{bauer:c2c,
+  author = {A. Bauer},
+  title = {Realizability as the connection between computable and constructive mathematics},
+  url = {http://math.andrej.com/asset/data/c2c.pdf},
+  year = {2005}
+}
+
+@book{scedrov:forcing,
+  author = {A. Ščedrov},
+  title = {Forcing and Classifying Topoi},
+  volume = {295},
+  series = {Mem. Amer. Math. Soc.},
+  publisher = {American Mathematical Society},
+  year = {1984}
+}
+
+@article{hamkins-lewis:ittm,
+  author = {J. Hamkins and A. Lewis},
+  title = {Infinite time turing machines},
+  journal = {J. Symbolic Logic},
+  volume = {65},
+  number = {2},
+  pages = {567--604},
+  year = {2000}
+}
+
+@article{bauer:injection,
+  author = {A. Bauer},
+  title = {An injection from the baire space to natural numbers},
+  journal = {Math. Structures Comput. Sci.},
+  volume = {25},
+  number = {7},
+  pages = {1484--1489},
+  year = {2015}
+}
+
+@article{normann-sanders:uncountable,
+  author = {D. Normann and S. Sanders},
+  title = {On the mathematical and foundational significance of the uncountable},
+  journal = {J. Math. Log.},
+  volume = {18},
+  number = {2},
+  year = {2018}
+}
+
+@article{richman:fta,
+  author = {F. Richman},
+  title = {The fundamental theorem of algebra: a constructive development without choice},
+  journal = {Pac. J. Math.},
+  volume = {196},
+  number = {1},
+  pages = {213--230},
+  year = {2000}
+}
+
+@incollection{ruitenburg:roots,
+  author = {W. Ruitenburg},
+  title = {Constructing roots of polynomials over the complex numbers},
+  booktitle = {Computational Aspects of Lie Group Representations and Related Topics, Proc. of the 1990 Computer Algebra Seminar held in Amsterdam},
+  editor = {A. Cohen},
+  volume = {84},
+  series = {CWI Tract},
+  pages = {107--128},
+  publisher = {Centrum voor Wiskunde en Informatica, Amsterdam},
+  year = {1991}
+}
+
+@article{bridges-richman-schuster:wcc,
+  author = {D. Bridges and F. Richman and P. Schuster},
+  title = {A weak countable choice principle},
+  journal = {Proc. Amer. Math. Soc.},
+  volume = {128},
+  number = {9},
+  year = {2000}
+}
+
+@phdthesis{blechschmidt:phd,
+  author = {I. Blechschmidt},
+  title = {Using the internal language of toposes in algebraic geometry},
+  school = {University of Augsburg},
+  year = {2017},
+  url = {https://rawgit.com/iblech/internal-methods/master/notes.pdf}
+}
+
+@article{richman:noetherian,
+  author = {F. Richman},
+  title = {The ascending tree condition: constructive algebra without choice},
+  journal = {Comm. Algebra},
+  volume = {31},
+  number = {4},
+  pages = {1993--2002},
+  year = {2003}
+}
+
+@article{perdry:noetherian,
+  author = {H. Perdry},
+  title = {Strongly noetherian rings and constructive ideal theory},
+  journal = {J. Symbolic Comput.},
+  volume = {37},
+  number = {4},
+  pages = {511--535},
+  year = {2004}
+}
+
+@article{perdry:lazy,
+  author = {H. Perdry},
+  title = {Lazy bases: a minimalist constructive theory of Noetherian rings},
+  journal = {MLQ Math. Log. Q.},
+  volume = {54},
+  number = {1},
+  pages = {70--82},
+  year = {2008}
+}
+
+@article{perdry-schuster:noetherian,
+  author = {H. Perdry and P. Schuster},
+  title = {Noetherian orders},
+  journal = {Math. Structures in Comput. Sci.},
+  volume = {21},
+  number = {1},
+  pages = {111--124},
+  year = {2011}
+}
+
+@phdthesis{tennenbaum:hilbert,
+  author = {J. Tennenbaum},
+  title = {A constructive version of Hilbert's basis theorem},
+  school = {University of California},
+  year = {1973}
+}
+
+@article{kraus-escardo-coquand-altenkirch:anonymous,
+  author = {N. Kraus and M. Escardó and T. Coquand and T. Altenkirch},
+  title = {Notions of anonymous existence in Martin--Löf type theory},
+  journal = {Log. Methods Comput. Sci.},
+  volume = {13},
+  number = {1},
+  year = {2017}
+}
+
+@book{atiyah-macdonald:commutative-algebra,
+  author = {M. Atiyah and I. Macdonald},
+  title = {Introduction to Commutative Algebra},
+  publisher = {Addison--Wesley},
+  year = {1969}
+}
+
+@article{palmgren-vickers:partial-horn,
+  author = {E. Palmgren and S. Vickers},
+  title = {Partial horn logic and cartesian categories},
+  journal = {Ann. Pure Appl. Logic},
+  volume = {145},
+  number = {3},
+  pages = {314--353},
+  year = {2007}
+}
+
+@incollection{coste:sheaf-representation,
+  author = {M. Coste},
+  title = {Localisation, spectra and sheaf representation},
+  booktitle = {Applications of sheaves},
+  editor = {M. Fourman and C. Mulvey and D. Scott},
+  volume = {753},
+  series = {Lecture Notes in Math.},
+  pages = {212--238},
+  publisher = {Springer},
+  year = {1979}
+}
+
+@article{cole:spectra,
+  author = {J. Cole},
+  title = {The bicategory of topoi and spectra},
+  journal = {Repr. Theory Appl. Categ.},
+  volume = {25},
+  pages = {1--16},
+  year = {2016}
+}
+
+@incollection{crosilla:predicativity,
+  author = {L. Crosilla},
+  title = {Exploring predicativity},
+  booktitle = {Proof and Computation},
+  editor = {K. Mainzer and P. Schuster and H. Schwichtenberg},
+  pages = {83--108},
+  publisher = {World Scientific},
+  year = {2018}
+}
+
+@misc{aczel-rathjen:cst,
+  author = {P. Aczel and M. Rathjen},
+  title = {Constructive set theory (book draft)},
+  url = {https://www1.maths.leeds.ac.uk/~rathjen/book.pdf},
+  year = {2010}
+}
+
+@article{ega-4-2,
+  author = {J. Dieudonné and A. Grothendieck},
+  title = {Éléments de géométrie algébrique: IV. Étude locale des schémas et des morphismes de schémas, Seconde partie},
+  journal = {Publ. Math. Inst. Hautes Études Sci.},
+  volume = {24},
+  year = {1965}
+}
+
+@book{matsumura:commutative-ring-theory,
+  author = {H. Matsumura},
+  title = {Commutative Ring Theory},
+  volume = {8},
+  series = {Cambridge Stud. Adv. Math.},
+  publisher = {Cambridge University Press},
+  year = {1987}
+}
+
+@book{eisenbud:commutative-algebra,
+  author = {D. Eisenbud},
+  title = {Commutative Algebra with a View Toward Algebraic Geometry},
+  volume = {150},
+  series = {Grad. Texts in Math.},
+  publisher = {Springer},
+  year = {1995}
+}
+
+@misc{staats:generic-freeness,
+  author = {C. Staats},
+  title = {Elementary proof of generic freeness},
+  url = {https://math.uchicago.edu/~cstaats/Charles_Staats_III/Notes_and_papers_files/generic_freeness.pdf},
+  year = {2011}
+}
+
+@misc{stacks-project,
+  author = {{The Stacks Project Authors}},
+  title = {Stacks Project},
+  url = {https://stacks.math.columbia.edu/}
+}
+
+@misc{blechschmidt:generic-freeness,
+  author = {I. Blechschmidt},
+  title = {An elementary and constructive proof of Grothendieck's generic freeness lemma},
+  url = {https://arxiv.org/abs/1807.01231},
+  year = {2018}
+}
+
+@article{blocki:mccoy,
+  author = {Z. Błocki},
+  title = {An elementary proof of the McCoy theorem},
+  journal = {Univ. Iagel. Acta Math.},
+  volume = {30},
+  pages = {215--218},
+  year = {1993}
+}
+
+@book{lam:exercises,
+  author = {T. Lam},
+  title = {Exercises in Modules and Rings},
+  series = {Problem Books in Math.},
+  publisher = {Springer},
+  year = {2007}
+}
+
+@book{bourbaki:alg,
+  author = {N. Bourbaki},
+  title = {Algebra I, Chapters 1--3},
+  publisher = {Addison-Wesley},
+  year = {1973}
+}
+
+@article{coquand-quitte:constructive-finite-free-resolutions,
+  author = {T. Coquand and C. Quitté},
+  title = {Constructive finite free resolutions},
+  journal = {Manuscripta Math.},
+  volume = {137},
+  pages = {331--345},
+  year = {2012}
+}
+
+@misc{coquand:local-rings,
+  author = {T. Coquand},
+  title = {A remark about the theory of local rings},
+  url = {http://www.cse.chalmers.se/~coquand/local.pdf},
+  year = {2008}
+}
+
+@article{coquand-ducos-lombardi-quitte:krull-integral,
+  author = {T. Coquand and L. Ducos and H. Lombardi and C. Quitté},
+  title = {Constructive Krull dimension I: integral extensions},
+  journal = {J. Algebra Appl.},
+  volume = {8},
+  number = {1},
+  pages = {129--138},
+  year = {2009}
+}
+
+@incollection{coquand-lombardi-roy:char-krull,
+  author = {T. Coquand and H. Lombardi and M.-F. Roy},
+  title = {An elementary characterisation of Krull dimension},
+  booktitle = {From Sets and Types to Analysis and Topology: Towards Practicable Foundations for Constructive Mathematics},
+  pages = {239--244},
+  publisher = {Oxford Univ. Press},
+  year = {2005}
+}
+
+@article{coquand-lombardi:krull-dim-polynomial-ring,
+  author = {T. Coquand and H. Lombardi},
+  title = {A short proof for the Krull dimension of a polynomial ring},
+  journal = {Amer. Math. Monthly},
+  volume = {112},
+  number = {9},
+  pages = {826--829},
+  year = {2005}
+}
+
+@misc{blechschmidt:kaplansky,
+  author = {I. Blechschmidt},
+  title = {Vector bundles on affine schemes (short note)},
+  url = {https://www.ingo-blechschmidt.eu/kaplansky-en.pdf},
+  year = {2015}
+}
+\end{filecontents*}
+
+% 加载刚才创建的 .bib 文件
+\addbibresource{generalized_spaces.bib}
+
+% 页面设置，尽量接近原版
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, stmaryrd}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem} % for \uwave
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[all]{xy}
+\usetikzlibrary{calc}
+% \usepackage{bussproofs} % 用于证明树 (disabled, using custom simplified prooftree)
+\usepackage{url}
+
+% alphlist for (a)(b)(c) style enumerations
+\newlist{alphlist}{enumerate}{2}
+\setlist[alphlist,1]{label=(\alph*),ref=(\alph*)}
+\setlist[alphlist,2]{label=(\roman*),ref=(\roman*)}
+
+% 定理环境 (使用 ctex 内置的 amsthm 支持)
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{remark}[theorem]{注记}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例子}
+\newtheorem{exercise}[theorem]{练习}
+
+% 自定义命令
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Idl}{\mathrm{Idl}}
+\newcommand{\Pt}{\mathrm{Pt}}
+\newcommand{\Loc}{\mathrm{Loc}}
+\newcommand{\Top}{\mathrm{Top}}
+\newcommand{\BPIT}{\textsc{bpit}\xspace}
+\newcommand{\notnot}{\emph{不非}\xspace}
+\newcommand{\brak}[1]{{\llbracket{#1}\rrbracket}}
+\newcommand{\defeq}{\vcentcolon=}
+\newcommand{\defeqv}{\vcentcolon\equiv}
+\newcommand{\seq}[1]{\mathrel{\vdash\!\!\!_{#1}}}
+\newcommand{\?}{\,{:}\,}
+\newcommand{\+}{\mathpunct{.}}
+\newcommand{\bott}{\bot\!\!\!\!\bot}
+\newcommand{\negg}{\neg\!\!\!\neg}
+\newcommand{\xspace}{}
+
+% 数学符号
+\newcommand{\CCC}{\mathcal{C}}
+\newcommand{\OOO}{\mathcal{O}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\aaa}{\mathfrak{a}}
+\newcommand{\bbb}{\mathfrak{b}}
+\newcommand{\ppp}{\mathfrak{p}}
+\newcommand{\qqq}{\mathfrak{q}}
+\newcommand{\mmm}{\mathfrak{m}}
+\newcommand{\fff}{\mathfrak{f}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Max}{\mathrm{Max}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\ann}{\operatorname{ann}}
+
+% 用于在表格中划掉文本的宏（近似原版的 \hcancel）
+\newcommand{\hcancel}[5]{%
+  \tikz[baseline=(tocancel.base)]{
+    \node[inner sep=0pt,outer sep=0pt] (tocancel) {#1};
+    \draw[black, line width=0.2mm] ($(tocancel.south west)+(#2,#3)$) -- ($(tocancel.north east)+(#4,#5)$);
+  }%
+}
+
+% 用于表格排版的辅助命令
+\newcommand{\tbl}[2]{%
+  \begin{center}
+    \begin{minipage}{0.85\textwidth}
+      \centering
+      \textbf{#1}
+      \par\medskip
+      #2
+    \end{minipage}
+  \end{center}
+}
+\newcommand{\tablefont}{\small}
+\newcommand{\DisplayProof}{}
+\newcommand{\UnaryInfC}[1]{\\ \hline #1 \\}
+\newcommand{\BinaryInfC}[1]{\\ \hline #1 \\}
+\newcommand{\AxiomC}[1]{#1 \\}
+\newcommand{\Axiom}[1]{#1 \\}
+\newcommand{\UnaryInf}[1]{\\ \hline #1 \\}
+\newcommand{\doubleLine}{\\ \hline \hline \\}
+\newcommand{\fCenter}{} % placeholder for sequent turnstile in simplified proofs
+\newcommand{\bracketedrefcite}[1]{\cite{#1}}
+\newcommand{\fa}{\langle}
+\newcommand{\fb}{\rangle}
+
+% Alphlist (capital) for lettered lists
+\newlist{Alphlist}{enumerate}{2}
+\setlist[Alphlist,1]{label=(\Alph*),ref=(\Alph*)}
+\setlist[Alphlist,2]{label=(\roman*),ref=(\roman*)}
+
+% 简化证明树环境
+\newenvironment{prooftree}[1][]
+{ \begin{center} \begin{tabular}{c} }
+{ \end{tabular} \end{center} }
+
+\title{构造性代数的广义空间}
+\author{英戈·布莱希施密特}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本稿的目的是为了连贯地叙述一个连接了locale、几何理论、层语义和构造性交换代数的特定故事。我们希望传达对三个观点的牢固把握：
+(1) Locale 是一种空间，其中开集而非点是基本概念。
+(2) 层语义允许我们从定制的数学宇宙中探索数学对象。
+(3) 不失一般性，任何约化环都是一个域。
+\end{abstract}
+
+\tableofcontents
+
+\section*{引言}
+\addcontentsline{toc}{section}{引言}
+
+\paragraph{Locale。}
+“空间”的概念是数学大部分领域的基础。这个概念有多种形式，从基本的笛卡尔空间~$\RR^n$ 到更一般的度量和拓扑空间，还包括一些更特殊的形式，如微分拓扑中的微分空间。
+
+所有上述空间概念的共同点是，\emph{点是它们的构建块}：笛卡尔空间、度量空间、拓扑空间和微分空间，首先都是点的集合。它们的空间结构——度量、拓扑或微分结构——是底层集合的附加数据：
+
+\begin{quote}
+\textbf{定义。} \emph{度量空间} 由一个点集~$X$ 连同映射~$d : X \times X \to \RR_{\geq 0}$ 组成，该映射满足度量公理。
+
+\textbf{定义。} \emph{拓扑空间} 由一个点集~$X$ 连同集合~$\OOO(X) \subseteq P(X)$ 组成，后者是被称为\emph{开集}的点集族，满足（任意集族索引的）开集的并和有限交仍是开集。
+\end{quote}
+
+Locale 是空间概念的一种更进一步的、特别独特的形式，它颠覆了这种经典图像：Locale 将\emph{开集而不是点作为原始构建块}。在 locale 中，点是派生概念。特别地，locale 的开集不是点的集合；事实上，它们甚至不需要是任何东西的集合。
+
+第~\ref{sec:locales} 节探讨了 locale 理论的基础，重点是例子和构造性数学中的问题。可读性强的导论包括文献 [3, 4]。逻辑与几何之间的相互作用在文献 [5, 6] 中得到了特别强调。我们推荐文献 [7] 作为历史指南，文献 [8] 作为该主题的综合性现代教科书。
+
+\paragraph{几何理论和层模型。}
+对于任务
+\begin{quote}
+确定连续复值函数~$f$ 使得~$f(z)^2 = z$。
+\end{quote}
+最合理的解不是单一个集合
+\[ \{ f : \CC \to \CC \,|\, \text{$f$ 连续且对所有~$z \in \CC$ 有~$f(z)^2 = z$} \}. \]
+而是，由于这个函数方程的可解性随~$f$ 的定义域变化（在~$\CC$ 上没有全局解，但在不包含原点的小圆盘上有两个解），我们应该考虑族
+\[ (\{ f : U \to \CC \,|\, \text{$f$ 连续且对所有~$z \in U$ 有~$f(z)^2 = z$} \})_{U \in \OOO(\CC)} \]
+作为任务的解（或者，因为没有给出实际解，作为一个恰当的描述）。
+
+如果我们逐步构建一个素理想~$\ppp$，在需要时向其添加元素，那么问题
+\begin{quote}
+$x$ 是否包含在素理想~$\ppp$ 中？
+\end{quote}
+最合理的答案不是单一的命题真值，而是一个由~$\ppp$ 的可能构建阶段参数化的真值族。
+
+有些令人惊讶的是，这两个例子可以用一个单一的理论，即\emph{层理论}来处理。层有助于高效地组织这类族，并将它们具体化为单一的连贯实体；第一个族是（部分）一个\emph{集合层}，第二个族是（部分）一个\emph{真值层}。层将是第~\ref{sec:sheaves}--\ref{sec:sheaf-semantics} 节的主题。
+
+层与\emph{几何理论}（我们将在第~\ref{sec:geometric-theories} 节回顾）的交互特别好。首先，层允许我们推广几何理论的\emph{模型}概念。例如，环的几何理论的基于集合的模型就是一个普通环；但现在我们也可以将环的层视为进一步的模型。
+
+有些几何理论只有在层的世界中才能真正展开。例如，第~\pageref{item:theory-of-surjections} 页回顾的满射~$\NN \twoheadrightarrow \RR$ 的几何理论没有任何基于集合的模型，但这个理论是一致的，并且它有非平凡的层模型。对于构造性代数的目的，某些几何理论的层模型扮演着至关重要的角色，我们将在第~\ref{sec:appl} 节讨论。
+
+其次，几何理论允许我们高效地构建我们想在其上研究层的空间（locale）。这是因为几何理论（与，比如，任意一阶理论相比）的一个基本特征是它们的模型自然地组织形成一个空间，即第~\ref{sec:presenting-frames} 节回顾的模型空间（locale）。
+
+\paragraph{构造性代数的应用。}
+\label{par:appl-constr-alg}
+交换代数充满了将给定情况化简为更简单情况的技术，例如取商或取局部化。这些技术促进了简短而优雅的证明，例如下面的证明。（第~\ref{sec:algebraic-preliminaries} 节包含一些代数预备知识。）
+
+\begin{quote}
+\textbf{定理。} 设~$M$ 是约化环~$A$ 上的一个行数少于列数的单射矩阵。那么~$A$ 中~$1 = 0$。
+
+\textbf{证明。} \uwave{反设不然。} 则存在一个 \uwave{极小素理想} $\ppp \subseteq A$。由于局部化是正合的，矩阵~$M$ 在 stalk~$A_\ppp$ 上作为矩阵时也是单射的。由于~$A_\ppp$ 是一个 \uwave{域}，这与基本线性代数矛盾。\qed
+\end{quote}
+
+然而，这些化简技术通常需要\emph{超限方法}。展示的证明四次诉诸超限：
+\begin{enumerate}
+\item 证明使用了反证法，因此需要排中律。
+\item 证明需要一个极小素理想。这样的理想可以通过两步获得：首先，调用布尔素理想定理~$\BPIT$ 来获得某个素理想。然后，用佐恩引理构造一个极小的。\footnote{标准教科书用佐恩引理证明“任何非平凡环都有一个素理想”的命题，在排中律存在时，这等价于完整的选择公理；然而，这个命题实际上等价于较弱的布尔素理想定理~\cite{scott:bpit,banaschewski-harting:lattice-aspects}。组合命题“任何非平凡环都有一个极小素理想”等价于完整的选择公理~\cite{savin:minimal-prime-ideals}。}
+\item 最后，证明利用了约化环在极小素理想处的 stalks 是域这一事实。这需要进一步两次调用~$\BPIT$。\footnote{由~$\BPIT$，$A_\ppp$ 的所有素理想的交集是它的幂零根。由于~$A_\ppp$ 是约化的，幂零根是零理想。由于~$A_\ppp$ 的素理想与~$A$ 中被包含在~$\ppp$ 中的那些素理想一一对应，环~$A_\ppp$ 恰好有一个素理想。由~$\BPIT$，$A_\ppp$ 的任何不可逆元素都包含在某个素理想中，因此包含在零理想中。因此~$A_\ppp$ 是一个域。}
+\end{enumerate}
+
+这种状况并不令人满意。像展示的例子这样简单的陈述，应该允许一个显式的可计算证明，给出一种将表达单射性的给定条件等式转化为方程~$1 = 0$ 的具体方法，而无需任何超限调用。
+
+相干逻辑的完备性定理~\cite[推论 D1.5.10]{johnstone:elephant} 甚至给出了一个先验的理由，说明（对于给定的矩阵大小）一个有限证明必须存在。然而，由于完备性定理本身的证明使用了~$\BPIT$（并且确实等价于它），它没有给出如何找到这样一个证明的任何指示。（尽管如此，已知并展示了优美的构造性证明，例如，在弗雷德·里奇曼关于平凡环的非平凡用途的著名短注~\cite{richman:trivial-rings} 以及亨利·隆巴尔迪和克劳德·基特关于构造性交换代数的最新教科书~\cite{lombardi-quitte:constructive-algebra} 中。）
+
+交换代数中通常化简技术的关键问题在于它们依赖于\emph{理想对象}，如素理想或极大理想。一般来说，这些对象只能通过超限方法获得。然而，在实践中，许多论证实际上并不需要完整的理想对象：它们的计算核心同样适用于这些理想对象的有限逼近。
+
+因此，数理逻辑中的一个挑战性任务是设计有效的手段，以大部分机械化的方式提取这种被掩盖的构造性内容。我们设想以构造性的方式重新解释任何使用理想对象的经典证明，将理想对象视为方便的虚构。
+
+Locale 和层模型通过为交换代数提供新的化简技术来促进这一计划。这些技术具有与经典化简技术类似的效果，但由纯粹的构造性基础支撑。简而言之，其思路如下。
+
+\begin{enumerate}
+\item 我们不是用另一个环（例如，用环~$A$ 在极小素理想处的某个 stalk~$A_\ppp$）替换给定的环，而是用一个\emph{环层}替换给定的环。
+\item 然后，我们通过使用层语义来维持我们正在处理一个普通环而不是一个层的方便假象。
+\end{enumerate}
+
+在某些情况下，这些新技术甚至超越了它们的经典模型。例如，虽然一个模在其所有极小素理想处的 stalks 都是自由的时，不必“在稠密开集上”是自由的，但如果一个模~$M$ 的镜像~$M^\sim$ 是\notnot 自由的，则~$M$ 在该意义上是自由的。这个观察是格罗滕迪克一般自由性引理新证明的基础，该证明在第~\ref{sec:example-applications} 节中回顾，它比先前已知的经典证明更短，并且可以说更清晰。
+
+\paragraph{后续方向。} 本稿触及的主题嵌入在一个更大的背景中，我们邀请读者跟随这些有趣的支线。
+
+关于空间，locale 的概念可以通过多种方式进行修改。首先，有\emph{景}和与之密切相关的\emph{拓扑斯}。~\cite{leinster:introduction,moerdijk-maclane:sheaves-logic}。给定 locale 的两个开集~$U$ 和~$V$，只有一个真值表明~$U$ 是否包含在~$V$ 中；对于景和拓扑斯，可能存在非平凡的\emph{集合}，表示~$U$ 包含在~$V$ 中的方式。在另一个正交方向上，有\emph{形式拓扑}的概念~\cite{sambin:some-points,sambin:ifs}。这些概念在谓词框架中实现了无点拓扑的思想。在这种背景下，代数几何的基础也得到了发展~\cite{schuster:formal-zariski,cls:spectral-schemes,cls:projective-spectrum}。
+
+关于层语义，第~\ref{sec:sheaf-semantics} 节仅介绍了一阶情况，但该理论可以扩展以包括无界量化~\cite{shulman:stack-semantics}、函数类型和幂类型，甚至是一个完整的类型理论~\cite{maietti:modular-correspondence}。适当拓扑斯的层语义已被用于给出几个领域的\emph{综合}描述，例如微分几何~\cite{kock:sdg}、域理论~\cite{hyland:synthetic-domain-theory} 和可计算性理论~\cite{bauer:synthetic-computability-theory}。
+
+关于构造性代数，现在已有几本关于构造性代数的教科书~\cite{mines-richman-ruitenburg:constructive-algebra,lombardi-quitte:constructive-algebra,yengui:constructive-commutative-algebra} 可用，并且关于将经典交换代数构造化的有趣主题有大量文献。起点包括文献~\bracketedrefcite{coste-lombardi-roy:dynamical-method,coquand-lombardi:logical-approach,rinaldi-schuster-wessel:edde,cederquist-coquand:entrel}。
+
+\paragraph{给熟悉本稿主题的读者的说明。}
+我们给出了 Barr 定理的简单版本的自包含证明，作为定理~\ref{thm:baby-barr}。为了将直觉主义可证明性化简为几何可证明性，我们使用了（本质上相当于）语法景，类似于 Thierry Coquand 的精炼完备性结果~\cite{coquand:site}，但更接近于语法景的标准描述。为了将经典可证明性化简为直觉主义可证明性，我们使用了双重否定翻译的变体。我们未能找到这种方法在无穷逻辑背景下的参考文献，但其基本思想早已为人所知，例如，总结在文献~\bracketedrefcite{aczel:russell-prawitz} 中。
+
+在第~\ref{sec:sheaves} 节介绍层时，我们可能也应该介绍景。它们能很好地适应叙事，并允许构建任意几何理论（而不仅仅是命题的）的通用模型。它们还允许我们减少所需的元理论，舒适地处于算术宇宙~\cite{maietti:au,vickers:sketches} 或~CZF 等谓词环境中。然而，我们之所以没有这样做，主要是为了避免需要范畴论的先决条件。
+
+第~\ref{sec:appl} 节中介绍的技术可以被视为底层几何理论的一阶（如果需要，也可以是高阶）外衣。我们建议认真对待这种外衣；特别是要充分利用通用模型所验证的令人惊讶的非几何相继式；并且为了方便代数学家使用，将其用语义术语表述，尽管在幕后全是语法。
+
+\section{Locale}
+\label{sec:locales}
+
+locale 的形式定义将在下面的定义~\ref{defn:locale} 中给出，但我们首先回顾例子并评论 locale 与构造性数学的相关性。
+
+\subsection{没有点的空间}
+\label{sec:examples-no-points}
+
+没有任何点的度量或拓扑空间并不有趣：它是空的，并且同构意义下只有一个这样的空间。相比之下，即使不包含任何点，locale 也可以是非平凡的。这种现象是普遍指导原则的一个实例，即放弃点会增加灵活性。
+
+\paragraph{满射~$\NN \twoheadrightarrow \RR$ 的 locale。} 众所周知，没有从~$\NN$ 到~$\RR$ 的满射。\footnote{更精确地说，经典数学中有一个定理，即实数在不存在从自然数到其上的满射的意义上是不可数的。在构造性数学中，情况更为微妙。首先，在没有可数选择公理的情况下，实数分化为几种不同的类型，因此需要说明所指的实数是哪种。其次，所有已知的柯西实数和戴德金实数不可数的证明都假设了排中律或可数选择公理。在没有这些公理的情况下，只有麦克尼尔实数已知是不可数的~\cite{blechschmidt-hutzler:macneille}。} 因此不存在这些满射的有趣拓扑空间。集合~$\{ f : \NN \twoheadrightarrow \RR \,|\, \text{$f$ 是满射} \}$ 是空的，关于这种状况没有更多可说的。然而，存在一个定义明确的非平凡 locale~$X$，它对应于这些满射。
+
+$X$ 的点与满射~$\NN \twoheadrightarrow \RR$ 有典范的一一对应，因此~$X$ 没有任何点。但这个 locale 确实有不可数个基本开集~$U_{nx}$，其中~$n$ 遍历自然数，$x$ 遍历实数。我们将~$U_{nx}$ 想象为“那些满射~$f$ 使得~$f(n) = x$ 的开集”，我们可以用这些开集进行计算，考虑~$X$ 上的函数，并思考~$X$ 的子 locale。例如：
+\begin{enumerate}
+\item 如果~$x \neq y$，那么~$U_{nx}$ 与~$U_{ny}$ 的交集确实是空的。
+\item 固定实数~$x$，$U_{nx}$（$n$ 遍历自然数）的并集是整个~$X$。这些开集的有限多个不能覆盖~$X$，因此~$X$ 不是紧致的。
+\item 假设对任意一对实数有~$x = y \vee \neg(x = y)$，那么对任意实数~$x$，存在一个从~$X$ 到（locale 版本的）自然数的定义良好的连续函数，在点的层面上，它将满射~$f : \NN \to \RR$ 映射到最小的数~$n$，使得~$f(n) = x$。
+\item 存在一个从~$X$ 到（locale 版本的）实数的定义良好的连续函数，在点的层面上，它将满射~$f$ 映射到数~$\sum_{n=0}^\infty 2^{-n} \arctan(f(n))$。与前面的例子不同，这个函数不是局部常值的。
+\item\label{item:intersection-sublocales} locale~$X$ 是任意函数~$\NN \to \RR$ 的 locale~$Y$（它也可以实现为一个拓扑空间）的一个子 locale。它可以被获得为不可数多个子 locale~$Y_x$ 的交集，其中~$Y_x$ 是由那些命中了实数~$x$ 的函数组成的~$Y$ 的子 locale。
+\item $X$ 的某个子 locale，即那些每个实数都有无穷多个原像的函数~$\NN \to \RR$ 的 locale~$X'$，具有分形性质：它被开集~$U_{0x}$（与~$X'$ 的交集）覆盖，其中~$x$ 遍历实数；这些开集的成对交集是（真正的）空集；并且它们每个都与~$X'$ 同构——在点的层面上，通过将~$U_{0x}$ 中的满射~$f$ 映射到满射~$(n \mapsto f(n+1))$。
+\end{enumerate}
+
+在这个例子中，实数没有什么特别之处；事实上，这个例子对任何集合~$M$ 代替实数都同样有效。对任何集合~$M$，都存在一个满射~$\NN \twoheadrightarrow M$ 的 locale，并且当且仅当~$M$ 为空时，这个 locale 才是平凡的（同构于空 locale）。这类 locale 被用作 André Joyal 和 Myles Tierney 对格罗滕迪克伽罗瓦理论扩展中的一个重要化简步骤~\cite[Section~V.3]{joyal-tierney:galois-theory}。
+
+\paragraph{稠密子 locale 的交集。} 在通常的拓扑学中，稠密子空间的交集不必是稠密的。一个简单的例子是~$\RR$ 中~$\QQ$ 与其补集的交集。相比之下，（即使是任意集合的）稠密子 locale 的交集总是再次稠密的——即使交集可能根本没有点。
+
+例如，$\QQ$ 的（locale 版本）与其补集的 locale 理论交集没有任何点，并且在（locale 版本的）实数中是稠密的。直观地说，虽然这两个子 locale 没有共同的点，但仍然存在非平凡的“localic 粘合”。
+
+另一个例子由上面的第~(\ref{item:intersection-sublocales}) 项给出：每个子 locale~$Y_x$ 在~$Y$ 中都是稠密的，因此它们的交集~$X$ 也是稠密的。
+
+\paragraph{巴拿赫-塔斯基悖论。} 巴拿赫-塔斯基悖论是一个反直觉的陈述：$\RR^3$ 中半径为~$r$ 的三维实心球可以被分成五个不相交的子集，使得仅使用欧几里得运动重新排列这些子集，可以得到两个半径均为~$r$ 的不相交实心球。选择公理对于获得这些子集是必要的，并且巴拿赫-塔斯基悖论与~$\RR^3$ 中勒贝格测度的基本性质并不矛盾，因为这些中间子集是不可测的。
+
+避免巴拿赫-塔斯基悖论的传统方法是采用\emph{决定性公理}而不是选择公理。正如选择公理假定有限域的某个性质在无限域也成立一样，决定性公理是一个特定的陈述，其有限类比在未经修饰的策梅洛-弗兰克尔集合论中是可证明的。它蕴含~$\RR^n$ 的所有子集都是可测的。
+
+巴拿赫-塔斯基悖论也可以通过采用 locale 的观点来避免：虽然五个部分的 locale 对应物没有共同的点，但 locale 理论的成对交集仍然是非平凡的~\cite{simpson:measure}。因此没有悖论，因为我们不会期望重叠子 locale 的重排能保持体积。
+
+\paragraph{随机序列。} \emph{康托尔空间} 是空间~$2^\NN$，即无限二进制序列，配备乘积拓扑。子集~$U \subseteq 2^\NN$ 关于该拓扑是开的，当且仅当对每个~$\alpha \in U$，存在一个数~$n \in \NN$ 使得
+\[ \{ \beta \in 2^\NN \,|\, \forall i < n\+ \alpha(i) = \beta(i) \} \subseteq U. \]
+
+$2^\NN$ 的开子集正是那些编码二进制序列的\emph{可观察}（或\emph{半可判定}）性质的子集，即那些有限位数字记录足以验证序列具有该性质（但不一定是否定它）的性质。例如，集合~$V = \{ \alpha \in 2^\NN \,|\, \alpha(0) = \alpha(1) = 1 \}$ 和~$W = \{ \alpha \in 2^\NN \,|\, \exists n\in\NN\+ \alpha(n) = 1 \}$ 是开的，而集合
+\begin{align*}
+  A &\defeq \{ \alpha \in 2^\NN \,|\, \forall n\in\NN\+ \alpha(n) = 0 \} \\
+  B &\defeq \Bigl\{ \alpha \in 2^\NN \,\Big|\, \lim_{n \to \infty} \frac{1}{n} \sum_{i=0}^{n-1} \alpha(i) = \frac{1}{2} \Bigr\}
+\end{align*}
+不是开的。关于~$2^\NN$ 上的标准勒贝格测度，集合~$V$ 和~$W$ 的测度分别为~$\frac{1}{4}$ 和~$1$。
+
+与规则序列如~$(0,0,0,\ldots)$ 不同，我们直观地预期，如果一个\emph{随机序列}的位数逐步揭示，我们最终将验证它属于~$W$；而且，它属于任何勒贝格测度为~$1$ 的可观察性质~$U$。
+
+将这种期望提升为定义，似乎谨慎的做法是声明一个序列是\emph{随机的}，当且仅当它包含在所有勒贝格测度为~$1$ 的开子集~$U \subseteq 2^\NN$ 的交集中。然后可以努力在这种概念上建立概率论。
+
+然而，由此产生的理论将是平凡的，原因很简单，根据这个定义，不存在随机序列：对任何序列~$\alpha$，集合~$\{ \beta \in 2^\NN \,|\, \exists n \in \NN\+ \alpha(n) \neq \beta(n) \}$ 是开的，测度为~$1$，并且不包含~$\alpha$。
+
+尽管存在这个根本性问题，仍然可以争辩说这种方法有其价值~\cite{simpson:measure}，因此值得找到一个能够形式化它的数学基础。拓扑空间过于严格，但 Alex Simpson 观察到 locale 具有足够的灵活性：存在一个\emph{随机序列的 locale}，定义为~$2^\NN$ 的所有测度为~$1$ 的开集的 locale 理论交集。这个 locale 是非平凡的，尽管没有点。
+
+\subsection{构造性考量}
+
+通过放弃点，locale 提供了一种更灵活的空间概念。第~\ref{sec:examples-no-points} 节用几个没有点的非平凡 locale 的例子证实了这一观察。构造性数学给出了研究 locale 的另一个正交动机：存在这样的情况，相关的空间确实有足够的点，但前提是必须接受选择公理或类似的非构造性原则。在这些情况下，由 locale 促进的无点方法有助于给出经典结果的构造性版本。我们将在第~\ref{sec:presenting-frames} 节进一步讨论这个主题。这种现象的例子包括以下内容。
+
+\paragraph{单位区间的紧致性。} 单位区间在作为拓扑空间实现时，在构造性数学中可能不紧致。例如，在俄罗斯学派中它失败，因为克林树提供了~$[0,1]$ 的一个可计算开覆盖，但没有可计算的有限子覆盖（该现象的独立阐述包含在文献~\bracketedrefcite{bauer:kleene-tree} 中）。
+
+相比之下，单位区间的 locale 版本总是紧致的。证明是通过对其基本开集进行显式计算，利用推导的归纳性质~\cite{cederquist-negri:heine-borel}。
+
+类似地，吉洪诺夫定理（任何数量的紧致拓扑空间的乘积再次紧致）等价于选择公理。其 locale 对应物，即任何数量的紧致 locale 的乘积再次紧致，可以在没有任何非构造性原则的情况下验证~\cite{vickers:tychonoff}。
+
+\paragraph{伽罗瓦理论。} 设~$L|k$ 是一个伽罗瓦扩张。（无限）伽罗瓦理论的基本定理指出，中间扩张~$L|E|k$ 与拓扑伽罗瓦群~$\Gal(L|k)$ 的闭子群之间存在双射。该双射将中间扩张~$L|E|k$ 映射到子群~$\Gal(L|E)$，其逆将闭子群~$H \subseteq \Gal(L|k)$ 映射到固定域~$L^H$。
+
+伽罗瓦理论基本定理的大部分证明是构造性的，但某些部分使用排中律和佐恩引理来构造给定域同态的某些扩张。\footnote{例如，陈述~$E \subseteq L^{\Gal(L|E)}$ 是平凡的。对于反向包含，设~$x \in L^{\Gal(L|E)}$。为了反证，假设~$x \not\in E$。使用佐恩引理和排中律，我们找到一个同态~$\sigma : L \to L$，使得~$\sigma|_E = \operatorname{id}$ 且~$\sigma(x) \neq x$。这与~$x \in L^{\Gal(L|E)}$ 矛盾。} 因此，所述的基本定理在构造性数学中是不可证明的。
+
+然而，这种失败并非出于基本的伽罗瓦理论原因，而是由于定义选择不当。存在一个 localic 群的概念~\cite{wraith:localic-groups}（一个 locale~$G$ 配备了连续映射~$G \times G \xrightarrow{\circ} G$, $G \xrightarrow{(\cdot)^{-1}} G$, $1 \xrightarrow{e} G$，满足群公理），并且拓扑伽罗瓦群有一个 localic 对应物。基本定理可以重新表述为参考这个 localic 伽罗瓦群，并且这个重新表述的证明完全是构造性的~\cite{wraith:galois-topos}。
+
+如果愿意，可以将基本定理的拓扑版本作为 localic 版本的推论；这一步所需的非构造性原则被整齐地封装在对 localic 伽罗瓦群与拓扑伽罗瓦群关系的研究中。
+
+\begin{remark}顺便提一下，伽罗瓦理论基本定理也展示了一个相关的普遍现象，即经典数学允许将拓扑问题推迟更长时间，而在构造性数学中，我们必须从一开始就拥抱拓扑（以足够无点的形式，如 locale）。
+
+更具体地说，在经典数学中，基本定理（中间扩张对应于子群）的基本版本只对有限伽罗瓦扩张成立。对于无限伽罗瓦扩张，我们必须限制为\emph{闭}子群。在构造性数学中，即使对于有限扩张，基本版本也无法证明；我们必须对它们使用空间语言，否则只能满足于基本定理的离散版本：对于有限域扩张，有限中间扩张对应于有限子群~\cite[Theorem~8.8]{mines-richman-ruitenburg:constructive-algebra}。在经典数学中，有限扩张的中间扩张和有限群的子群自动是有限的，但在构造性数学中这可能失败。\footnote{例如，域扩张~$\QQ(\sqrt{2})|\QQ$ 是有限的。然而，如果中间扩张~$E \defeq \{ x \in \QQ(\sqrt{2}) \,|\, x \in \QQ \vee \varphi \}$ 是有限的，那么~$\varphi \vee \neg\varphi$。使用第~\ref{sec:sheaf-semantics} 节回顾的层语义，这个中间扩张可以转化为一个拓扑反例~\cite[page~65]{wraith:localic-groups}。}
+\end{remark}
+
+\paragraph{盖尔范德对偶性。} 著名的盖尔范德对应指出，映射
+\[ X \longmapsto \Hom(X, \CC) = \{ f : X \to \CC \,|\, \text{$f$ 连续} \} \]
+定义了紧豪斯多夫空间与交换含幺~$C^\star$-代数之间的反变等价。在另一个方向上，一个~$C^\star$-代数~$A$ 被映射到它的\emph{极大谱}~$\Max(A)$，即乘法线性泛函~$A \to \CC$ 的拓扑空间。
+
+证明的某些部分需要选择公理，（仅）用于构造极大谱的适当元素。但与无限伽罗瓦理论的基本定理一样，盖尔范德对应有一个构造性核心，无点形式的重新表述揭示了这种构造性内容：在紧完全正则 locale 和交换含幺~$C^\star$-代数之间存在反变等价~\cite{banaschewski-mulvey:gelfand,coquand-spitters:gelfand,henry:gelfand}。
+
+构造性盖尔范德对应已被用于在量子力学的玻尔拓扑斯方法中构建量子力学系统的相空间~\cite{butterfield-hamilton-isham:bohr,heunen-landsman-spitters:bohr,henry:bohr}。简而言之，一个量子力学系统由一个~$C^\star$-代数~$A$ 描述，在所有有趣的情况下，$A$ 都是非交换的。因此，盖尔范德对应不能应用于~$A$。但是在某个 locale（即~$A$ 的\emph{玻尔拓扑斯}）上存在~$A$ 的一个镜像作为一个层模型，它是\emph{交换的}。由于层的宇宙支持直觉主义推理（我们将在第~\ref{sec:sheaf-semantics} 节回顾），构造性盖尔范德对应可以应用于这个镜像。
+
+\begin{remark}有一段时间，我们只知道~ZFC 证明了存在一个 localic 版本的盖尔范德对偶性的构造性证明，而并不直接知道这样的构造性证明。这种情况的出现是因为 localic 对偶性的第一个证明~\cite{banaschewski-mulvey:gelfand} 使用了\emph{Barr 定理}，将在第~\pageref{par:barr} 页回顾。\end{remark}
+
+\subsection{Locale 理论的基础}
+
+Locale 理论的起点是以下观察。拓扑空间~$X$ 的开子集集合~$\OOO(X)$ 形成一个偏序集，它具有
+\[ \begin{array}{@{}ccc@{}}
+\text{任意并（上确界）}
+&\quad\text{和}\quad&
+\text{有限交（下确界）}, \\
+\bigvee && \wedge
+\end{array} \]
+并且有限交在任意并上分配：
+\[ U \wedge \bigvee_i V_i = \bigvee_i (U \wedge V_i). \]
+
+Locale 的关键思想是将这个观察提升为定义，在此过程中放弃要求偏序集的元素是点的集合：
+\begin{definition}\emph{帧} 是一个偏序集，具有（任意集索引的）并和有限交，使得分配律成立。\emph{帧同态~$\alpha : A \to A'$} 是保任意并和有限交的单调映射~$A \to A'$。\end{definition}
+
+帧的最小元素（空并）记为~``$\bot$''，最大元素（空交）记为~``$\top$''。帧的概念是（无穷）代数的。为了获得几何概念，我们“反转箭头的方向”：
+
+\begin{definition}\label{defn:locale}
+一个 \emph{locale}~$X$ 由一个帧~$\OOO(X)$ 给出，即“$X$ 的开集帧”。一个 \emph{locale 态射~$f : X \to X'$}（或“locale 的连续映射”）是一个帧同态~$\OOO(X') \to \OOO(X)$。\end{definition}
+
+Locale 有任意的\emph{开集}，即其底层帧的元素，代替了点的开集。Locale 的开集行为类似于拓扑学中的开集，因为任意并和有限交是有意义的；但与之前不同，它们不需要是任何东西的集合。有时我们滥用记号，用~``$X$'' 表示 locale~$X$ 的最大开集。
+
+Locale 的例子包括以下内容。
+\begin{enumerate}
+\item 任何拓扑空间~$Y$ 通过设置~$\OOO(L(Y)) \defeq \OOO(Y)$ 诱导一个 locale~$L(Y)$。拓扑空间的连续映射~$f : Y \to Y'$ 诱导反向的帧同态~$\OOO(Y') \to \OOO(Y),\,U \mapsto f^{-1}[U]$，从而诱导同方向的 locale 态射~$L(Y) \to L(Y')$。
+\item \emph{单点 locale}~$\pt$ 是由单点拓扑空间~$\{\star\}$ 诱导的 locale。它的开集帧是~$\{\star\}$ 的幂集，也称为真值集合~$\Omega$。它的最小元素是~$\bot = \emptyset$，最大元素是~$\top = \{\star\}$，并且可能~$\Omega$ 的所有元素都不等于这两者之一。
+\item 第~\ref{sec:examples-no-points} 节中的满射~$\NN \twoheadrightarrow \RR$ 的 locale 和实数的 locale 版本最好作为\emph{分类 locale} 来构造，这个概念将在第~\ref{sec:presenting-frames} 节介绍。
+\item 任何环~$A$ 的根理想形成一个帧，因此给出一个 locale。我们将在定理~\ref{thm:workhorse} 中将这个 locale 标识为代数几何中研究的~$A$ 的\emph{谱}。
+\end{enumerate}
+
+拓扑学中的几个概念只涉及开集而不是点。这些概念在 locale 理论中有直接的对应物。例如，一个 locale~$X$ 是\emph{紧致的}，当且仅当对任何开集族~$(U_i)_{i \in I}$，如果~$\top = \bigvee_{i \in I} U_i$，则存在一个（Kuratowski-）有限子集~$I' \subseteq I$ 使得~$\top = \bigvee_{i \in I'} U_i$。\footnote{一个集合~$M$ 是 \emph{Kuratowski-有限的}，当且仅当存在一个满射~$[n] \twoheadrightarrow M$，其中~$[n] = \{1,2,\ldots,n\}$。在构造性数学中，我们将这个概念与更强的条件区分开来，即集合~$M$ 是 \emph{Bishop-有限的}，这要求存在一个双射~$[n] \to M$。} 根据这个定义，拓扑空间~$Y$ 紧致当且仅当其诱导的 locale~$L(Y)$ 紧致。
+
+点没有出现在 locale 的定义中，但它们可以作为一个派生概念来定义：
+\begin{definition}locale~$X$ 的一个\emph{点} 是一个 locale 态射~$\pt \to X$。\end{definition}
+
+这个定义的灵感来自拓扑空间的情况，其中从单点空间到拓扑空间~$Y$ 的连续映射与~$Y$ 的点有典范的双射。
+
+点~$x$ 的底层帧同态~$\alpha : \OOO(X) \to \Omega$ 可以被想象为将~$X$ 的每个开集~$U$ 映射到~$x$ 属于~$U$ 的程度真值。助记地，我们写~$x \inplus U$ 当且仅当~$\alpha(U) = \top$。
+
+点~$x$ 完全由它属于哪些开集的信息决定，即由集合 {$\{ U \in \OOO(X) \,|\, \alpha(U) = \top \}$} 决定。这个集合是一个\emph{完全素滤子}，即一个子集~$\fff \subseteq \OOO(X)$，它是向上封闭的，在有限交下封闭，并且如果~$\bigvee_i U_i \in \fff$ 则存在某个指标~$i$ 使得~$U_i \in \fff$；反过来，任何这样的完全素滤子都给出~$X$ 的一个点（练习~\ref{ex:points-as-filters}）。
+
+\begin{definition}一个 locale~$X$ 是\emph{空间的}，当且仅当它的点足以检测~$X$ 的开集上的包含关系，即如果对~$X$ 的所有点~$x$，$x \inplus U \Rightarrow x \inplus V$，则~$U \preceq V$。\end{definition}
+
+一个等价定义是：一个 locale~$X$ 是\emph{空间的}，当且仅当它的点足以区分它的开集，即如果对~$X$ 的所有点~$x$，$x \inplus U \Leftrightarrow x \inplus V$，则~$U = V$。
+
+例如，任何由拓扑空间诱导的 locale 都是空间的。满射~$\NN \twoheadrightarrow \RR$ 的 locale 是一个不具空间性的 locale 的显著例子。实数的 locale 版本在经典数学中是空间的，在构造性数学中可能不是空间的（练习~\ref{ex:spatiality-reals}）。在这种情况下，由实数的拓扑空间诱导的 locale 不应与真正的 localic 实线混淆。这些 locale 有相同的点，但前者可能不是局部紧致的，而后者总是局部紧致的。
+
+\begin{remark}\label{rem:definition-sober}
+一个 locale~$X$ 的点集可以制成一个拓扑空间，从而产生一个函子~$\Pt : \Loc \to \Top$。这个函子是函子~$L : \Top \to \Loc$ 的右伴随。一个 locale~$X$ 是空间的，当且仅当典范态射~$L(\Pt(X)) \to X$ 是同构；一个拓扑空间~$Y$ 是\emph{sober}的，当且仅当典范态射~$Y \to \Pt(L(Y))$ 是同胚。空间~$\Pt(L(Y))$ 是~$Y$ 的 \emph{sobrification}；例如，任何 inhabited 的离散空间的 sobrification 是单点空间。
+
+伴随~$L \dashv \Pt$ 限制为 sober 拓扑空间与空间 locale 之间的等价。假设排中律，豪斯多夫空间和代数几何中的概形都是 sober 的（练习~\ref{ex:hausdorff-sober}），因此数学领域中广泛的空间可以忠实地作为 locale 来研究。\end{remark}
+
+\begin{remark}\label{rem:sober-embed}
+由于空间之间的连续映射诱导 locale 态射，我们有一个典范映射~$\Hom_\Top(Y,Y') \to \Hom_\Loc(L(Y),L(Y'))$。如果~$Y'$ 是 sober 的，这个映射是双射。特别地，在这种情况下，$Y'$ 的集合论点和~$L(Y')$ 的 locale 理论点有典范的一一对应。
+\end{remark}
+
+\subsection*{练习}
+\addcontentsline{toc}{subsection}{练习}
+
+\begin{exercise}[Locale 的点空间]\label{ex:canonical-topology}
+在 locale 的点集上设计一个典范拓扑。
+\end{exercise}
+
+\begin{exercise}[作为 locale 的 Sobriety 拓扑空间]
+验证注记~\ref{rem:sober-embed} 中的陈述。
+\end{exercise}
+
+\begin{exercise}[豪斯多夫空间是 sober 的]\label{ex:hausdorff-sober}
+拓扑空间~$Y$ 的一个\emph{交-不可约开子集} 是一个开子集~$W \subseteq Y$，使得对所有开子集~$U,V \subseteq Y$，$(U \cap V \subseteq W) \Rightarrow (U \subseteq W) \vee (V \subseteq W)$，并且~$Y \not\subseteq W$。
+\begin{alphlist}[start=3]
+\item 假设排中律，证明拓扑空间的完全素滤子与交-不可约开子集之间存在典范的一一对应。\smallskip
+
+{\scriptsize\emph{提示。} 给定一个完全素滤子~$\fff \subseteq \OOO(Y)$，集合~$\bigcup\{ U \in \OOO(Y) \,|\, U \not\in \fff \}$ 是一个交-不可约开子集。\par}
+\item 假设排中律，证明一个拓扑空间在注记~\ref{rem:definition-sober} 的意义上是 sober 的，当且仅当对每个交-不可约开子集~$W$，存在唯一的点~$y \in Y$ 使得~$W = Y \setminus \overline{\{y\}}$。（这是 sober 性的经典定义。）
+
+\item 假设排中律，证明豪斯多夫拓扑空间验证了第 (b) 部分所述的条件，因此是 sober 的。
+\end{alphlist}
+{\scriptsize\emph{注记。} 在没有排中律的情况下，豪斯多夫空间甚至度量空间都可能不是 sober 的。事实上，有理数的拓扑空间已经可能不是 sober 的~\cite[Example~8.14(iv)]{fourman-scott:sheaves-and-logic}。\par}
+\end{exercise}
+
+\begin{exercise}[完备度量空间是 sober 的]
+一个\emph{度量空间} 是一个集合~$Y$ 连同关系~$d \subseteq Y \times Y \times \QQ_{\geq0}$，记为~``$d(x,y) \leq q$''，满足以下公理。
+\begin{align*}
+  d(x,y) \leq q \wedge q \leq r &\Longrightarrow d(x,y) \leq r \\
+  (\forall r \in \QQ_{> q}\+ d(x,y) \leq r) &\Longrightarrow d(x,y) \leq q \\
+  &\mathrel{\phantom{\Longrightarrow}} \exists q \in \QQ_{\geq0}\+ d(x,y) \leq q \\
+  &\mathrel{\phantom{\Longrightarrow}} d(x,x) \leq 0 \\
+  d(x,y) \leq 0 &\Longrightarrow x = y \\
+  d(x,y) \leq q &\Longrightarrow d(y,x) \leq q \\
+  d(x,y) \leq q \wedge d(y,z) \leq r &\Longrightarrow d(x,z) \leq q+r
+\end{align*}
+度量空间~$Y$ 中的一个\emph{柯西过程}（或\emph{多值调制柯西序列}）是一个映射~$\alpha : \QQ_{>0} \to P(Y)$，使得所有集合~$\alpha(q)$ 都是 inhabited 的，并且对所有~$q,q' \in \QQ_{>0}$ 和~$x \in \alpha(q), x' \in \alpha(q')$，有~$d(x,x') \leq q + q'$。这样的过程\emph{收敛到}~$x_0 \in Y$，当且仅当对所有~$q \in \QQ_{>0}$ 和~$x \in \alpha(q)$，有~$d(x,x_0) \leq q$。一个度量空间~$Y$ 是\emph{完备的}，当且仅当~$Y$ 中的每个柯西过程都收敛。
+
+在不使用排中律的情况下，验证任何完备度量空间都是 sober 的。\smallskip
+
+\noindent{\scriptsize\emph{注记。} 在可数选择公理存在的情况下，任何柯西过程都可以细化成一个柯西序列。在没有它的情况下，然而，使用柯西序列的等价类进行熟悉的完备化构造无法产生一个柯西完备的空间。相比之下，任何柯西序列，更一般地说，任何柯西过程，都在柯西过程的等价类空间中收敛。\par}
+\end{exercise}
+
+\begin{exercise}[帧的同构]\label{ex:isomorphisms-of-frames}
+证明一个帧同态~$\alpha : A \to A'$ 是同构（即，存在逆帧同态）当且仅当~$\alpha$ 是满射并且反映序关系（即，$\alpha(U) \preceq \alpha(V) \Rightarrow U \preceq V$）。
+\end{exercise}
+
+\begin{exercise}[Locale 的协变方法]
+设~$A$ 是一个帧。
+\begin{alphlist}[start=3]
+\item 通过非直谓构造
+\[ \bigwedge_{i \in I} U_i = \bigvee\{ V \in A \,|\, \text{对所有~$i \in I$，$V \preceq U_i$} \}. \]
+证明~$A$ 包含任意（集索引的）交（尽管帧同态不要求保持它们）。
+\item 拓扑空间的开集帧中的任意交是什么？
+\item 证明对任何帧同态~$\alpha : A \to A'$，存在一个单调映射~$\beta : A' \to A$，使得~\emph{$\beta$ 是~$\alpha$ 的右伴随}，即对所有~$U \in A$ 和~$V \in A'$，
+\[ \alpha(U) \preceq V \quad\text{iff}\quad U \preceq \beta(V). \]
+\end{alphlist}
+{\scriptsize\emph{注记。} 基于第 (c) 部分的观察，可以发展一种 locale 的\emph{协变方法}，其中 locale 映射~$X \to X'$ 被定义为某种形式的映射~$\OOO(X) \to \OOO(X')$~\cite{picado-pultr:covariant}。\par}
+\end{exercise}
+
+\begin{exercise}[作为完全素滤子的点]\label{ex:points-as-filters}
+验证 locale~$X$ 的点与~$\OOO(X)$ 的完全素滤子之间存在典范的一一对应。
+\end{exercise}
+
+\begin{exercise}[稠密开集]\label{ex:dense-opens}
+一个 locale 的开集~$U$ 是\emph{稠密的}，当且仅当对任何开集~$V$，$U \wedge V = \bot$ 蕴含~$V = \bot$。
+\begin{alphlist}[start=2]
+\item 设~$M$ 是一个集合，赋予离散拓扑。证明开集~$U \in \OOO(L(M))$ 是稠密的，当且仅当对任何元素~$x \in M$，$\neg\neg(x \in U)$。
+\item 设~$\varphi$ 是一个真值，因此是单点 locale~$\pt$ 的一个开集。证明~$\varphi$ 在~$\pt$ 中稠密，当且仅当~$\neg\neg\varphi$。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[空间 locale 的刻画]
+设~$X$ 是一个 locale。证明以下条件等价。
+\begin{alphlist}[start=3]
+\item 对任何开集~$U, V \in \OOO(X)$：如果对~$X$ 的所有点~$x$，$x \inplus U \Rightarrow y \inplus V$，则~$U \preceq V$。
+\item 对任何开集~$U, V \in \OOO(X)$：如果对~$X$ 的所有点~$x$，$x \inplus U \Leftrightarrow y \inplus V$，则~$U = V$。
+\item 存在一个拓扑空间~$Y$ 和一个满的 locale 态射~$L(Y) \to X$。（一个 locale 态射是\emph{满的}，当且仅当其底层帧同态是单射的。）
+\item 典范态射~$L(\Pt(X)) \to X$ 是同构。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[根理想的帧]\label{ex:frame-of-radical-ideals}
+设~$A$ 是一个环。我们按包含关系对~$A$ 的理想集合~$\Idl(A)$ 进行排序。（关于一些代数预备知识，参见第~\ref{sec:algebraic-preliminaries} 节。）
+\begin{alphlist}[start=2]
+\item 验证~$\Idl(A)$ 有任意交和并，分别由理想的交集和和给出，但一般情况下它不是一个帧。\smallskip
+
+{\scriptsize\emph{提示。} 分配律在多项式环~$\QQ[X,Y]$ 中失败。\par}
+\item 证明根理想的子偏序集~$\Rad(A)$ 是一个帧，具有相同的有限交，但并集由~$\Idl(A)$ 中计算的并集的根给出。
+\item\label{item:join-top} 设~$\varphi$ 是一个真值。设~$\{\top\,|\,\varphi\}$ 是~$\Rad(A)$ 的平凡子集，当且仅当~$\varphi$ 时包含顶元素~$\sqrt{(1)}$。验证在~$\Rad(A)$ 中，
+\[ \bigvee\{\top\,|\,\varphi\} = \{ f \in A \,|\, \text{$f$ 是幂零的或~$\varphi$} \}. \]
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[Locale 的余积]
+\begin{alphlist}[start=3]
+\item 证明帧的范畴有小乘积。
+\item 推导出 locale 的范畴有余积。\smallskip
+
+{\scriptsize\emph{注记。} locale 的范畴也有小乘积；练习~\ref{ex:products-of-locales} 专门讨论这个事实。\par}
+\item 设~$M$ 是一个集合，赋予离散拓扑。证明~$L(M)$ 是余积~$\coprod_{x \in M} \pt$。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[局部 locale]\label{ex:local-locales}
+一个 locale~$X$ 是\emph{局部的}，当且仅当对任何开覆盖~$\top = \bigvee_i U_i$，存在一个指标~$i$ 使得~$\top = U_i$。（例如，环~$A$ 的谱是局部的，当且仅当~$A$ 是局部环。）
+证明任何局部 locale 都有一个典范点，称为其\emph{焦点}。
+\end{exercise}
+
+\begin{exercise}[到离散空间的映射]
+设~$X$ 是一个 locale。设~$A$ 是一个集合，赋予离散拓扑。证明态射~$X \to L(A)$ 与~$X$ 的开集族~$(U_a)_{a \in A}$ 有典范对应，使得~$\top = \bigvee_{a \in A} U_a$ 且~$U_a \wedge U_b \preceq \bigvee\{ \top \,|\, a = b \}$。
+\end{exercise}
+
+\section{几何理论和层模型}
+
+\subsection{几何理论}
+\label{sec:geometric-theories}
+
+\begin{definition}\label{defn:geometric-theory}
+一个\emph{几何理论} 由以下部分组成
+\begin{enumerate}
+  \item 一组类型：$X$, $Y$, $Z$, \ldots
+  \item 一组函数符号：$f : X \times Y \to Z$, \ldots
+  \item 一组关系符号：$R \hookrightarrow X \times Y \times Z$, \ldots
+  \item 一组作为公理的几何相继式：$\varphi \vdash_{x:X, y:Y} \psi$, \ldots
+\end{enumerate}
+一个\emph{几何相继式}（在某个上下文~$x_1\?X_1,\ldots,x_n\?X_n$ 中）是一个只使用成分 ${=}\ {\top}\ {\wedge}\ {\bot}\ {\vee}\ {\bigvee}\ {\exists}$ 和关系符号（但不使用 ${\Rightarrow}\ {\forall}$）构建的公式。我们遵循通常的约定，将否定理解为对~$\bot$ 的蕴含的语法糖。符号~``$\bigvee$'' 指任意集族索引的公式的析取。该理论\emph{证明}一个相继式~$\sigma$，当且仅当存在~$\sigma$ 的一个\emph{推导}，其中推导类由公理和表~\ref{table:geometric-logic} 中显示的规则归纳生成。\footnote{由于无穷析取，需要注意不要在推导的定义中“内置”选择公理。更具体地说，我们允许 inhabited 的子推导集合，而不是要求子推导由一个函数给出。在~CZF 中实现的细节可以在文献~\cite[Definition~5.2]{rathjen:barr} 中找到。}
+\end{definition}
+
+关于定义~\ref{defn:geometric-theory} 的更详细版本，我们参考了文献~\cite[Section~D1.1]{johnstone:elephant}。
+
+\begin{table}[ht]
+  \tbl{几何逻辑的规则}{\begin{minipage}{0.85\textwidth}
+    \centering
+    \medskip
+
+    \textnormal{结构规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi \seq{\vec x} \varphi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\varphi \seq{\vec x} \psi$}
+      \AxiomC{$\psi \seq{\vec x} \chi$}
+      \BinaryInfC{$\varphi \seq{\vec x} \chi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\varphi \seq{\vec x} \psi$}
+      \UnaryInfC{$\varphi[\vec s/\vec x] \seq{\vec y} \psi[\vec s/\vec x]$}
+    \end{prooftree}
+    \hfill\phantom{a}
+    \bigskip
+
+    \textnormal{合取的规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi \seq{\vec x} \top$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi \wedge \psi \seq{\vec x} \varphi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi \wedge \psi \seq{\vec x} \psi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\varphi \seq{\vec x} \psi$}
+      \AxiomC{$\varphi \seq{\vec x} \chi$}
+      \BinaryInfC{$\varphi \seq{\vec x} \psi \wedge \chi$}
+    \end{prooftree}
+    \phantom{a}\hfill
+    \bigskip
+
+    \textnormal{有限析取的规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\bot \seq{\vec x} \varphi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi \seq{\vec x} \varphi \vee \psi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\psi \seq{\vec x} \varphi \vee \psi$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\varphi \seq{\vec x} \chi$}
+      \AxiomC{$\psi \seq{\vec x} \chi$}
+      \BinaryInfC{$\varphi \vee \psi \seq{\vec x} \chi$}
+    \end{prooftree}
+    \phantom{a}\hfill
+    \bigskip
+
+    \textnormal{无穷析取的规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\varphi_{i_0} \seq{\vec x} \bigvee_{i \in I} \varphi_i$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\varphi_i \seq{\vec x} \chi \text{ 对每个~$i \in I$}$}
+      \UnaryInfC{$\bigvee_{i \in I} \varphi_i \seq{\vec x} \chi$}
+    \end{prooftree}
+    \phantom{a}\hfill
+    \bigskip
+
+    \textnormal{存在量词的双规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \Axiom{$\varphi \ \fCenter\seq{\vec x, y} \psi$}
+      \doubleLine
+      \UnaryInf{$\exists y\?Y\+ \varphi\ \fCenter\seq{\vec x} \psi$}
+    \end{prooftree}
+    \hfill\phantom{a}
+    \bigskip
+
+    \textnormal{混合规则（在存在蕴含规则时是不必要的）} \\\smallskip
+    \vspace{-0.5em}
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$(\bigvee_i \varphi_i) \wedge \psi \seq{\vec x} \bigvee_i (\varphi_i \wedge \psi)$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$(\exists y\?Y\+ \varphi) \wedge \psi \seq{\vec x} \exists y\?Y\+ (\varphi \wedge \psi)$}
+    \end{prooftree}
+    \hfill\phantom{a}
+    \bigskip
+
+    \textnormal{等词的规则} \\\smallskip
+    \vspace{-0.5em}
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\top \seq{x} x = x$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$(\vec x = \vec y) \wedge \varphi \seq{\vec z} \varphi[\vec y/\vec x]$}
+    \end{prooftree}
+    \hfill\phantom{a} \\[0.5em]
+    （``$\vec x = \vec y\,$'' 是~``$x_1 = y_1 \wedge \cdots \wedge x_n = y_n$'' 的缩写。）%
+  \end{minipage}}
+  \label{table:geometric-logic}
+\end{table}
+
+\begin{table}[ht]
+  \tbl{无穷直觉主义一阶逻辑的规则}{\begin{minipage}{0.85\textwidth}
+    \centering
+    \medskip
+
+    （结构规则以及~${=}\ {\top}\ {\wedge}\ {\bot}\ {\vee}\ {\bigvee}\ {\exists}$ 的规则如表~\ref{table:geometric-logic}）
+    \medskip
+
+    \textnormal{无穷合取的规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \AxiomC{$\phantom{\seq{\vec x}}$}
+      \UnaryInfC{$\bigwedge_{i \in I} \varphi_i \seq{\vec x} \varphi_{i_0}$}
+    \end{prooftree}
+    \hfill
+    \begin{prooftree}
+      \AxiomC{$\psi \seq{\vec x} \varphi_i \text{ 对每个~$i \in I$}$}
+      \UnaryInfC{$\psi \seq{\vec x} \bigwedge_{i \in I} \varphi_i$}
+    \end{prooftree}
+    \phantom{a}\hfill
+    \bigskip
+
+    \textnormal{蕴含的双规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \Axiom{$\varphi \wedge \psi\ \fCenter\seq{\vec x} \chi$}
+      \doubleLine
+      \UnaryInf{$\varphi\ \fCenter\seq{\vec x} \psi \Rightarrow \chi$}
+    \end{prooftree}
+    \phantom{a}\hfill
+    \bigskip
+
+    \textnormal{全称量词的双规则} \\\smallskip
+    \phantom{a}\hfill
+    \begin{prooftree}
+      \Axiom{$\varphi \ \fCenter\seq{\vec x, y} \psi$}
+      \doubleLine
+      \UnaryInf{$\varphi\ \fCenter\seq{\vec x} \forall y\?Y\+ \psi$}
+    \end{prooftree}
+    \hfill\phantom{a}
+    \bigskip
+
+  \end{minipage}}
+  \label{table:first-order-logic}
+\end{table}
+
+尽管表面上相似，但几何理论所扮演的角色与皮亚诺算术或策梅洛-弗兰克尔集合论等形式系统有着本质的不同。有许多显著的区别：
+\begin{enumerate}
+\item 形式系统通常具有基础性兴趣，并且可以有效地用作元理论。几何理论对于特定应用（例如，呈现空间）更有趣。这方面将在第~\ref{sec:presenting-frames} 节讨论。
+\item 形式系统通常带有一个预期模型；几何理论则没有。例如，群的几何理论将所有群作为模型；当我们写下群的公理时，我们并不是要捕捉任何一个特定群的性质。
+\item 形式系统通常要求是递归可公理化的。许多有趣的几何理论并非如此，并且确实包含不可数个类型、函数符号、关系符号或公理。几何理论还允许任意的集索引析取；为了使这有意义，几何理论的研究只能在足够丰富的背景理论中进行。
+\item 对于形式系统，通常有一个哥德尔完备性定理的版本：一个公式是可推导的，当且仅当它在所有模型中成立。相比之下，几何理论可以是一致的，但不承认任何基于集合的模型。一个例子是下面回顾的满射~$\NN \twoheadrightarrow \RR$ 的几何理论。
+\item 也许与形式系统最重要的区别是，几何理论（不像形式系统）通常依赖于给定的数学对象。例如，对每个环~$A$，都存在~$A$ 的素滤子的几何理论。这个理论将在第~\ref{sec:appl} 节中发挥关键作用。
+\end{enumerate}
+
+\begin{definition}一个几何理论~$\TT$ 的\emph{基于集合的模型}~$M$（或“塔斯基模型”）由以下部分组成
+\begin{enumerate}
+  \item 对每个类型~$X$，一个集合~$\brak{X}$，
+  \item 对每个函数符号~$f : X_1 \times \cdots \times X_n \to Y$，一个函数~$\brak{f} : \brak{X_1} \times \cdots \times \brak{X_n} \to \brak{Y}$，以及
+  \item 对每个关系符号~$R \hookrightarrow X_1 \times \cdots \times X_n$，一个关系~$\brak{R} \subseteq \brak{X_1} \times \cdots \times \brak{X_n}$
+\end{enumerate}
+使得~$M$ 验证了~$\TT$ 的公理。
+\end{definition}
+
+我们明确允许空的载体，即我们不要求集合~$\brak{X}$ 是 inhabited 的。
+几何理论的例子包括以下内容。
+\begin{enumerate}
+\item \emph{环的几何理论。} 这个理论有一个类型 $R$；五个函数符号：$0$ 和 $1$（零元），$-$（一元），$+$ 和 $\cdot$（二元）；没有关系符号；以及通常的公理，例如 $\top \vdash_{x:R,y:R} x + y = y + x$。
+
+环的理论的基于集合的模型是一个普通环。
+
+通过添加公理
+\begin{align*}
+  \top &\seq{x:R} (x = 0) \vee (\exists y\?R\+ xy = 1),
+\intertext{我们描述\emph{几何域}，并且通过对每个自然数~$n \geq 1$ 额外添加公理}
+  \top &\seq{a_0:R,\ldots,a_{n-1}:R} \exists x\?R\+ x^n + a_{n-1}x^{n-1} +
+  \cdots + a_1x + a_0 = 0,
+\end{align*}
+我们描述\emph{代数闭几何域}。（这个域条件被称为“几何的”，因为它可以表述为一个几何相继式。其他构造上不等价的条件，如“任何非零元素都可逆”或“任何非单位为零”，都不是几何相继式。）
+
+类似地，有幺半群、群等的几何理论。其中一些理论使用了几何逻辑支持的无穷析取：例如，正特征域的理论或挠群的理论的公理中有
+\[ \top \vdash \bigvee_{n \in \NN_{\geq 1}} (\underbrace{1 + \cdots + 1}_{\text{$n$ 个加数}} = 0)
+  \quad\text{或}\quad
+  \top \seq{g:G} \bigvee_{n \in \NN} (g^n = e). \]
+
+\item \emph{对象的几何理论。}\label{item:theory-of-objects}
+这个理论有一个类型 $X$，没有函数符号、关系符号或公理。这个理论的基于集合的模型就是一个集合。
+
+这个理论的一个变体是 inhabited 对象的理论，它有公理~$\top \vdash \exists x\?X\+ \top$。它的基于集合的模型恰好是 inhabited 的集合。
+
+\item\label{item:theory-of-surjections} \emph{满射~$f : \NN \twoheadrightarrow \RR$ 的几何理论。} 这个理论没有类型；没有函数符号；对每对~$\langle n,x \rangle \in \NN \times \RR$，有一个零元关系符号~$\varphi_{nx}$（读作~``$f$ 将~$n$ 映射到~$x$''）；以及以下公理：
+\begin{enumerate}
+\item 对每个~$n \in \NN$，公理~$\top \vdash \bigvee_{x \in \RR} \varphi_{nx}$，表达~$f$ 是全局的。
+\item 对每个~$n \in \NN$ 和每个~$x,y \in \RR$，公理~$\varphi_{nx} \wedge \varphi_{ny} \vdash \bigvee\{ \top \,|\, x = y \}$，表达~$f$ 是单值的。\footnote{析取是在集合~$\{ \top \,|\, x = y \}$ 上进行的。这是一个特定的公式的平凡子集；当且仅当~$x = y$ 时它是 inhabited 的（由公式~$\top$）。因此，如果~$x = y$，这个公理读作~$\varphi_{nx} \wedge \varphi_{ny} \vdash \top$，可以省略；如果~$x \neq y$，这个公理读作~$\varphi_{nx} \wedge \varphi_{ny} \vdash \bot$。如果我们在构造性元理论中工作，我们不能进行这种情形区分。}
+\item 对每个~$x \in \RR$，公理~$\top \vdash \bigvee_{n \in \NN} \varphi_{nx}$，表达~$f$ 是满射的。
+\end{enumerate}
+
+这个几何理论的一个模型由一个~$(\NN \times \RR)$-索引的真值族组成，即~$\NN \times \RR$ 的一个子集~$G$，满足那些使得~$G$ 成为满射~$\NN \twoheadrightarrow \RR$ 的图的公理。
+
+\item \emph{戴德金切割的几何理论。}\label{par:dedekind-cuts}
+这个理论没有类型；没有函数符号；对每个有理数~$x$，有零元关系符号~$\alpha_x$ 和~$\beta_x$（读作~``$x$ 包含在下（上）切割中''）；以及以下公理，阐明了切割是有界的、圆整的、开放的和定位的：
+\begin{align*}
+  \top &\vdash \textstyle\bigvee_{x \in \QQ} \alpha_x \\
+  \top &\vdash \textstyle\bigvee_{x \in \QQ} \beta_x \\
+  \alpha_y &\vdash \alpha_x & \text{(对每个~$x,y \in \QQ$，且~$x < y$)} \\
+  \beta_x &\vdash \beta_y & \text{(对每个~$x,y \in \QQ$，且~$x < y$)} \\
+  \alpha_x &\vdash \textstyle\bigvee_{y > x} \alpha_y & \text{(对每个~$x \in \QQ$)} \\
+  \beta_y &\vdash \textstyle\bigvee_{x < y} \beta_x & \text{(对每个~$y \in \QQ$)} \\
+  \alpha_x \wedge \beta_y &\vdash \bot & \text{(对每个~$x,y \in \QQ$，且~$x \geq y$)} \\
+  \top &\vdash \alpha_x \vee \beta_y & \text{(对每个~$x,y \in \QQ$，且~$x < y$)}
+\end{align*}
+
+这个几何理论的一个模型由两个有理数索引的真值族组成，因此是两个子集~$L,U \subseteq \QQ$，使得~$\langle L,U \rangle$ 是一个戴德金切割。
+
+\item \emph{给定环~$A$ 的素理想的几何理论。} 在经典交换代数中，环~$A$ 的\emph{素理想}概念是基本的。对应于定义（在第~\ref{sec:algebraic-preliminaries} 节回顾），素理想的几何理论没有类型；没有函数符号；对每个元素~$x \in A$，有一个关系符号~``$V(x)$''；以及以下公理：
+\begin{align*}
+  \top &\vdash V(0) \\
+  V(x) \wedge V(y) &\vdash V(x+y) & \text{(对每个~$x,y \in A$)} \\
+  V(x) &\vdash V(xy) & \text{(对每个~$x,y \in A$)} \\
+  V(1) &\vdash \bot \\
+  V(xy) &\vdash V(x) \vee V(y) & \text{(对每个~$x,y \in A$)}
+\end{align*}
+
+对于许多目的，素\emph{滤子}的理论实际上更相关。\footnote{这并不是说构造性数学中素理想的所有问题在转向素滤子时都会消失。有一段时间人们认为，如果环的谱被定义为其素滤子的拓扑空间，代数几何就可以构造性地发展~\cite[Section~3]{lawvere:icm-address}，但这个希望被证明太天真了。André Joyal 给出了一个没有素滤子的环理论的非平凡层模型的显式例子~\cite[pp.~200f.]{tierney:spectrum}。} 在经典数学中，环的素滤子就是素理想的补集；在构造性数学中，谨慎的做法是将素理想颠倒过来，直接公理化这个概念。因此，$A$ 的素滤子理论没有类型，没有函数符号，对每个元素~$x \in A$ 有一个关系符号~``$D(x)$''，以及以下公理：
+\begin{align*}
+  D(0) &\vdash \bot \\
+  D(x+y) &\vdash D(x) \vee D(y) & \text{(对每个~$x,y \in A$)} \\
+  D(xy) &\vdash D(x) & \text{(对每个~$x,y \in A$)} \\
+  \top &\vdash D(1) \\
+  D(x) \wedge D(y) &\vdash D(xy) & \text{(对每个~$x,y \in A$)}
+\end{align*}
+
+\item \emph{域的自同构的几何理论。}\label{par:theory-automorphisms}
+设~$L|k$ 是一个域扩张。固定~$k$ 的自同构~$L \to L$ 的理论对每对~$\langle x,y \rangle \in L$ 有一个零元关系符号~``$\sigma_{xy}$''，以及以下公理：
+\begin{align*}
+  \top &\vdash \bigvee_y \sigma_{xy} & \text{(对每个~$x \in L$)} \\
+  \top &\vdash \bigvee_x \sigma_{xy} & \text{(对每个~$y \in L$)} \\
+  \sigma_{xy} \wedge \sigma_{xy'} &\vdash \bigvee\{ \top \,|\, y = y' \} & \text{(对每个~$x,y,y' \in L$)} \\
+  \sigma_{xy} \wedge \sigma_{x'y} &\vdash \bigvee\{ \top \,|\, x = x' \} & \text{(对每个~$x,x',y \in L$)} \\
+  \top &\vdash \sigma_{00} \\
+  \top &\vdash \sigma_{11} \\
+  \sigma_{xy} \wedge \sigma_{x'y'} &\vdash \sigma_{x+x',y+y'} & \text{(对每个~$x,x',y,y' \in L$)} \\
+  \sigma_{xy} \wedge \sigma_{x'y'} &\vdash \sigma_{xx',yy'} & \text{(对每个~$x,x',y,y' \in L$)} \\
+  \top &\vdash \sigma_{xx} & \text{(对每个~$x \in k$)}
+\end{align*}
+这个理论的一个模型（可以被重新组织为）经典伽罗瓦群~$L|k$ 的一个元素。
+
+\item \emph{不一致的几何理论。} 这个理论没有类型、函数符号或关系，但有一个公理~$\top \vdash \bot$。这个理论不承认任何基于集合的模型。
+
+\item \emph{空的几何理论。} 这个理论没有任何类型、函数符号、关系或公理。这个理论恰好有一个基于集合的模型，即空结构。
+\end{enumerate}
+
+\paragraph{从经典证明中提取构造性内容。}\label{par:barr}
+几何逻辑在具有丰富应用所需的足够表达力和保持足够限制性以使\emph{Barr 定理}成立之间取得了良好的平衡。该定理涉及从几何相继式的证明中消除经典推理，它有一个简单但仍然有用和一个更复杂的版本：
+\begin{enumerate}
+\item 如果无穷经典逻辑（经典逻辑扩展了集索引的合取和析取）证明了一个几何相继式，那么几何逻辑也能证明它。
+\item 如果带有排中律和选择公理的特定版本的扩展类型理论证明了一个几何相继式，那么几何逻辑也能证明它。
+\end{enumerate}
+Barr 定理对构造性代数有影响，正如 Gavin Wraith 所指出的~\cite{wraith:intuitionistic-algebra}。
+例如，\emph{零点定理} 是以下陈述：对代数闭域~$K$ 上的任何多项式系统~$f_1,\ldots,f_n \in K[X_1,\ldots,X_m]$，要么多项式~$f_i$ 有一个公共零点，要么存在多项式~$g_i$ 使得~$1 = \sum_i f_i g_i$（这样的表达式是公共零点不存在的一个\emph{代数见证}）。
+
+零点定理是经典数学的一个定理，其通常的证明使用了选择公理。由于它可以表述为代数闭几何域的几何理论上的一个几何相继式，Barr 定理蕴含也存在一个构造性证明，事实上甚至是一个纯粹的几何证明。
+
+Barr 定理的简单版本是构造性的，虽然我们不会在本稿的其余部分使用它，但我们借此机会给出一个自包含的证明。该证明描述了一种从几何相继式的证明中消除排中律的显式方法。
+
+相比之下，完整版本不是构造性的。\footnote{建立 Barr 定理完整版本的教科书论证~\cite[Theorem~7.57]{johnstone:topos-theory} 需要选择公理。但最近 Michael Rathjen 能够将所需的元理论降低到~ZF~\cite[Remark~4.2]{rathjen:barr}，通过在力迫扩张上相对于哥德尔可构造宇宙~$L$ 的内部工作，其中 Barwise 完备性定理适用。据我们所知，Barr 定理相对于~CZF 或~IZF 的精确强度尚未被精确校准。特别地，这是一个悬而未决的问题~\cite{henry:question-barr}，即 Barr 定理是否蕴含排中律，尽管如果它不蕴含，那将是一个重大的意外。}
+这使我们处于一个奇特的情况：我们被非构造性地承诺存在某些构造性证明，但没有得到任何指示说明如何找到这些证明，或者它们的长度上界是什么。
+
+然而，柏拉图式地知道这些证明存在仍然是值得的，因为我们可以确信寻找这些证明不会注定失败。确实，对于零点定理的例子，一个构造性证明在文献~\cite[Theorem~9.7]{lombardi-quitte:constructive-algebra} 中给出。
+
+此外，如果人们对构造性证明感兴趣，不是因为它们的算法内容或它们传达的数学见解，而是更实际地为了它们在层模型等中的应用，那么不显式地拥有它们是完全可忍受的。
+
+为了精确陈述 Barr 定理的简单版本，我们回顾一下，几何逻辑的规则已在表~\ref{table:geometric-logic} 中定义；无穷直觉主义一阶逻辑的规则已在表~\ref{table:first-order-logic} 中定义；无穷经典逻辑是扩展了排中律的无穷直觉主义逻辑。
+\begin{theorem}[Barr 定理，简单版本]
+\label{thm:baby-barr}
+设~$\TT$ 是一个几何理论。设~$\sigma$ 是~$\TT$ 的签名上的一个几何相继式。那么以下陈述等价。
+\begin{enumerate}
+\item 在几何逻辑中存在一个~$\TT$-推导的~$\sigma$。
+\item 在无穷直觉主义逻辑中存在一个~$\TT$-推导的~$\sigma$。
+\item 在无穷经典逻辑中存在一个~$\TT$-推导的~$\sigma$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}显然 (1) 蕴含 (3)。
+
+为了证明 (3) 蕴含 (2)，我们结合双重否定翻译和弗里德曼的“非平凡出口延续”技巧。我们给出论证主旨的概要，省略冗长的验证。设~$\sigma \equiv (\alpha \seq{\vec a} \beta)$。为了记号简单，我们假设上下文~$\vec a$ 是空的，尽管如果注意避免变量捕获，以下所有内容都可以适应非空情况。
+
+我们引入算子~$\nabla$，定义~$\nabla\varphi \defeqv ((\varphi \Rightarrow \beta) \Rightarrow \beta)$。这个算子是一个\emph{局部算子}~\cite[Section~14.5]{goldblatt:topoi}，因为对任何上下文~$\vec x$ 中的公式~$\varphi$，无穷直觉主义逻辑证明以下相继式：
+\[
+\top \seq{\vec x} (\varphi \Rightarrow \nabla\varphi),\
+\top \seq{\vec x} (\nabla\nabla\varphi \Rightarrow \nabla\varphi),\
+\top \seq{\vec x} ((\nabla\varphi \wedge \nabla\psi) \Leftrightarrow \nabla(\varphi \wedge \psi)).
+\]
+然后我们对~$\TT$ 的签名上的无穷一阶公式建立~\emph{$\nabla$-翻译}~$\varphi \mapsto \varphi^\nabla$，如表~\ref{table:nabla-translation} 所述。
+
+\begin{table}[ht]
+  \tbl{$\nabla$-翻译的定义}{\begin{minipage}{\textwidth}\begin{align*}
+    (x = y)^\nabla &\defeqv \nabla(x = y) \\
+    R(x_1,\ldots,x_n)^\nabla &\defeqv \nabla(R(x_1,\ldots,x_n)) \\
+    \top^\nabla &\defeqv \top \quad \\
+    \bot^\nabla &\defeqv \nabla\bot \\
+    (\varphi \wedge \psi)^\nabla &\defeqv \varphi^\nabla \wedge \psi^\nabla &
+    \textstyle (\bigwedge_i \varphi_i)^\nabla &\defeqv \textstyle \bigwedge_i \varphi_i^\nabla \\
+    (\varphi \vee \psi)^\nabla &\defeqv \nabla(\varphi^\nabla \vee \psi^\nabla) &
+    \textstyle (\bigvee_i \varphi_i)^\nabla &\defeqv \textstyle \nabla(\bigvee_i \varphi_i^\nabla) \\
+    (\varphi \Rightarrow \psi)^\nabla &\defeqv (\varphi^\nabla \Rightarrow \psi^\nabla) \\
+    (\forall x\?X\+ \varphi)^\nabla &\defeqv (\forall x\?X\+ \varphi^\nabla) &
+    (\exists x\?X\+ \varphi)^\nabla &\defeqv \nabla(\exists x\?X\+ \varphi^\nabla)
+  \end{align*}\end{minipage}}
+  \label{table:nabla-translation}
+\end{table}
+
+通过对公式或推导的结构进行冗长但直接的归纳计算，可以建立以下性质。
+\begin{alphlist}
+\item 对任何上下文~$\vec y$ 中的无穷一阶公式~$\varphi$，无穷直觉主义逻辑证明~$\nabla(\varphi^\nabla) \seq{\vec x} \varphi^\nabla$。
+\item 对任何上下文~$\vec x$ 中的几何公式~$\varphi$，无穷直觉主义逻辑证明~$\varphi^\nabla \mathrel{\dashv\vdash\!\!\!_{\vec x}} \nabla\varphi$。
+\item 对无穷经典逻辑中相继式~$\varphi \seq{\vec x} \psi$ 的任何推导，在无穷直觉主义逻辑中存在推导~$\varphi^\nabla \seq{\vec x} \psi^\nabla$。这个性质基于以下事实：排中律的~$\nabla$-翻译，
+\[ \top \seq{\vec x} \nabla(\varphi^\nabla \vee (\varphi^\nabla \Rightarrow \nabla\bot)), \]
+在直觉主义中是可证明的。
+\end{alphlist}
+结合这些要素，无穷经典逻辑中给定的~$\sigma \equiv (\alpha \vdash \beta)$ 的推导可以被转换，给出无穷直觉主义逻辑中以下推导：
+\[
+  \alpha \vdash
+  \nabla\alpha \vdash
+  \alpha^\nabla \vdash
+  \beta^\nabla \vdash
+  \nabla\beta \equiv
+  ((\beta \Rightarrow \beta) \Rightarrow \beta) \vdash
+  \beta.
+\]
+
+为了证明 (2) 蕴含 (1)，我们对几何公式~$\alpha$ 和无穷一阶公式~$\varphi$ 定义语义~``$\alpha \models \varphi$''，如表~\ref{table:classifying-topos} 中的子句。为了记号简单，我们限制在命题情形，即假设~$\TT$ 的类型集为空。
+然后可以通过归纳建立该语义的以下性质：
+\begin{alphlist}[start=4]
+\item 如果~$\TT$ 证明~$\beta \vdash \alpha$（在几何逻辑中），则~$\alpha \models \varphi$ 蕴含~$\beta \models \varphi$。
+\item 如果~$\TT$ 证明~$\alpha \dashv\vdash \bigvee_i \beta_i$（几何地），并且如果对所有指标~$i$，$\beta_i \models \varphi$，则~$\alpha \models \varphi$。
+\item\label{item:baby-geom} 如果~$\varphi$ 是一个几何公式，则~$\alpha \models \varphi$ 当且仅当~$\TT$ 证明~$\alpha \vdash \varphi$（在几何逻辑中）。
+\item\label{item:baby-sound} 如果一阶相继式~$(\varphi \vdash \psi)$ 在无穷直觉主义逻辑中可从~$\TT$ 的公理推导，则~$\top \models (\varphi \Rightarrow \psi)$。
+\end{alphlist}
+然后我们可以如下得出结论。假设~$(\varphi \vdash \psi)$ 在无穷直觉主义逻辑中是可推导的。由~(\ref{item:baby-sound})，我们有~$\top \models (\varphi \Rightarrow \psi)$。由表~\ref{table:classifying-topos} 中蕴含的子句，我们有~$\varphi \models \psi$。由~(\ref{item:baby-geom})，在几何逻辑中存在一个~$\TT$-推导的~$\varphi \vdash \psi$。
+\end{proof}
+
+\begin{remark}定理~\ref{thm:baby-barr} 证明中建立的语义与第~\ref{sec:presenting-frames} 节和第~\ref{sec:sheaf-semantics} 节回顾的~$\TT$ 的\emph{分类 locale} 的层语义一致。在非命题情况下，该语义与~$\TT$ 的\emph{分类拓扑斯}的稍更一般的拓扑斯语义一致~\cite[Section~2]{caramello:tst}。证明中定义的局部算子切出了分类拓扑斯的某个布尔子拓扑斯。另一种证明通过切割消除进行~\cite[Section~6]{rathjen:barr}；另见文献~\bracketedrefcite{dyckhoff-negri:geometrisation}，以及关于证明论化简背景的文献~\bracketedrefcite{rathjen-toppel:reduction}，Barr 定理是其中的一个例子。
+\end{remark}
+
+\begin{table}[ht]
+  \tbl{$\TT$ 的\emph{分类拓扑斯}的语义（命题情形）}{\begin{tabular}{@{}l@{\ \ }c@{\ \ }l@{}}
+    $\alpha \models \beta$ &iff& $\TT$ 证明~$\alpha \vdash \beta$（在几何逻辑中）\qquad（对~$\beta$ 是一个关系符号） \\
+    $\alpha \models \top$ &iff& 真 \\
+    $\alpha \models \varphi \wedge \psi$ &iff& $\alpha \models \varphi$ 且 $\alpha \models \psi$ \\
+    $\alpha \models \bigvee_i \varphi_i$ &iff& 存在一个几何公式族~$(\beta_k)_{k \in K}$ 使得 \\ &&\qquad $\TT$ 证明~$\alpha \dashv\vdash \bigvee_k \beta_k$，并且对每个指标~$k \in K$， \\ &&\qquad\qquad 存在一个指标~$i \in I$ 使得~$\beta_k \models \varphi_i$ \\
+    $\alpha \models (\varphi \Rightarrow \psi)$ &iff& 对任何几何公式~$\beta$，如果~$\TT$ 证明~$\beta \vdash \alpha$， \\ &&\qquad 并且如果~$\beta \models \varphi$，则~$\beta \models \psi$
+  \end{tabular}}
+  \label{table:classifying-topos}
+\end{table}
+
+\subsection{用理论呈现帧}
+\label{sec:presenting-frames}
+
+\begin{definition}一个几何理论~$\TT$ 是\emph{命题的}，当且仅当它的类型集为空。\end{definition}
+
+因此，一个命题几何理论仅由一组零元关系符号和一组公理组成。与任何这样的理论~$\TT$ 相关联的是它的\emph{林登鲍姆代数}：这是~$\TT$ 的签名上的几何公式在~$\TT$-可证明等价下模掉的偏序集，序关系由~$[\varphi] \preceq [\psi]$ 给出，当且仅当~$\TT$ 证明~$\varphi \vdash \psi$。
+
+林登鲍姆代数是一个帧，有限交由~$[\varphi] \wedge [\psi] = [\varphi \wedge \psi]$ 给出，集索引并由~$\bigvee_i [\varphi_i] = [\bigvee_i \varphi_i]$ 给出；\footnote{这个对集索引并的简短描述从每个等价类中选择代表，因此仅在存在选择公理的情况下才有意义。在构造性元理论中，我们最好写成~$\bigvee_{i \in I} M_i = [\bigvee_{\varphi \in \bigcup_i M_i} \varphi]$。} 我们可以将林登鲍姆代数视为由~$\TT$ 的零元关系符号在~$\TT$ 的公理下生成的自由帧。我们对林登鲍姆代数的兴趣源于它给出了一个 locale：
+
+\begin{definition}一个命题几何理论的\emph{分类 locale}~$L(\TT)$ 是以~$\TT$ 的林登鲍姆代数作为其底层帧的 locale。\end{definition}
+
+验证~$L(\TT)$ 的点与~$\TT$ 的基于集合的模型有典范的一一对应是一个有益的练习。这个观察也解释了为什么我们不能希望构造任意的、非命题的几何理论的分类 locale：任何 locale 只有一组点，但任意的几何理论可以有真类的基于集合的模型。（然而，存在任何相干理论的\emph{分类算术空间}~\cite{vickers:sketches} 和任何几何理论的\emph{分类拓扑斯}~\cite[Section~2]{caramello:tst}。）
+
+许多 locale 可以富有成效地描述为某个命题几何理论的分类 locale。例如：
+\begin{enumerate}
+\item \emph{Locale 实线} 是戴德金切割理论的分类 locale。它的点是该理论的模型，即戴德金实数，并且点集上诱导的拓扑与实数上的通常欧几里得拓扑重合。
+
+Locale 开单位区间是同一理论的分类 locale，但附加了公理~$\top \vdash \alpha_0 \wedge \beta_1$。
+\item \emph{满射~$\NN \twoheadrightarrow \RR$ 的 locale} 是满射~$\NN \twoheadrightarrow \RR$ 的理论的分类 locale。
+\item 环~$A$ 的\emph{谱} 是~$A$ 的素滤子理论的分类 locale。这个 locale 的点拓扑空间是代数几何中熟悉的扎里斯基谱。\footnote{在经典数学中，谱通常被定义为素理想的拓扑空间，而不是素滤子。然而，在经典数学中，素理想和素滤子之间存在典范的一一对应，因此人们也可以在定义中使用滤子而不是理想。$A$ 的素理想的分类 locale 也存在，并且以~$A$ 的素理想作为其点，但其点拓扑空间上诱导的拓扑是\emph{平坦拓扑}或\emph{余扎里斯基拓扑}~\cite{tarizadeh:flat}，而不是普通的扎里斯基拓扑~\cite[Proposition~4.5]{johnstone:rings-fields-and-spectra}。}
+\item 域扩张~$L|k$ 的\emph{Locale 伽罗瓦群} 是固定~$k$ 的环自同构~$L \to L$ 的理论的分类 locale。
+\item \emph{空 locale} 是不一致理论的分类 locale。
+\item \emph{单点 locale} 是空理论的分类 locale。
+\end{enumerate}
+
+正如我们经常只通过其点来指代拓扑空间（“$A$ 的素滤子的拓扑空间”），而不提及其拓扑一样，习惯上将“$A$ 的素滤子的命题几何理论的分类 locale”缩写为“$A$ 的素滤子的 locale”。
+
+\begin{remark}\label{rem:traditional-spaces}
+将实线或扎里斯基谱构造为拓扑空间的传统方法分三步进行：(1) 写下公理（分别是戴德金切割或素滤子的公理）。(2) 使用幂集公理和分离公理，构造戴德金实数的集合或素滤子的集合。(3) 在结果集上设计一个有用的拓扑。
+
+Locale 为我们提供了一种更经济且更概念化的方式来到达这些拓扑空间：它们可以作为相应分类 locale 的点拓扑空间获得。特别是，采用 localic 路线时，手动设计拓扑的第 (3) 步是不必要的。
+\end{remark}
+
+一般来说，不同的理论可以产生同构的分类 locale；这样的理论被称为\emph{Morita 等价的}。Olivia Caramello 在这个观察上建立了一个庞大的研究计划~\cite{caramello:tst}。
+
+反过来，任何 locale~$X$ 都是某个理论的分类 locale，即\emph{$X$ 的点的理论}。这个理论对每个开集~$U \in \OOO(X)$ 有一个零元关系符号~$\varphi_U$（读作“该点属于~$U$”）以及以下公理：
+\begin{align*}
+  \varphi_U &\vdash \varphi_V & \text{(对所有~$U,V \in \OOO(X)$，且~$U \preceq V$)} \\
+  \top &\vdash \varphi_\top \\
+  \varphi_U \wedge \varphi_V &\vdash \varphi_{U \wedge V} & \text{(对所有~$U,V \in \OOO(X)$)} \\
+  \varphi_{\bigvee_i U_i} &\vdash \bigvee_i \varphi_{U_i} & \text{(对每个集索引的开集族~$(U_i)_i$)}
+\end{align*}
+这些正是~$\OOO(X)$ 的完全素滤子的公理。从~$\OOO(X)$ 到这个理论的林登鲍姆代数的同构将开集~$U$ 映射到~$[\varphi_U]$。
+
+给定 locale 是否是空间性的问题与适当的\emph{理想对象}的存在性密切相关，这些理想对象的存在通常依赖于选择公理或其变体。例如，有以下结果（为了以熟悉的形式陈述结果，我们允许自己使用一点经典逻辑）。
+\begin{enumerate}
+\item 环~$A$ 的 localic 谱是空间的，当且仅当每个非平凡理想（属于与~$A$ 相关的某类环的）都包含在一个素理想中。
+\item 伽罗瓦扩张~$L|k$ 的 localic 伽罗瓦群是空间的，当且仅当在有限中间扩张~$L|E|k$ 上定义的任何~$k$-同态~$\sigma : E \to L$ 都能扩张到一个~$k$-同态~$L \to L$。
+\item Locale 实线是空间的，当且仅当戴德金实数的度量空间~$[0,1]$ 的每个开覆盖都有一个勒贝格数（即，如果度量空间~$[0,1]$ 是海涅-博雷尔紧致的）。
+\item 任何命题相干理论（即，只出现有限析取的命题几何理论）的分类 locale 是空间的这一陈述等价于布尔素理想定理~$\BPIT$。
+\end{enumerate}
+
+在这种图景中，locale 的开集可以被视为可能属于它们的理想点的有限逼近。例如，$\overline{\QQ}|\QQ$ 的 localic 伽罗瓦群的开集~$[\sigma_{\sqrt{2},-\sqrt{2}} \wedge \sigma_{\sqrt{3},\sqrt{3}}]$ 可以被视为对~$\overline{\QQ}$ 的某个自同构的逼近，关于该自同构已知~$\sqrt{2} \mapsto -\sqrt{2}$ 和~$\sqrt{3} \mapsto \sqrt{3}$。随着时间的推移，这个逼近可能被细化成一个更小的开集，包含关于声称的自同构的更多信息，最终我们可能实际获得一个定义在整个~$\overline{\QQ}$ 上的自同构。\emph{即使点仍然难以捉摸，开集也具有良好的构造性意义。}
+
+上述结果解释了为什么在经典数学中，当所有陈述的条件都满足时，我们可以轻率而有效地使用环的拓扑谱、拓扑伽罗瓦群或实数的拓扑空间。在经典数学中，使用它们的 localic 对应物仅仅是为了方便或美学原因；在构造性数学中，localic 替换（或拓扑学其他无点方法中的类似替换）是至关重要的。
+
+\begin{remark}满射~$\NN \twoheadrightarrow \RR$ 的 locale 的情况是特殊的，在那里，即使经典数学的强存在公理也不足以实现一个点。事实上，排中律或可数选择公理已经排除了点的存在。
+\end{remark}
+
+\subsection{Locale 上的层}
+\label{sec:sheaves}
+
+\begin{definition}\label{defn:presheaf}
+locale~$X$ 上的一个\emph{预层}~$F$ 是一个函子~$\OOO(X)^\op \to \Set$，即
+\begin{enumerate}
+  \item 对每个开集~$U \in \OOO(X)$，一个集合~$F(U)$，以及
+  \item 对每对开集~$V \preceq U$，一个映射~$(\cdot)|^U_V : F(U) \to F(V)$
+\end{enumerate}
+使得对所有~$U \in \OOO(X)$，$(\cdot)|^U_U = \operatorname{id}_{F(U)}$，并且对所有~$W \preceq V \preceq U$，$(\cdot)|^V_W \circ (\cdot)|^U_V = (\cdot)|^U_W$。\end{definition}
+
+定义~\ref{defn:presheaf}，以及本节中的任何其他定义，也适用于拓扑空间而不是 locale，因为只使用了开集的概念及其包含关系。$F(U)$ 的元素称为\emph{$F$ 在~$U$ 上的截面}，映射~$(\cdot)|^U_V$ 称为\emph{限制映射}。$F(\top)$ 的元素称为\emph{全局截面}。
+
+初次学习预层时，可能会对单个预层编码的大量数据（每个开集一个集合，开集通常有不可数个）感到畏惧。这种情况应该与也许更熟悉的一阶语言~$L$ 的克里普克模型进行比较。此类模型的节点预序~$W$ 就像 locale 的开集帧，而族~$(M_w)_{w \in W}$（每个节点一个~$L$-结构）就像一个预层。事实上，locale 的概念可以推广到\emph{景}，使得 locale 和克里普克框架都诱导景，并且可以定义景上的预层；然而，这里不打算进一步讨论，教科书参考文献是文献~\bracketedrefcite{moerdijk-maclane:sheaves-logic}。
+
+预层（也是层）的原型例子是拓扑空间~$X$ 上连续实值函数的预层~$\CCC$。对于这个预层，集合~$\CCC(U)$ 是连续实值映射~$U \to \RR$ 的集合，映射~$(\cdot)|^U_V$ 由函数到较小定义域的实际限制给出，即
+\[ \CCC(U) \longrightarrow \CCC(V),\ s \longmapsto s|_V. \]
+
+任何集合~$M$ 通过设置~$\underline{M}^\mathrm{pre}(U) = M$（对每个开集~$U$）并使用恒等映射作为限制映射，给出一个预层~$\underline{M}^\mathrm{pre}$。通过这种方式，集合的宇宙嵌入到预层的宇宙中。
+
+\begin{definition}
+\begin{enumerate}
+\item 关于开覆盖~$U = \bigvee_i U_i$ 的预层~$F$ 的一个\emph{兼容族} 是一个截面族~$(s_i)_i$，其中~$s_i \in F(U_i)$，使得对所有指标~$i,j$，$s_i|^{U_i}_{U_i \wedge U_j} = s_j|^{U_j}_{U_i \wedge U_j}$。
+\item 一个预层~$F$ 是一个\emph{层}，当且仅当对任何开覆盖~$U = \bigvee_i U_i$ 的任何兼容族~$(s_i)_i$，存在唯一的截面~$s \in F(U)$，使得对所有指标~$i$，$s|^U_{U_i} = s_i$（“兼容截面可以粘合”）。
+\end{enumerate}
+\end{definition}
+
+例如，连续实值函数的预层~$\CCC$ 是一个层，而其子预层~$\CCC_\text{c}$（常值实值函数）通常不是一个层。例如，在~$X = \RR$ 上，两个常值函数~$f : (-1,0) \to \RR,\,x \mapsto -1$ 和~$g : (0,1) \to \RR,\,x \mapsto 1$ 在其定义域的交集（为空）上一致，但不存在常值函数~$h : (-1,0) \cup (0,1) \to \RR$ 限制到~$(-1,0)$ 上为~$f$，限制到~$(0,1)$ 上为~$g$。
+
+有一个称为\emph{层化}的一般构造，可以将预层转化为层。应用于预层~$\CCC_\text{c}$，这个过程产生了\emph{局部}常值实值函数的层。类似地，有界函数的预层的层化是局部有界函数的层，等等；这是一个一般原则。
+
+\label{par:constant-sheaf}%
+与集合~$M$ 相关的预层~$\underline{M}^\mathrm{pre}$ 几乎从不是一个层。它的层化~$\underline{M}$ 是\emph{与~$M$ 相关的常层}\label{page:constant-sheaf}。在开集~$U$ 上，它的截面是 locale 态射~$U \to M$，其中~$M$ 被视为由离散拓扑空间~$M$ 诱导的 locale，而~$U$ 被视为~$X$ 的一个子 locale。通过常层构造，集合的宇宙映射到~$X$ 上的层的宇宙。我们不需要更多关于这个构造的细节，只注意两个特殊情况：
+\begin{enumerate}
+\item 如果 locale~$X$ 由拓扑空间~$Y$ 诱导，则
+\[ \underline{M}(U) = \{ f : U \to M \,|\, \text{$f$ 是局部常值的} \}. \]
+\item 如果~$X$ 是单点 locale，则~$\underline{M}(U) = M^U$。
+\end{enumerate}
+
+在另一个方向上，给定 locale~$X$ 的一个点~$x$，~$X$ 上的任何层~$F$ 都给出一个集合，即\emph{$F$ 在~$x$ 处的茎}。茎是~$F$ 在包含~$x$ 的开集~$U$ 上的截面的\emph{芽}的集合，其中两个这样的截面~$\langle U,s \rangle$ 和~$\langle U',s' \rangle$ 被等同，当且仅当存在一个开集~$V \preceq U \wedge U'$，使得~$x \inplus V$ 且~$s|^U_V = s'|^{U'}_V$。
+
+例如，$\CC$ 上全纯函数层在原点的茎与收敛幂级数的集合~$\CC\{z\}$ 有典范的双射，而常层~$\underline{M}$ 的所有茎都与~$M$ 有典范的双射。
+
+\begin{definition}locale~$X$ 上的层~$F$ 的一个\emph{子层} 是一个层~$F'$，使得对所有开集~$U$，$F'(U) \subseteq F(U)$，并具有继承的限制映射。\end{definition}
+
+\begin{definition}locale~$X$ 上的预层态射~$\eta : F \to G$ 是一个映射族~$(\eta_U)_{U \in \OOO(X)}$，其中~$\eta_U : F(U) \to G(U)$，使得对所有截面~$s \in F(U)$ 和所有开集~$V \preceq U$，$\eta_U(s)|^U_V = \eta_V(s|^U_V)$。\emph{层态射} 是底层预层的态射。
+\end{definition}
+
+\subsection{层语义}
+\label{sec:sheaf-semantics}
+
+\paragraph{层语义的动机。} 设~$F$ 是 locale~$X$ 上的一个层。陈述~``$\forall s\?F\+ (\varphi(s) \Rightarrow \psi(s))$'' 的合理解读是什么？第一个答案是“对任何全局截面~$s \in F(X)$，如果~$\varphi(s)$，则~$\psi(s)$”。然而，这个提议没有公正地对待层，其有趣的行为很可能只在其小开集上的截面上展现。确实，许多重要的层没有或只有很少的全局截面。因此，一个更复杂的答案是“对任何开集~$U \in \OOO(X)$ 和任何截面~$s \in F(U)$，如果~$\varphi(s)$，则~$\psi(s)$”，其中~``$\varphi(s)$'' 和~``$\psi(s)$'' 必须以类似的方式解释。
+
+类似地，给定截面~$s \in F(U)$，~``$\neg\varphi(s)$'' 意味着什么？由于当缩小到更小的开集时，一个截面可能会验证额外的性质，层理论上合理的答案是“除了空开集~$V = \bot$，对任何开集~$V \preceq U$，$s|^U_V$ 都不具有性质~$\varphi$”，其中~``$\varphi(s|^U_V)$'' 必须以合理的方式理解。
+
+作为最后一个激励例子，考虑陈述~``$\exists s\?F\+ \varphi(s)$''。这应该意味着存在一个开覆盖~$X = \bigvee_i U_i$，使得在每个开集~$U_i$ 上，存在一个截面~$s \in F(U_i)$，使得~$\varphi(s)$ 得到适当的解释。我们不要求这些单独的截面在交集~$U_i \wedge U_j$ 上一致——根据层性质，这将等于说存在一个全局截面~$s \in F(X)$ 具有~$\varphi(s)$。
+
+\emph{层语义} 形式化了刚刚概述的非正式语言约定。一个具有广泛应用范围的奇妙事实是，这种语义相对于一阶直觉主义逻辑（甚至无穷高阶直觉主义逻辑，以及适当扩展语义时的合适版本的扩展类型理论）是可靠的。
+
+也就是说，如果我们建立了一个性质~$\varphi$，并且如果有一个直觉主义证明~$\varphi$ 蕴含进一步的性质~$\psi$，那么我们可以得出结论，$\psi$ 在层语义下的解释也成立。
+
+因此，层语义允许我们以与处理集合大致相同的方式，使用简单的基于元素的语言来处理层，并将构造性数学中许多已有的结果导入层的世界。例如，关于环的任何直觉主义定理都产生关于环层的相应定理。
+
+只有一个注意事项需要牢记：无论其在元理论中的状态如何，排中律在层语义下的解释对于大多数 locale~$X$ 来说是假的（例子~\ref{ex:negneg}）。其他类型构造性数学的从业者也应观察到，选择公理的任何形式，甚至可数选择或弱可数选择，在层语义下的解释对于大多数 locale~$X$ 来说是假的。（唯一的例外是由离散拓扑空间诱导的 locale。对于这样的 locale，排中律和可数、依赖或完整选择从元理论传递到层的宇宙。）
+
+顺便提一下，层语义对经典逻辑不可靠这一事实允许我们通过几何反例来说明某些经典定理在构造性数学中的失败，从而验证它们在直觉主义逻辑中的不可证明性。
+
+我们现在开始层语义的形式化发展。来自理论计算机科学、分析和微分几何的更多背景和例子包含在文献~\bracketedrefcite{blechschmidt:custom-tailored} 中，该文献应被视为本稿的姊妹篇。我们还推荐 Christopher Mulvey 的教程~\cite{mulvey:repr}，该教程以使用层语义证明塞尔-斯旺定理为高潮。层语义的标准参考文献包括文献 \cite[Chapter~VI]{moerdijk-maclane:sheaves-logic}、\cite[Chapter~14]{goldblatt:topoi}、\cite[Section~5]{caramello:preliminaries}、\cite[Sections~12--15]{streicher:ctcl}、\cite[Chapter~6]{borceux:handbook3}、\cite[Part~D]{johnstone:elephant} 以及~\bracketedrefcite{shulman:categorical-logic}，后者还详细介绍了有用的类型理论。
+
+\paragraph{层语义的定义和基本性质。}
+设~$X$ 是一个 locale。\emph{开集~$U \in \OOO(X)$ 上的公式} 是在签名上的一个无穷一阶公式（使用~${=}\ {\top}\ {\wedge}\ {\bigwedge}\ {\bot}\ {\vee}\ {\bigvee}\ {\Rightarrow}\ {\forall}\ {\exists}$ 组成），该签名为每个层~$F$ 设置一个类型，为每个截面~$s \in F(U)$ 设置一个类型~$F$ 的常元符号，为每个层态射设置一个函数符号~$f : F \to G$，等等。通常，我们将~$\neg\varphi$ 定义为~$(\varphi \Rightarrow \bot)$ 的缩写。
+
+表~\ref{table:sheaf-semantics} 通过公式的结构递归定义了公式~$\varphi$ 在开集~$U$ 上被\emph{迫}或\emph{在~$U$ 上为真}的含义，记为~``$U \models \varphi$''。与也许更熟悉的克里普克语义的主要区别已被标记。层语义也称为\emph{克里普克-乔亚尔语义}。
+
+对于~$U$ 是~$X$ 的最大开集这一特殊情况，我们也写~``$\Sh(X) \models \varphi$'' 或~``$X \models \varphi$''。
+
+\begin{table}[ht]
+  \tbl{locale~$X$ 的层语义（一阶片段）}{\begin{tabular}{@{}l@{\ \ }c@{\ \ }l@{}}
+    $U \models s =_F t$ &iff& 作为~$F(U)$ 的元素计算时，$s = t$ \\
+    $U \models R(s_1,\ldots,s_n)$ &iff& $\langle s_1,\ldots,s_n \rangle \in R(U)$ \\
+    && \quad\quad （其中 $R$ 是对应于子层~$R \subseteq F_1 \times \cdots \times F_n$ 的关系符号） \\
+    $U \models \top$ &iff& 真 \\
+    $U \models \varphi \wedge \psi$ &iff& $U \models \varphi$ 且 $U \models \psi$ \\
+    $U \models \bigwedge_k \varphi_k$ &iff& 对每个指标~$k$，$U \models \varphi_k$ \\
+    $U \models \bot$ &iff& \hcancel{假}{0pt}{3pt}{0pt}{-2pt}\ $U = \bot$ \\
+    $U \models \varphi \vee \psi$ &iff& \hcancel{$U \models \varphi$ 或 $U \models \psi$}{0pt}{3pt}{0pt}{-2pt}\ 存在一个开覆盖 $U = \bigvee_i U_i$ \\
+    && \quad\quad 使得对所有指标~$i$：$U_i \models \varphi$ 或 $U_i \models \psi$ \\
+    $U \models \bigvee_k \varphi_k$ &iff& \hcancel{对某个指标~$k$，$U \models \varphi_k$}{0pt}{3pt}{0pt}{-2pt}\ 存在一个开覆盖 $U = \bigvee_i U_i$ \\
+    && \quad\quad 使得对每个指标~$i$，存在某个指标~$k$ 使得 $U_i \models \varphi_k$ \\
+    $U \models \varphi \Rightarrow \psi$ &iff& 对所有~$V \preceq U$：如果 $V \models \varphi$，则 $V \models \psi$ \\
+    $U \models \forall s \? F\+ \varphi(s)$ &iff& 对所有 $V \preceq U$ 和截面~$s_0 \in F(V)$：$V \models \varphi(s_0)$ \\
+    $U \models \exists s \? F\+ \varphi(s)$ &iff& \hcancel{存在 $s_0 \in F(U)$ 使得 $U \models \varphi(s_0)$}{0pt}{3pt}{0pt}{-2pt} \\
+    && 存在一个开覆盖 $U = \bigvee_i U_i$ 使得对所有~$i$：\\
+    && \quad\quad 存在~$s_0 \in F(U_i)$ 使得 $U_i \models \varphi(s_0)$
+  \end{tabular}}
+  \label{table:sheaf-semantics}
+\end{table}
+
+表~\ref{table:sheaf-semantics} 中的一些子句包含轻微的符号滥用。即，如果~$\varphi$ 是开集~$U$ 上的公式，并且如果~$V$ 是一个开集使得~$V \preceq U$，那么~``$V \models \varphi$'' 在形式上不是良定义的，因为~$\varphi$ 不是~$V$ 上的公式。当我们仍然写~``$V \models \varphi$'' 时，我们的意思是，出现在~$\varphi$ 中的任何常元符号~$s \in F(U)$ 应被解释为其限制~$s|^U_V \in F(V)$，以便得到的公式是~$V$ 上的公式。
+
+\begin{example}\label{ex:negneg}
+例如，设~$F$ 是~$X = \CC$ 上的层
+\[ U \longmapsto \{ f : U \to \CC \,|\, \text{$f$ 连续且对所有~$z \in U$，$f(z)^2 = z$} \}. \]
+陈述~``$\exists s\?F\+ \top$'' 的解释是假的（因为在包含原点的开集上不存在连续平方根函数），但~``$\neg\neg(\exists s\?F\+ \top)$'' 的解释是真的：展开定义，这个陈述表达的是\par
+\begin{quote}
+唯一的开集~$U \preceq X$ 具有性质 \\
+${\qquad}$ 唯一的开集~$V \preceq U$ 具有性质 \\
+${\qquad\qquad}$ 在~$V$ 上局部地，存在连续平方根函数 \\
+${\qquad}$ 是~$V = \bot$ \\
+是~$U = \bot$。
+\end{quote}
+\end{example}
+
+层语义的主要性质是它关于（无穷）直觉主义一阶逻辑是单调的、局部的和可靠的，如第~\pageref{table:first-order-logic} 页表~\ref{table:first-order-logic} 所定义：
+
+\begin{theorem}\label{thm:basic-properties-sheaf-semantics}
+设~$X$ 是一个 locale。设~$U$ 是~$X$ 的一个开集。设~$\varphi$ 是~$U$ 上的一个公式。
+\begin{enumerate}
+\item 如果~$V$ 是一个开集使得~$V \preceq U$，则~$U \models \varphi$ 蕴含~$V \models \varphi$。
+\item 设~$U = \bigvee_i U_i$ 是一个开覆盖。如果对所有~$i$，$U_i \models \varphi$，则~$U \models \varphi$。
+\item 设~$\psi$ 是~$U$ 上的另一个公式。如果~$U \models \varphi$ 并且如果~$\varphi$ 在直觉主义中蕴含~$\psi$，则也有~$U \models \psi$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}(1) 的证明通过对~$\varphi$ 的结构进行常规归纳。对于涉及析取和存在量词的子句，必须使用分配律。
+
+(2) 的证明也是常规归纳证明。对于涉及等词的子句，必须使用层条件。
+
+为了验证陈述 (3)，谨慎的做法是稍微推广一下该断言：对推导结构的归纳表明，如果相继式~$\varphi \seq{x_1{:}X_1,\ldots,x_n{:}X_n} \psi$ 在无穷直觉主义一阶逻辑中是可推导的，则~$U \models \forall x_1\?X_1\+ \ldots \forall x_n\?X_n\+ (\varphi \Rightarrow \psi)$。
+\end{proof}
+
+\begin{remark}定理~\ref{thm:basic-properties-sheaf-semantics} 的证明是构造性的。因此，通过展开层语义的定义，任何使用层语义作为简化工具的证据都可以机械地展开为一个完全不引用层或层语义的完全显式证据。
+
+一般来说，由此产生的证据将比原始证据更长且更不清晰，特别是如果原始证据使用了嵌套蕴含（如双重否定）。在这些情况下，展开的证据有一种“异国情调”，正如计算机科学中的 continuation 技巧。我们在第~\ref{sec:example-applications} 节展示了一些仍然可读的这样的证明。
+\end{remark}
+
+\paragraph{层模型。}
+\begin{definition}\label{defn:sheaf-model}
+一个几何理论~$\TT$ 在 locale~$X$ 上的\emph{层模型} 由以下部分组成
+\begin{enumerate}
+  \item 对每个类型~$S$，~$X$ 上的一个层~$\brak{S}$，
+  \item 对每个函数符号~$f : S_1 \times \cdots \times S_n \to T$，一个层态射~$\brak{f} : \brak{S_1} \times \cdots \times \brak{S_n} \to \brak{T}$，以及
+  \item 对每个关系符号~$R \hookrightarrow S_1 \times \cdots \times S_n$，一个子层~$\brak{R} \subseteq \brak{S_1} \times \cdots \times \brak{S_n}$
+\end{enumerate}
+使得~$\TT$ 的公理在层语义下得到验证。
+\end{definition}
+
+\begin{example}任何 locale~$X$ 上的连续实值函数的层~$\CCC$ 连同适当的态射，是环理论的一个层模型。例如，公理
+\[ \forall f\?\CCC\+ \forall g\?\CCC\+ f + g = g + f \]
+在层语义下的解释等价于条件
+\begin{quote}
+对任何开集~$U$ 和任何连续函数~$f \in \CCC(U)$，\\
+${\qquad}$ 对任何开集~$V$ 和任何连续函数~$g \in \CCC(V)$，\\
+${\qquad\qquad}$ $f|^U_V + g = g + f|^U_V$。
+\end{quote}
+并且很容易看出这是成立的。
+\end{example}
+
+\begin{example}任何 locale 上的任何层都可以被视为对象理论的一个层模型。\end{example}
+
+\begin{example}\label{ex:sets-as-sheaf-models}
+几何理论~$\TT$ 的任何基于集合的模型~$M$ 通过使用第~\pageref{page:constant-sheaf} 页回顾的常层构造，给出单点 locale 上的一个层模型。一个无穷一阶公式对~$M$ 成立，当且仅当它对诱导的层模型成立。因此层模型严格推广了基于集合的模型。
+\end{example}
+
+在零元函数符号或关系符号的特殊情况下，定义~\ref{defn:sheaf-model} 中的~``$\brak{S_1} \times \cdots \times \brak{S_n}$'' 指的是层的空积，即\emph{终层}~$1$，其中对~$X$ 的每个开集~$U$，$1(U) = \{\star\}$。态射~$1 \to F$ 与~$F$ 的全局截面有典范的双射。子层~$F \subseteq 1$ 与~$X$ 的开集有典范的双射（练习~\ref{ex:subsheaves-1}）。
+
+考虑到这一点，我们可以在命题理论的特殊情况下将定义~\ref{defn:sheaf-model} 重新表述为以下更简单的形式。命题几何理论~$\TT$ 在 locale~$X$ 上的一个\emph{层模型} 由~$X$ 的开集族~$(U_\varphi)_\varphi$ 组成，对~$\TT$ 的每个零元关系符号~$\varphi$ 有一个开集，使得公理得到满足。例如，公理~``$\alpha \wedge \beta \vdash \bigvee_i \gamma_i$'' 被满足意味着~$U_\alpha \wedge U_\beta \preceq \bigvee_i U_{\gamma_i}$。
+
+换句话说，命题几何理论~$\TT$ 在 locale~$X$ 上的模型与帧同态~$\OOO(L(\TT)) \to \OOO(X)$ 相同，因此与 locale 态射~$X \to L(\TT)$ 相同。
+
+为了进一步参考，我们陈述一个将层模型中的真值与所有点上的真值联系起来的命题。
+\begin{proposition}\label{prop:at-points}
+设~$\TT$ 是一个没有任何公理的几何理论。设~$M$ 是~$\TT$ 在 locale~$X$ 上的一个层模型（因此只是一个\emph{层结构}），并考虑通过计算点~$x \in \Pt(X)$ 处的茎得到的结构~$M_x$。设~$\sigma$ 是一个几何相继式。那么：
+\begin{enumerate}
+\item 如果~$M$ 验证了~$\sigma$，那么对任何点~$x \in \Pt(X)$，$M_x$ 也验证了~$\sigma$。
+\item 如果~$X$ 是空间的，则反过来成立。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}参见~\cite[Corollary~D1.2.14(ii)]{johnstone:elephant}。\end{proof}
+
+特别地，几何理论~$\TT$ 的层模型的茎是~$\TT$ 的基于集合的模型。
+
+\paragraph{通用模型。}
+一个几何理论可能没有基于集合的模型，但仍然可能是一致的，并允许在大量不同 locale 上有各种各样的层模型。事实上，任何命题几何理论总是至少有一个，而且是非常特殊的层模型，即其\emph{通用模型}。
+
+\begin{definition}命题几何理论~$\TT$ 的\emph{通用模型}~$U_\TT$ 是~$L(\TT)$ 上的层模型，由对所有零元关系符号~$\varphi$，$U_\varphi \defeq [\varphi]$ 给出。\end{definition}
+
+在将模型视为 locale 态射的观点下，通用模型~$U_\TT$ 对应于恒等态射~$L(\TT) \to L(\TT)$。如果 locale~$X$ 上的一个~$\TT$-模型~$M$ 由 locale 态射~$f : X \to L(\TT)$ 给出，我们也说~``$M$ 是通过沿~$f$ 的拉回从~$U_\TT$ 得到的''。
+
+例如，存在\emph{通用戴德金切割}，即戴德金切割理论~$\TT$ 在其分类 locale（即 localic 实线）上的通用模型。由例子~\ref{ex:sets-as-sheaf-models}，任何特定的戴德金实数~$x$（即~$L(\TT)$ 的任何点~$x$）都给出单点 locale~$\pt$ 上的一个~$\TT$ 模型，对应于 locale 态射~$x : \pt \to L(\TT)$。
+
+对于几何理论~$\TT$ 签名上的几何相继式~$\sigma$，以下陈述等价：
+\begin{enumerate}
+\item ~$\TT$ 的通用模型验证了~$\sigma$。
+\item ~$\TT$ 在任意 locale 上的所有层模型都验证了~$\sigma$。
+\item ~$\TT$ 证明了~$\sigma$。
+\end{enumerate}
+因此我们可以理解短语~``设~$M$ 是~$\TT$ 的一个模型。'' 为隐式地指通用模型。通用模型的一阶性质不必被所有层模型共享，也不必被~$\TT$ 证明。
+
+通用模型的故事同时是同义反复和深刻的，这些简短的段落没有充分体现拓扑（以 locale 的形式）和逻辑（以命题几何理论的形式）之间这种有趣互动的各个方面。我们强烈推荐 Steve Vickers 的可读性强的阐述~\cite{vickers:continuity} 以获得更全面的图景。
+
+\begin{remark}构造拓扑空间映射~$f : Y \to Y'$ 的传统方法分三步进行：(1) 写下底层集合的映射。(2) 识别原像~$f^{-1}[U]$。(3) 验证这些原像是开的。
+
+延续注记~\ref{rem:traditional-spaces}，locale 为构造态射提供了更有效的方法：要写出 locale 态射~$X \to X'$，其中~$X'$ 作为某个理论~$\TT'$ 的分类 locale 给出，我们只需要在~$X$ 上指定一个~$\TT'$-模型~$M'$；不需要单独验证连续性。
+
+如果~$X$ 分类了一个理论~$\TT$，这样的指定通常通过用~$\TT$ 的通用模型~$U_\TT$ 来构造~$M'$ 来实现。例如，如果~$f : A \to B$ 是一个环同态，我们通过在~$\Spec(B)$ 上指定~$A$ 的素滤子理论的模型~$([D(f(x))])_{x \in A}$，获得 locale 态射~$\Spec(B) \to \Spec(A)$。在点的层面上，这个态射诱导了预期的映射~$\fff \mapsto f^{-1}[\fff]$。
+\end{remark}
+
+\subsection*{练习}
+\addcontentsline{toc}{subsection}{练习}
+
+\begin{exercise}[有限对象的理论]
+\begin{alphlist}[start=3]
+\item 扩展对象的几何理论（第~\pageref{item:theory-of-objects} 页），通过添加关系符号和公理，但不添加常元符号，以确保基于集合的模型恰好是二元集合。
+\item 写下一个几何理论，使其基于集合的模型恰好是（Kuratowski-）有限集合。\smallskip
+
+{\scriptsize\emph{提示。} 使用可数个关系符号~$R_n \hookrightarrow X \times \cdots \times X$，其中~$R_n(x_1,\ldots,x_n)$ 应表示元素~$x_1,\ldots,x_n$ 穷尽了~$X$ 的所有元素。这个练习的一个解法在文献~\cite[Example~D1.1.7(k)]{johnstone:elephant} 中给出。\par}
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[大小问题]
+在~IZF 中工作，证明命题几何理论~$\TT$ 的林登鲍姆代数可以实现为一个集合，即使几何公式的类通常是一个真类。\smallskip
+
+\noindent{\scriptsize\emph{提示。} 利用任何几何公式都可证明等价于形如~$\bigvee_i \varphi_i$ 的公式，其中每个公式~$\varphi_i$ 是零元关系符号的合取。\par}
+\end{exercise}
+
+\begin{exercise}[离散 locale]
+\begin{alphlist}[start=2]
+\item 找到一个由二点 locale（与离散二点拓扑空间相关联的 locale）分类的理论。
+\item 设~$M$ 是一个集合，赋予离散拓扑。找到一个由~$L(M)$ 分类的理论。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[Locale 单位区间]
+扩展戴德金切割理论，使其模型正是属于~$[0,1]$ 的那些戴德金实数。
+\end{exercise}
+
+\begin{exercise}[更多奇异的 locale]\label{ex:exotic-locales}
+\begin{alphlist}[start=4]
+\item 定义偏满射~$\NN \twoheadrightarrow \NN^\NN$ 的 locale。\smallskip
+
+{\scriptsize\emph{注记。} 在俄罗斯构造主义中，例如在有效拓扑斯中占主导地位的~\cite{hyland:effective-topos,phoa:effective,bauer:c2c}，贝尔空间~$\NN^\NN$ 是子可数的。然而，在这种设定中，任何函数~$\NN \to \NN$ 都是可计算的。这个 locale 上的层宇宙是第一个例子，其中贝尔空间是子可数的，并且任何外部的数论函数仍然可以被导入~\cite[Section~4.3]{scedrov:forcing}。\par}
+\item 定义单射~$\RR \hookrightarrow \NN$ 的 locale。\smallskip
+
+{\scriptsize\emph{注记。} 在经典数学中，这个 locale 没有任何点。然而，存在一个基于 Joel David Hamkins 和 Andy Lewis 的无限时间图灵机的有效拓扑斯变体~\cite{hamkins-lewis:ittm}，其中存在单射~$\RR \hookrightarrow \NN$~\cite{bauer:injection}。关于证明的阐述，参见文献~\cite[Section~2.2]{blechschmidt:custom-tailored}。\par}
+\item 定义“由有理端点区间组成的~$[0,1]$ 的开覆盖，使得这些区间中任何有限多个的并集的总勒贝格测度小于~$\frac{1}{2}$”的 locale。\smallskip
+
+{\scriptsize\emph{注记。} 在这个 locale 上的层宇宙中，单位区间戴德金实数的集合不是（海涅-博雷尔）紧致的，并且 localic 实线不是空间的~\cite[Example~D4.7.13]{johnstone:elephant}。\par}
+\item locale~$X$ 的一个开集~$U$ 是\emph{补的}，当且仅当存在一个开集~$V$，使得~$U \vee V = \top$ 且~$U \wedge V = \bot$。一个 locale 是\emph{零维的}，当且仅当任何开集都是补开集的并。假设任意两个实数相等或不等，证明满射~$\NN \twoheadrightarrow \RR$ 的 locale 是零维的。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[作为点的模型]
+设~$\TT$ 是一个命题几何理论。验证~$L(\TT)$ 的点与~$\TT$ 的基于集合的模型有典范的一一对应。
+\end{exercise}
+
+\begin{exercise}[Locale 的积]\label{ex:products-of-locales}
+设~$X$ 和~$X'$ 是 locale，分别分类命题几何理论~$\TT$ 和~$\TT'$。设~$\TT + \TT'$ 是合并的理论（其类型集是~$\TT$ 和~$\TT'$ 的类型集的不交并，等等）。证明~$L(\TT + \TT')$ 是 locale 范畴中~$X$ 和~$X'$ 的积。
+\end{exercise}
+
+\begin{exercise}[Locale 的余积，再探]
+设~$X$ 和~$X'$ 是 locale，分别分类某些命题几何理论~$\TT$ 和~$\TT'$。用~$\TT$ 和~$\TT'$ 找到一个由~$X \amalg X'$ 分类的理论。
+\end{exercise}
+
+\begin{exercise}[Locale 实线的空间性]\label{ex:spatiality-reals}
+设~$\RR$ 是 localic 实线，定义为第~\pageref{par:dedekind-cuts} 页介绍的戴德金切割理论~$\TT$ 的分类 locale。对有理数~$x,y$，令~``$\fa x,y \fb$'' 表示公式~$\alpha_x \wedge \beta_y$。令~$(x,y)$ 表示戴德金实数集合~$\Pt(\RR)$ 中的开区间~$\{ \xi \in \Pt(\RR) \,|\, x < \xi < y \}$。
+\begin{alphlist}[start=6]
+\item 将记号扩展到允许~$x,y=\pm\infty$。
+\item 证明~$\Pt(\RR)$ 上的典范拓扑（在练习~\ref{ex:canonical-topology} 中定义）与通常的欧几里得拓扑重合。
+\item 证明~$\RR$ 的任何开集都可以写成~$\bigvee_i [\fa x_i,y_i \fb]$ 的形式，其中~$x_i,y_i \in \QQ \cup \{\pm\infty\}$。
+\item 给定有理数使得在~$\Pt(\RR)$ 中，$(x,y) \subseteq \bigcup_i (x_i,y_i)$。假设这个开覆盖有一个勒贝格数。证明~$\TT$ 证明~$\fa x,y \fb \vdash \bigvee_i \fa x_i,y_i \fb$。
+\item 假设戴德金实数集合中的闭区间是（海涅-博雷尔）紧致的。然后重做第 (d) 部分，但不假设勒贝格数的存在。
+\item 在与第 (e) 部分相同的假设下，证明 localic 实线是空间的。
+\end{alphlist}
+{\scriptsize\emph{注记。} 练习~\ref{ex:exotic-locales} 列出了第 (e) 部分假设不成立的设定。第 (f) 部分的逆命题也成立。顺便提一下，localic 实线的空间性是一个需要海涅-博雷尔性质完整版本的陈述的例子，而不仅仅是逆向数学中常研究的可数覆盖的海涅-博雷尔性质~\cite{normann-sanders:uncountable}。\par}
+\end{exercise}
+
+\begin{exercise}[域扩张的 Localic 伽罗瓦群]
+设~$L|k$ 是一个域扩张。\emph{Localic 伽罗瓦群}~$\Gal(L|k)$ 是固定~$k$ 的自同构~$L \to L$ 的理论的分类 locale，如第~\pageref{par:theory-automorphisms} 页所述。
+\begin{alphlist}[start=7]
+\item 解释如何获得一个态射~$\Gal(L|k) \to \Gal(L|k)$，在点的层面上应发送自同构~$\sigma$ 到其逆~$\sigma^{-1}$。
+\item 解释如何获得一个态射~$\Gal(L|k) \times \Gal(L|k) \to \Gal(L|k)$，在点的层面上应发送对~$\langle \sigma, \tau \rangle$ 到~$\sigma \circ \tau$。
+\item 从现在开始假设~$L$ 是一个\emph{几何域}，即任何元素要么为零要么可逆。证明表达单射性的公理可以删除而不改变可证明相继式的集合。
+\item 设~$f \in k[X]$ 是一个首一多项式，使得在~$L$ 上~$f(X) = (X-x_1)\cdots(X-x_n)$。设~$x$ 是~$f$ 的一个零点。证明该理论证明~$\top \vdash \bigvee_{i=1}^n \sigma_{x,x_i}$。
+\item 现在进一步假设~$L$ 是~$k$ 上的\emph{伽罗瓦扩张}，即~$L$ 的任何元素都是一个首一多项式~$f \in k[X]$ 的零点，该多项式是可分的（即，$(f,f') = (1) \subseteq k[X]$）并且在~$L$ 上分裂成线性因子。证明表达满射性的公理可以删除。
+\item 证明~$\Gal(L|k)$ 的点拓扑空间与~$L|k$ 的拓扑伽罗瓦群典范同胚。
+\item 证明在经典数学中~$\Gal(L|k)$ 是空间的。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[相干 locale 和相干理论]\label{ex:coherent}
+一个 locale 的开集~$U$ 是\emph{紧致的}，当且仅当每当~$U \preceq \bigvee_{i \in I} V_i$ 时，存在一个（Kuratowski-）有限子集~$I' \subseteq I$，使得~$U \preceq \bigvee_{i \in I'} V_i$。一个 locale 是\emph{相干的}，当且仅当其紧致开集在有限交下封闭，并且每个开集都是紧致开集的并。一个几何公式是\emph{相干的}，当且仅当其中只出现有限析取。一个几何理论是\emph{相干的}，当且仅当其所有公理都由相干公式组成。
+\begin{alphlist}[start=4]
+\item 证明任何相干 locale 都分类某个相干理论。
+\item 设~$\TT$ 是一个命题相干理论。证明~$L(\TT)$ 是相干的。\smallskip
+
+{\scriptsize\emph{提示。} 类似于定理~\ref{thm:baby-barr} 的证明进行。对相干公式~$\alpha$ 和几何公式~$\varphi$，由下面的子句定义语义。通过对几何推导结构的归纳证明，如果~$\TT$ 证明了一个几何相继式~$\varphi \vdash \psi$，那么对所有相干公式~$\alpha$，如果~$\alpha \models \varphi$，则~$\alpha \models \psi$。证明对相干公式~$\alpha,\beta$，$\alpha \models \beta$ 当且仅当~$\TT$ 证明~$\alpha \vdash \beta$。使用这些要素证明，如果~$\alpha$ 是一个相干公式并且~$(\beta_i)_{i \in I}$ 是一个相干公式族，如果~$\TT$ 证明~$\alpha \vdash \bigvee_{i \in I} \beta_i$，则存在一个（Kuratowski-）有限子集~$I' \subseteq I$，使得~$\TT$ 证明~$\alpha \vdash \bigvee_{i \in I'} \beta_i$。
+
+\begin{center}\tablefont
+\begin{tabular}{@{}l@{\ \ }c@{\ \ }l@{}}
+  $\alpha \models \beta$ &iff& $\TT$ 证明~$\alpha \vdash \beta$ \qquad（对~$\beta$ 是一个零元关系符号） \\
+  $\alpha \models \top$ &iff& 真 \\
+  $\alpha \models \varphi \wedge \psi$ &iff& $\alpha \models \varphi$ 且 $\alpha \models \psi$ \\
+  $\alpha \models \bigvee_i \varphi_i$ &iff& 存在相干公式~$\alpha_1,\ldots,\alpha_n$ 使得 \\ &&\qquad $\TT$ 证明~$\alpha \dashv\vdash \alpha_1 \vee \cdots \vee \alpha_n$，并且对每个~$k \in \{1,\ldots,n\}$， \\ &&\qquad\qquad 存在一个指标~$i \in I$ 使得~$\alpha_k \models \varphi_i$
+\end{tabular}
+\end{center}}
+
+\item 证明相干 locale 的任意（集索引）积是相干的。
+
+\item \emph{Deligne 完备性定理} 指出相干 locale（甚至相干\emph{拓扑斯}）是空间的。证明 Deligne 的结果蕴含没有基于集合的模型的命题相干理论是不一致的。（这通常被表述为“一致的理论有模型”。）
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[终层的子层]\label{ex:subsheaves-1}
+设~$X$ 是一个 locale。
+\begin{alphlist}[start=2]
+\item 证明~$X$ 上终层的任何子层~$F \subseteq 1$ 通过粘合其所有截面给出~$X$ 的一个开集。
+\item 证明第 (a) 部分的构造给出了~$1$ 的子层与~$X$ 的开集之间的典范双射。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[双重否定的几何解释]\label{ex:negneg-interpretation}
+设~$\varphi$ 是 locale~$X$ 的开集~$U$ 上的一个公式。
+\begin{alphlist}[start=3]
+\item 证明存在一个最大的开集，记为~``$\llbracket\varphi\rrbracket$''，使得~$U \models \varphi$。\smallskip
+
+{\scriptsize\emph{提示。} 考虑所有使得~$V \models \varphi$ 的开集~$V$ 的并。\par}
+
+\item 证明~$X \models \neg\neg\varphi$ 当且仅当~$\llbracket\varphi\rrbracket$ 在练习~\ref{ex:dense-opens} 的意义下是稠密的。
+
+\item 给出一个 locale 或拓扑空间的条件，使得其层语义验证排中律（或等价地，双重否定消去律）。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[唯一的局部存在即全局存在]\label{ex:global-existence}
+设~$F$ 是 locale~$X$ 上的一个层。设~$\varphi$ 是~$X$ 上的一个公式。假设~$\Sh(X) \models \exists!s\?F\+ \varphi(s)$，即
+\[ \Sh(X) \models \exists s\?F\+ \varphi(s) \quad\text{且}\quad
+  \Sh(X) \models \forall s\?F\+ \forall t\?F\+ (\varphi(s) \wedge \varphi(t)
+  \Rightarrow s = t). \]
+证明对任何开集~$U \in \OOO(X)$，存在唯一的截面~$s \in F(U)$，使得~$U \models \varphi(s)$。
+\end{exercise}
+
+\begin{exercise}[作为域的函数层]
+设~$X$ 是一个拓扑空间。设~$\CCC$ 是~$X$ 上连续实值函数的层。
+\begin{alphlist}[start=4]
+\item 设~$U$ 是~$X$ 的一个开集。设~$f \in \CCC(U)$。使用练习~\ref{ex:global-existence} 的结果证明~$U \models (\exists g\?\CCC\+ fg =_\CCC 1)$ 当且仅当存在一个函数~$g \in \CCC(U)$，使得~$fg = 1$。
+\item 证明~$\CCC$ 是一个域，即
+$X \models \forall f\?\CCC\+
+  \bigl(\neg(\exists g\?\CCC\+ fg = 1)\bigr) \Rightarrow f = 0$。
+\item 给出一个空间~$X$ 的例子，使得~$\CCC$ 在更强的意义上不是一个域，即
+$\Sh(X) \models \forall f\?\CCC\+ (\exists g\?\CCC\+ fg = 1) \vee f = 0$ 不成立。
+\item 设~$X = \CC$，设~$\OOO$ 是~$X$ 上的全纯函数层。证明在经典数学中，层~$\OOO$ 是\emph{离散的}，即
+$\Sh(\CC) \models \forall f\?\OOO\+ \forall g\?\OOO\+ f = g \vee \neg(f = g)$。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[代数基本定理的失效]\label{ex:fta}
+设~$F$ 是~$\CC$ 上连续复值函数的层。给出一个函数~$f : \CC \to \CC$ 的例子，使得
+\[ \Sh(\CC) \models \exists z\?F\+ z^2 = f \]
+不成立。
+{\scriptsize\emph{注记。} 层~$F$ 可以通过在~$\CC$ 上的层宇宙中构造戴德金实数对的集合来获得。因此，这个例子表明代数基本定理的通常表述不承认构造性证明。（然而，有可用的替代表述~\cite{richman:fta}，并且该基本定理确实适用于柯西复数~\cite{ruitenburg:roots} 和在弱选择原理下~\cite{bridges-richman-schuster:wcc}）。\par}
+\end{exercise}
+
+\begin{exercise}[最小数原理]\label{ex:least-number-principle}
+\begin{alphlist}[start=5]
+\item 集合~$X$ 的子集~$M \subseteq X$ 是\emph{可判定的}，当且仅当对任何元素~$x \in X$，要么~$x \in M$，要么~$x \not\in M$。证明任何 inhabited 的可判定子集~$M \subseteq \NN$ 都包含一个最小元素。
+\item 证明对任何 inhabited 的自然数集合~$M$，\notnot 存在一个数~$n \in M$，使得对所有~$m \in M$，$n \leq m$。
+\item 证明在非单位为零的意义下的域上的每个有限生成向量空间~$V$，\notnot 是~$V$ 有一个基。
+\item 验证任何 inhabited 的自然数集合都包含一个最小元素的假设蕴含排中律。\smallskip
+
+{\scriptsize\emph{提示。} 考虑形如~$\{ n \in \NN \,|\, n = 1 \vee \varphi \}$ 的集合。\par}
+\item 给出拓扑空间~$X$ 上常层~$\underline{\NN}$ 的一个子层~$F$ 的显式例子，使得
+\[ \Sh(X) \models \exists n\?F\+ \top
+  \quad\text{但}\quad
+  \Sh(X) \not\models \exists n\?F\+ \forall m\?F\+ n \leq m. \]
+\end{alphlist}
+\end{exercise}
+
+\section{构造性代数的应用}
+\label{sec:appl}
+
+我们从引言中回顾一下 locale 和层如何为构造性代数产生新的化简技术：
+\begin{enumerate}
+\item 我们不是用另一个环（例如，用环~$A$ 在极小素理想处的某个 stalk~$A_\ppp$）替换给定的环，而是用一个\emph{环层}替换给定的环。
+\item 然后，我们通过使用层语义来维持我们正在处理一个普通环而不是一个层的方便假象。
+\end{enumerate}
+
+本节的目标是对这个过程进行一个轻松的介绍。我们在第~\ref{sec:algebraic-preliminaries} 节回顾代数预备知识。第~\ref{sec:a-remarkable-sheaf} 节探讨要使用的层。关于这个层有一个有趣的起源故事，我们将在第~\ref{sec:origins} 节讲述。为了进行计算，拥有这个层的显式描述至关重要；这样的描述在第~\ref{sec:understanding} 节中给出。最后，我们在第~\ref{sec:example-applications} 节的一系列具体例子中说明如何使用该技术。
+
+\subsection{代数预备知识}
+\label{sec:algebraic-preliminaries}
+
+\emph{环} 指的是含幺交换环。我们不要求单位元不同于零；确实，平凡环有有趣的应用~\cite{richman:trivial-rings}。
+
+一个环是\emph{约化的}，当且仅当零是其唯一的幂零元素；即，如果~$x^n = 0$ 蕴含~$x = 0$。
+
+一个\emph{理想} 是一个子集~$\aaa \subseteq A$，使得~$0 \in \aaa$，$(x \in \ppp) \wedge (y \in \ppp) \Rightarrow (x + y \in \ppp)$，以及 $(x \in \ppp) \Rightarrow (xy \in \ppp)$（对任何~$y \in A$）。一个环元素族~$(x_i)_i$ 生成一个理想，也记为~``$(x_i)_i$''，由这些~$x_i$ 的倍数（Kuratowski-有限）和组成。
+
+一个理想~$\ppp$ 是\emph{素的}，当且仅当~$1 \not\in \ppp$ 并且~$(xy \in \ppp) \Rightarrow (x \in \ppp) \vee (y \in \ppp)$。
+一个\emph{极小素理想} 是一个素理想~$\ppp$，使得对任何素理想~$\qqq$，如果~$\qqq \subseteq \ppp$，则~$\qqq = \ppp$。
+
+一个子集~$\fff \subseteq A$ 是一个\emph{素滤子}，当且仅当
+$0 \not\in \fff$，$(x + y \in \fff) \Rightarrow (x \in \fff) \vee (y \in \fff)$，$1 \in \fff$，以及 $(xy \in \fff) \Leftrightarrow (x \in \fff) \wedge (y \in \fff)$。
+
+一个理想~$\aaa \subseteq A$ 是一个\emph{根理想}，当且仅当对任何~$x \in A$ 和任何自然数~$n$，$x^n \in \aaa$ 蕴含~$x \in \aaa$。任意理想~$\aaa$ 的\emph{根}~$\sqrt{\aaa}$ 是根理想~$\{ x \in A \,|\, \exists n \in \NN\+ x^n \in \aaa \}$。
+
+一个环是\emph{局部的}，当且仅当有限和可逆仅当其一个加项也可逆时。更精确地说，这意味着~$1 \neq 0$，并且只要~$a + b$ 可逆，$a$ 就可逆或~$b$ 就可逆。这个定义是教科书定义（环是局部的当且仅当它恰好有一个极大理想）的初等改写。这个初等定义在构造性背景下效果更好。
+
+如果~$S$ 是环~$A$ 的一个乘法封闭子集，\emph{局部化}~$A[S^{-1}]$ 是形式分式~$\frac{a}{s}$（$a \in A$，$s \in S$）的环，其中两个这样的分式~$\frac{a}{s}$ 和~$\frac{b}{t}$ 被认为是等价的，当且仅当存在元素~$u \in S$ 使得~$uta = usb$。我们不要求~$0 \not\in S$；相反，我们直接观察到~$A[S^{-1}]$ 是零环，当且仅当~$0 \in S$。我们还注意到~$\frac{a}{s} = 0$ 在~$A[S^{-1}]$ 中，当且仅当存在元素~$u \in S$，使得~$ua = 0$。
+
+一个重要的特殊情况是\emph{离开一个元素的局部化}：如果~$f$ 是~$A$ 的一个元素，那么~$A[f^{-1}]$ 是~$A[\{1,f,f^2,f^3,\ldots\}^{-1}]$。当且仅当~$f$ 是幂零的时，这个环是零环。
+
+\emph{素理想处的茎}~$\ppp \subseteq A$ 是局部化~$A_\ppp \defeq A[(A \setminus \ppp)^{-1}]$。假设德摩根律，这样的茎是局部环。\emph{素滤子处的茎}~$\fff \subseteq A$ 被定义为~$A_\fff \defeq A[\fff^{-1}]$，即使在构造性数学中也是局部环。反过来，如果局部化~$A[S^{-1}]$ 是局部的，那么~$S$ 可以饱和成一个素滤子。
+
+一个环的性质是\emph{局部化稳定的}，当且仅当它被任何局部化继承。例如，如果~$A$ 是一个约化环，那么任何局部化~$A[S^{-1}]$ 也是约化的。
+
+\subsection{一个非凡的层}
+\label{sec:a-remarkable-sheaf}
+
+设~$A$ 是一个环。那么存在某个 locale~$X$，其上存在~$A$ 的一个“镜像”，即一个环层~$A^\sim$。一方面，这个镜像“接近~$A$”，因此研究~$A^\sim$ 对于了解~$A$ 是有益的。另一方面，它比~$A$ 具有更好的性质。
+
+\begin{center}
+\vbox{$A^\sim$ 接近~$A$： \\[0.6em]
+\framebox{\parbox{0.9\textwidth}{\vspace*{-0.7em}
+\begin{Alphlist}[start=3]
+\item\label{item:iso}
+存在环的同构~$A \to A^\sim(X)$。
+\item\label{item:loc-stable}
+$A^\sim$ 继承了~$A$ 的任何局部化稳定的性质。$^\star$
+\item\label{item:stalks}
+一个几何相继式对~$A^\sim$ 成立，当且仅当$^{\star\!\star}$ 它对所有茎~$A_\fff$ 成立。
+\end{Alphlist}\vspace*{-0.7em}}}}
+\hfill $^\star$ 精确表述见命题~{\ref{prop:immediate-consequences}}{\quad}\phantom{\,\,}\\
+\hfill $^{\star\!\star}$假设 \BPIT 用于“若”方向{\quad}
+\bigskip
+
+\vbox{$A^\sim$ 比~$A$ 有更好的性质： \\[0.6em]
+\framebox{\parbox{0.9\textwidth}{\vspace*{-0.7em}
+\begin{Alphlist}[start=4]
+\addtocounter{enumi}{3}
+\item\label{item:local} $A^\sim$ 是一个局部环。
+\end{Alphlist}
+
+假设~$A$ 是约化的： \\[-1.8em]
+\begin{Alphlist}[start=7]
+\addtocounter{enumi}{4}
+\item\label{item:field} $A^\sim$ 是一个域：$\forall x\?A^\sim\+ \Bigl((\neg(\exists y\?A^\sim\+ xy = 1)) \Rightarrow x = 0\bigr)$。
+\item\label{item:negneg-stable} $A^\sim$ 具有 $\neg\neg$-稳定等词：
+$\forall x,y\?A^\sim\+ \neg\neg(x = y) \Rightarrow x = y$。
+\item\label{item:noetherian} $A^\sim$ 是\emph{匿名诺特}的。
+\end{Alphlist}\vspace*{-0.7em}}}}
+\end{center}
+
+回想一下，当我们将某个环论性质归于~$A^\sim$ 时，我们是在隐式地使用层语义。例如，当我们说~$A^\sim$ 是一个局部环时，我们实际上是指
+\begin{multline*}
+  \Sh(X) \models \neg(1 =_{A^\sim} 0) \quad\text{以及} \\
+  \Sh(X) \models \forall x,y\?A^\sim\+ \bigl((\exists z\?A^\sim\+ (x + y)z
+  =_{A^\sim} 1) \Longrightarrow \\
+  (\exists
+  z\?A^\sim\+ xz =_{A^\sim} 1) \vee (\exists z\?A^\sim\+ yz =_{A^\sim} 1)\bigr).
+\end{multline*}
+
+这个剧场演出的 locale~$X$ 正是代数几何中的\emph{$A$ 的谱}，而层~$A^\sim$ 是正则函数层，也记为~``$\OOO_{\Spec(A)}$''。我们将在第~\ref{sec:origins} 节详细说明其构造，但首先想反思一下所展示的陈述。
+
+\paragraph{所有茎的具体化。}
+陈述~(\ref{item:stalks}) 解释了，作为第一近似，层~$A^\sim$ 是将~$A$ 的所有茎具体化为一个单一连贯实体的具体化：层~$A^\sim$ 恰好具有所有茎~$A_\fff$ 所共有的那些性质。例如，层~$A^\sim$ 是整环，当且仅当所有茎都是。
+
+但至关重要的是，这个元定理只涉及可以表述为几何相继式的性质。成为整环是这样一个性质（$1 = 0 \vdash \bot$，$xy = 0 \seq{x:R,y:R} x = 0 \vee y = 0$），但许多其他性质不是。利用~$A^\sim$ 的化简力量源于~$A^\sim$ 享有~$A$、其茎或实际上其任何局部化或商所不共享的性质这一事实。
+
+\paragraph{来回。}
+陈述~(\ref{item:iso}) 是一种保守性结果。例如，如果我们想证明某个环元素~$x \in A$ 为零，我们完全可以证明其在~$A^\sim$ 中的镜像为零。
+
+为了使这一步有用，我们需要知道~$A^\sim$ 是什么样子。陈述~(\ref{item:stalks}) 和~(\ref{item:loc-stable}) 都允许我们将关于~$A$ 的知识转移到~$A^\sim$；而陈述~(\ref{item:stalks}) 对所考虑的性质施加了语法限制，陈述~(\ref{item:loc-stable}) 则施加了语义限制。
+
+不仅环~$A$ 有作为层的镜像，任何~$A$-模~$M$ 也有。它的镜像是代数几何中的\emph{拟相干层}~$M^\sim$。与~$A$ 和~$A^\sim$ 一样，~$M$ 和~$M^\sim$ 之间也有密切的联系；例如，模~$M$ 在~$A$ 上有限生成，当且仅当~$M^\sim$ 在~$A^\sim$ 上有限生成（练习~\ref{ex:bridging-modules}）。
+
+\paragraph{域性质。}
+$A^\sim$ 是一个域这一事实是~$A^\sim$ 作为化简技术的主要用途所在。虽然陈述~(\ref{item:loc-stable})、(\ref{item:stalks}) 和 (\ref{item:local}) 是~$A^\sim$ 构造方式的直接推论（命题~\ref{prop:immediate-consequences}），但域性质~(\ref{item:field}) 需要实际计算来验证，并且是 Christopher Mulvey 在 1970 年代的一个令人惊讶的发现。
+
+Myles Tierney 在那个时代评论说，域性质“肯定很重要，尽管其精确意义仍然有些模糊——正如许多此类非几何公式的情况一样”~\cite[p.~209]{tierney:spectrum}。尽管该性质早已为人所知，但直到最近它才被置于更广泛的背景下（被识别为代数几何的\emph{拟相干性}的一个小影子），并且其对构造性代数的有用性才得到重视~\cite[Sections~3.3 and~11.4]{blechschmidt:phd}。
+
+域性质是~$A^\sim$ 的一个独特特征；它不能被交换代数中的经典技术所模仿。一些构造很接近，但在其他方面失败了：
+\begin{enumerate}
+\item 极大理想处的茎~$A_\mmm$：它们不是域。
+\item 极小素理想处的茎~$A_\ppp$：它们是域，但在所有这些茎~$A_\ppp$ 中为零的环元素~$x \in A$ 不一定在~$A$ 中为零。此外，茎的性质往往只在谱的稠密开集上传播（如果它们能传播的话），而~$A^\sim$ 的性质则与~$A$ 的性质密切相关。例如，$A$-模~$M$ 的所有在极小（或者，就此而言，所有）素理想处的茎~$M_\ppp$ 都是有限生成的，并不意味着~$M$ 是有限生成的，而~$M^\sim$ 的有限生成确实意味着~$M$ 的有限生成。
+\item 商~$A/\mmm$：它们是域，但在所有这些商~$A/\mmm$ 中为零的元素~$x \in A$ 不一定在~$A$ 中为零，并且取商~$A/\mmm$ 不是正合的（不保持线性映射的单射性）。
+\item 模素理想的商~$A/\ppp$：它们仅仅是整环。
+\end{enumerate}
+
+陈述~(\ref{item:field}) 中显示的域条件并不是构造性代数中使用的唯一域条件。也许最重要的此类条件是任何元素要么为零要么可逆，这不仅是因为这个条件可以表述为一个几何公式。它比非单位为零的条件更强，并且当且仅当~$A$ 是约化的且 Krull 维数~$\leq 0$ 时，~$A^\sim$ 才满足它~\cite[Proposition~2.13]{blechschmidt:phd}。
+
+\paragraph{双重否定稳定性。}\label{par:double-negation-stability}
+通常在构造性数学中，两个元素\notnot 相等并不意味着它们实际相等：
+\begin{enumerate}
+\item 层给出反例：两个给定层截面\notnot 相等的陈述在层语义下的解释是它们在稠密开集上一致（练习~\ref{ex:negneg-interpretation}）。这通常不意味着它们在整个定义域上一致。
+\item 可实现性给出反例：否定陈述的实现者总是无信息的；在陈述~$\varphi$ 有实现者的情况下，陈述~$\neg\neg\varphi$ 由任何数字实现。只有在可以从存在实现者的承诺中算法重建实现者的情况下，$\neg\neg\varphi \Rightarrow \varphi$ 才是可实现的。
+\end{enumerate}
+
+因此，陈述~(\ref{item:negneg-stable}) 令人惊讶。它有助于将经典逻辑的一些内容导入到~$\Spec(A)$ 上的层这一构造性设定中。例如，排中律在构造性上以以下形式有效
+\[ \neg\neg(\varphi \vee \neg\varphi). \]
+结合观察
+\[ \bigl(\neg\neg\chi \wedge (\chi \Rightarrow \neg\neg\psi)\bigr) \Longrightarrow \neg\neg\psi \]
+我们因此可以在构造性论证中自由使用排中律——但代价是结论~$\neg\neg\psi$ 是双重否定的，这就是为什么通常这个观察没有太大用处。
+
+然而，等词的双重否定稳定性确实允许我们从先验更弱的前提~$\neg\neg\psi$ 得出结论~$\psi$，如果~$\psi$ 具有形式~$(s =_{A^\sim} t)$。
+
+这种稳定性是域性质的结果。在环~$A$ 不是约化的，因此~$A^\sim$ 不是域的情况下，一个替代品在练习~\ref{ex:local-global} 中给出。我们强调，陈述~(\ref{item:negneg-stable}) 的证明不需要元层面上的~$A$ 的双重否定稳定性；事实上，它是完全构造性的。
+
+\begin{proposition}如果~$A$ 是约化的，那么环层~$A^\sim$ 具有 $\neg\neg$-稳定等词：
+\[ \Spec(A) \models \forall x,y\?A^\sim\+ \neg\neg(x = y) \Rightarrow x = y. \]
+\end{proposition}
+
+\begin{proof}我们在层的宇宙中内部论证，使用层语义。设~$x,y \? A^\sim$ 给定，使得~$\neg\neg(x = y)$。我们将验证~$x - y$ 不可逆；根据域条件，这将蕴含~$x - y = 0$，因此~$x = y$。
+
+所以假设~$x - y$ 可逆。那么~$\neg(x - y = 0)$，因为如果~$x - y = 0$，则~$1 = (x-y)(x-y)^{-1} = 0$，与~$1 \neq 0$ 矛盾。因此我们与假设~$\neg\neg(x-y=0)$ 矛盾。\end{proof}
+
+\paragraph{诺特性质。}
+
+诺特条件在构造性代数中臭名昭著地棘手，这不仅仅是因为它们在经典交换代数中的过度使用，这使得提取构造性内容的尝试更具挑战性。
+
+在构造性代数文献中，有几个关于诺特环的构造性合理定义的建议，每个都有独特的优点和缺点~\cite{richman:noetherian,mines-richman-ruitenburg:constructive-algebra,perdry:noetherian,perdry:lazy,perdry-schuster:noetherian,tennenbaum:hilbert}。关于为什么会这样的深刻评论可以在 Henri Lombardi 和 Claude Quitté 的教科书~\cite{lombardi-quitte:constructive-algebra} 的引言以及更具体地在第 27 页找到。在这个条件列表中，我们添加以下内容。
+
+\begin{definition}
+\label{defn:anonymously-noetherian}
+一个环是\emph{匿名诺特}的，当且仅当它的任何理想都是\notnot 有限生成的。
+\end{definition}
+
+\begin{example}\label{ex:z-noeth}~$\ZZ$ 的任何理想都是有限生成的这一假设蕴含排中律。但我们可以构造性地证明~$\ZZ$ 是匿名诺特的：设~$\aaa$ 是~$\ZZ$ 的一个理想，并假设~$\aaa$ 不是有限生成的。那么~$1 \not\in \aaa$，否则~$\aaa = (1)$ 将是有限生成的。同样~$2 \not\in \aaa$，否则（注意到~$1\not\in\aaa$），~$\aaa = (2)$。这样继续下去，我们可以得出结论，对每个数~$n \geq 1$，$n \not\in \aaa$。因此~$\aaa = (0)$。但这与假设~$\aaa$ 不是有限生成的矛盾。
+\end{example}
+
+定义~\ref{defn:anonymously-noetherian} 与构造性数学应提供信息的想法相悖：它只表达不存在有限生成族是不可能的，而不要求给出这样一个族——它可能保持\emph{匿名}。\footnote{我们借用了术语“匿名”来自类型理论，在那里它以类似的含义使用（例如，参见文献~\bracketedrefcite{kraus-escardo-coquand-altenkirch:anonymous}）。然而，有一个细微的区别：“至多存在一个元素~$x$”与“在类型论意义下匿名地存在一个元素~$x$”的合取蕴含实际上存在一个元素~$x$。相比之下，\notnot 存在则不然。} 虽然希尔伯特基定理（如果环~$B$ 是诺特的，那么多项式环~$B[X]$ 也是诺特的）对于诺特条件的匿名版本确实有一个构造性证明，\footnote{例如，仔细阅读文献~\cite[Theorem~7.5]{atiyah-macdonald:commutative-algebra} 中给出的教科书证明，可以看出基定理按所述直觉主义地成立。} 但这个结果似乎是空洞的：因为它只是将一个非具体的承诺（~$B$ 的每个理想的生成元在某处柏拉图式地存在）转化为另一个（~$B[X]$ 的理想的生成元在某处柏拉图式地存在）。
+
+奇怪的是，诺特条件的匿名版本在由层语义解释时，在构造性代数中仍然有用：首先是因为当~$A$ 约化时，~$A^\sim$ 恰好是匿名诺特的，其次是因为双重否定在层语义下的解释确实具有非平凡的内容（如陈述~(\ref{item:negneg-stable}) 所证明）。诺特条件也是层模型的一个独特特征，不为环~$A$ 或其茎所共享。
+
+\begin{proposition}\label{prop:anon-noeth}
+如果~$A$ 是约化的，那么环层~$A^\sim$ 是匿名诺特的。\end{proposition}
+
+\begin{proof}我们在内部论证，在层语义下。设~$\aaa \subseteq A^\sim$ 是一个理想。假设~$\aaa$ 不是有限生成的。我们将验证此时~$\aaa = (0)$，因此~$\aaa$ 是有限生成的；矛盾。
+
+设~$x \in \aaa$。如果~$x$ 可逆，则~$\aaa = (1)$ 是有限生成的。因此~$x$ 不可逆。于是~$x = 0$，因为~$A^\sim$ 是一个域。
+\end{proof}
+
+\begin{remark}环（匿名）诺特的条件是一个高阶条件，因此超出了第~\ref{sec:sheaf-semantics} 节介绍的层语义的一阶版本的范围。然而，层语义的一般版本相对于直觉主义高阶逻辑是可靠的，因此命题~\ref{prop:anon-noeth} 的证明是有效的。
+\end{remark}
+
+\subsection{一个代数的起源故事}
+\label{sec:origins}
+
+本节的目的在于恰当地动机引导通向~$A^\sim$ 的构造。简而言之，故事如下，细节在下面给出。
+\begin{enumerate}
+\item 给定一个环~$A$，我们着手构建~$A$ 上的\emph{自由局部环}。
+\item 从严格意义上讲，这个努力会失败，但在更广泛的意义上，这个任务会成功并产生层~$A^\sim$。
+\item 然后令人惊讶的是，~$A^\sim$ 是一个域，尽管我们只是着手构建一个局部环。
+\item 应该适当赞赏~$A^\sim$ 的域性质：虽然存在这种广义自由构造的一般机器，但这个机器\emph{不能}用于构造自由域。
+\end{enumerate}
+
+\paragraph{自由构造。}
+设~$G$ 是一个群。那么存在一种将~$G$ 转化为一个阿贝尔群~$G^\ab$ 的普遍方式，配备一个群同态~$G \to G^\ab$，即~$G$ 上的\emph{自由阿贝尔群}。这个阿贝尔化具有如下普遍性质：对任何进入阿贝尔群的同态~$G \to M$，恰好存在一个同态~$G^\ab \to M$ 使得图表
+\[ \xymatrix{
+  G \ar[rd] \ar[rrr] &&& {\substack{\text{阿贝尔}\\{\text{$M$}}}} \\
+  & {\substack{\text{$G^\ab$}\\\text{阿贝尔}}} \ar@{-->}_[@!29]{}[rru]
+} \]
+交换。在教科书中，阿贝尔化通常被构造为~$G^\ab = G/[G,G]$，即由交换子生成的子群的商。这个显式构造使得阿贝尔化看起来像是群论中一个特定的代数结果。
+
+我们也可以用逻辑语言来阐述这个构造。这种视角的转变使得阿贝尔化只是更一般程序的一个特例这一点变得清晰。$G$ 上的自由阿贝尔群可以作为阿贝尔群理论扩展了常元~$x_g$（对每个元素~$g \in G$）的\emph{项模型}获得，并带有公理
+\begin{align*}
+  \top &\vdash x_{g \circ h} = x_g \circ x_h & \text{(对每个~$g,h \in G$)} \\
+  \top &\vdash x_{g^{-1}} = x_g^{-1} & \text{(对每个~$g \in G$)} \\
+  \top &\vdash x_e = e
+\end{align*}
+也就是说，$G^\ab$ 包含了恰好那些元素和元素之间的恰好那些等同关系，使得~$G^\ab$ 是一个阿贝尔群并且~$G$ 可以解释在其中（也就是说，存在一个同态~$G \to G^\ab$），并且没有更多。
+
+以完全相同的方式，我们可以构造幺半群上的自由群、环上的自由~$\ZZ/(2)$-代数、集合上的自由环或偏序集上的自由 Heyting 代数。这些都是很好理解的；在偏 Horn 理论的一般设定中，一个特别清晰的阐述归功于 Erik Palmgren 和 Steve Vickers~\cite[Section~5]{palmgren-vickers:partial-horn}。
+
+然而，这个过程不能对任何一对理论进行。例如，不存在\emph{自由域}。集合~$M$ 上的自由域将是一个域~$K$ 连同映射~$M \to K$，使得任何进入域~$L$ 的映射~$M \to L$ 都能通过给定映射~$M \to K$ 由唯一的域同态~$K \to L$ 分解。
+
+例如，在~$M = \{ t \}$ 的情况下，有理函数域~$\QQ(t)$ 接近，但失败是因为不存在域同态~$\QQ(t) \to L$ 能将~$t$ 映射到一个代数元素。我们也可以尝试拼凑一个项模型，但由常元~$t$ 扩展的域的语言中的项模可证明等价只是环~$\ZZ[t]$，而不是域。
+
+自由域的不存在可以通过观察域的理论（对于其任何变体）都不是偏 Horn 理论来理解。
+
+\paragraph{自由局部环。} 局部环的理论，即环的理论扩展了两个相干公理
+\begin{align*}
+  1 = 0 &\vdash \bot \\
+  (\exists z\?R\+ (x+y)z = 1) &\seq{x:R,y:R} (\exists z\?R\+ xz = 1) \vee
+  (\exists z\?R\+ yz = 1),
+\end{align*}
+也不是偏 Horn 理论。因此没有理由期望自由局部环存在，并且确实，一般来说它们不存在。然而，尽管有这种负面前景，我们想更详细地分析这种情况。
+
+局部环之间态射的正确概念是\emph{局部环同态}，即一个环同态~$f : R \to S$，它\emph{反映可逆性}，也就是说，如果~$f(x)$ 可逆，则~$x$ 可逆。
+
+因此，环~$A$ 上的一个\emph{自由局部环} 应该是一个局部环~$A'$ 连同环同态~$A \to A'$，使得以下普遍性质成立：任何进入局部环的环同态~$A \to B$ 都能唯一地通过一个局部环同态（在~$A \to A'$ 上）分解，如图表所示。
+\[ \xymatrix{
+  A \ar[rd] \ar[rrr] &&& {\substack{\text{局部}\\{\text{$B$}}}} \\
+  & {\substack{\text{$A'$}\\\text{局部}}} \ar@{-->}_[@!31]{\text{局部}}[rru]
+} \]
+
+为了培养对这个普遍性质所要求什么的直觉，设给定一个进入局部环的同态~$f : A \to B$。子集~$B^\times \subseteq B$ 是一个\emph{素滤子}，由于~$B$ 的局部性。它的原像~$\fff \defeq f^{-1}[B^\times]$ 是~$A$ 的一个素滤子。因此局部化~$A_\fff = A[\fff^{-1}]$ 是一个局部环，并且~$f$ 通过良定义的映射~$f' : A_\fff \to B,\,\frac{x}{s} \mapsto f(s)^{-1}f(x)$ 在局部化态射~$A \to A_\fff,\,x \mapsto \frac{x}{1}$ 上分解。此外，这个映射是局部的。
+
+因此，茎~$A_\fff$（其中~$\fff$ 遍历~$A$ 的素滤子）可以被视为~$A$ 上假设的真正局部环的逼近。这些茎中的每一个都是局部的，但可能不验证对所有进入局部环的同态~$A \to B$ 的普遍性质。我们因此得出以下结论。
+
+\begin{enumerate}
+\item 如果~$A$ 恰好有一个素滤子，则~$A$ 上的自由局部环~$A \to A'$ 存在。（反过来也成立。）在经典数学中，当且仅当~$A$ 是 Krull 维数为零的局部环时，这个条件被满足。在这种情况下，唯一的素滤子是~$A^\times$，~$A$ 上的自由局部环由~$A$ 本身给出。因此一般来说，在给定环上构造自由局部环的问题是不可解的。
+\item 然而，如果我们有一个特殊的素滤子~$\fff_0$，它能以某种方式改变形状，即按需变成任何特定的素滤子~$\fff$，那么我们就能完全解决这个问题。
+\end{enumerate}
+
+这种能改变形状的素滤子~$\fff_0$ 的存在并非痴人说梦。虽然它不作为集合存在，但它可以作为一个\emph{层}来实现。
+
+\begin{definition}\label{defn:generic-prime-filter}
+环~$A$ 的\emph{通用素滤子}~$\fff_0$ 是~$A$ 的素滤子理论的通用模型。\end{definition}
+
+根据这个定义，通用素滤子是~$A$ 的素滤子的分类 locale（即~$A$ 的\emph{谱}~$\Spec(A)$）上的一个特定的\emph{层模型}。通过在通用素滤子处局部化，我们在广义上解决了构造自由局部环的问题：\emph{$A$ 上的自由局部环作为某个环层存在。}它不仅对所有普通环，而且对所有任意 locale 上的环层都具有普遍性质。
+
+\paragraph{构造层~$A^\sim$。} 我们从第~\ref{sec:sheaves} 节回顾，给定环~$A$ 在~$\Spec(A)$ 上的层宇宙中有一个简单的对应物，即常层~$\underline{A}$。我们将层~$A^\sim$ 构造为
+\[ A^\sim \defeq \underline{A}[\fff_0^{-1}], \]
+即~$\underline{A}$ 在其素滤子~$\fff_0$ 处的局部化。\footnote{这个描述包含轻微的符号滥用。根据定义~\ref{defn:generic-prime-filter}，通用素滤子 $\fff_0$ 是素滤子理论的一个模型，因此是~$\Spec(A)$ 的开集族~$(U_x)_{x \in A}$，对理论的每个零元关系符号有一个开集。事实上，由通用模型的构造，开集~$U_x$ 就是林登鲍姆代数的元素~$[D(x)]$。我们将这个族转化为~$\underline{A}$ 的子层，由 $U \mapsto \{ g \in \Hom(U,A) \,|\, \forall x \in A\+ g^{-1}[\{a\}] \preceq [D(a)] \}$ 给出。滥用记号，我们也将这个子层记为~``$\fff_0$''。陈述~``$\fff_0$ 是一个素滤子'' 然后由层语义验证。}
+
+有了这个定义，第~\ref{sec:a-remarkable-sheaf} 节中的许多陈述就显而易见了。
+
+\begin{proposition}\label{prop:immediate-consequences}
+设~$A$ 是一个环。那么上面展示的陈述~(\ref{item:loc-stable})、(\ref{item:stalks}) 和 (\ref{item:local}) 成立：
+\begin{Alphlist}[start=4]
+\item[(\ref{item:loc-stable})]
+环~$A^\sim$ 具有~$A$ 所具有的任何性质~$\varphi$，假设~$\varphi$ 是一个可以放入拓扑斯的形式高阶语言中的环性质；存在一个直觉主义证明~$\varphi$ 是局部化稳定的；并且~$A$ 的每个元素要么是幂零的要么不是。
+\item[(\ref{item:stalks})]
+如果一个几何相继式对~$A^\sim$ 成立，那么它对所有在素滤子处的茎~$A_\fff$ 也成立。如果~$\Spec(A)$ 是空间的（例如，如果~$\BPIT$ 可用），则反过来成立。
+\item[(\ref{item:local})] 环~$A^\sim$ 是局部的。
+\end{Alphlist}
+\end{proposition}
+
+\begin{proof}
+\begin{Alphlist}[start=4]
+\item[(\ref{item:local})] 环~$A^\sim$ 是局部的，因为它是素滤子处的局部化。
+\item[(\ref{item:loc-stable})] 对~$A$ 的假设意味着~$\Spec(A)$ 是\emph{开敞}的。对于开敞的 locale，一个标准事实是集合的任何（无穷）一阶性质都传递给诱导的常层。因此，该断言通过观察~$A^\sim$ 是~$\underline{A}$ 的一个局部化而得出。
+\item[(\ref{item:stalks})] 我们回顾一下，~$\Spec(A)$ 的点正是~$A$ 的素滤子。常层~$\underline{A}$ 在任何点的层论茎恰好是~$A$，并且由构造，通用素滤子~$\fff_0$（被视为~$\underline{A}$ 的子层）在素滤子~$\fff$ 处的茎是~$\fff$。由于局部化是一个几何构造，它被计算（层论）茎的操作保持。因此，~$A^\sim$ 在点~$\fff$ 处的茎是 $A[\fff^{-1}]$，即~$A$ 在~$\fff$ 处的环论茎。因此该断言由命题~\ref{prop:at-points} 得出。\qedhere
+\end{Alphlist}
+\end{proof}
+
+此外，层~$A^\sim$ 是~$A$ 上的自由局部环，意义如下。如果~$R$ 是 locale~$X$ 上的环层，~$S$ 是 locale~$Y$ 上的环层，那么态射~$R \to S$ 指的是一对，由一个 locale 态射~$f : Y \to X$ 连同~$Y$ 上的环层态射~$f^\sharp : f^{-1}R \to S$ 组成。（层~$f^{-1}R$ 是~$R$ 沿~$f$ 的\emph{拉回层}。）通过这种方式，建立了任意 locale 上的环层的范畴，普通环的范畴嵌入其中。
+
+对于~$A^\sim$ 是~$A$ 上的局部环，必须有一个态射~$A \to A^\sim$。为此我们取对~$\langle g, g^\sharp \rangle$，其中~$g : \Spec(A) \to \pt$ 是到单点 locale 的唯一态射，~$g^\sharp : g^{-1}A = \underline{A} \to A^\sim$ 是局部化态射。
+
+如果~$\langle f,f^\sharp \rangle : A \to B$ 是进入任意 locale~$X$ 上的局部环层的一个态射，我们可以在~$X$ 上的层宇宙中构造分解~$\underline{A} \to \underline{A}[\fff^{-1}] \to B$，其中~$\fff \defeq (f^\sharp)^{-1}[B^\times]$。由于~$\fff$ 是~$A$ 的素滤子理论的一个模型，存在唯一的 locale 态射~$g : X \to \Spec(A)$ 使得~$g^{-1}\fff_0 = \fff$。由于~$g^{-1}A^\sim = \underline{A}[\fff^{-1}]$，刚刚构造的局部化给出一个局部环层的态射~$A^\sim \to B$。
+
+\begin{remark}存在这种广义自由构造的一般拓扑斯理论机器~\cite{coste:sheaf-representation,cole:spectra}，这个机器可以用来构造几种谱，包括环的普通谱。然而，这个机器确实有局限性，特别是它不能用来构造自由域。
+\end{remark}
+
+\begin{remark}给定一个环~$A$，存在\emph{$A$ 的局部局部化}的几何理论。这是局部环的理论，对每个元素~$a \in A$ 扩展了常元~$e_a$，并带有以下公理：
+\begin{align*}
+  \top &\vdash e_0 = 0 \\
+  \top &\vdash e_1 = 1 \\
+  \top &\vdash e_{a + b} = e_a + e_b & \text{(对每个~$a,b \in A$)} \\
+  \top &\vdash e_{ab} = e_a e_b & \text{(对每个~$a,b \in A$)} \\
+  \top &\vdash e_{-a} = -e_a & \text{(对每个~$a \in A$)} \\
+  \top &\vdash_{x:R} \bigvee_{a \in A} \bigvee_{s \in A} \bigl((\exists z\?R\+ e_s z = 1) \wedge e_s x = e_a\bigr) \\
+  e_a = 0 &\vdash \bigvee_{\substack{s \in A\\sa = 0}} (\exists z\?R\+ e_s z = 1) & \text{(对每个~$a \in A$)}
+\end{align*}
+通过前五个列出的条目，这个理论的一个模型~$R$ 配备了一个环同态~$f : A \to R$。剩下的两个条目确保~$R$ 是~$A$ 的一个局部化，更准确地说，它是~$A$ 在~$f^{-1}R^\times$ 处的局部化。
+
+由于这个理论不是命题的，第~\ref{sec:presenting-frames} 节不适用。然而，仍然存在这个理论的一个\emph{分类拓扑斯}，结果它 coincide 于~$\Spec(A)$ 上的层拓扑斯——主要是因为~$A$ 的局部局部化理论等价于~$A$ 的素滤子理论。在这个等同下，局部局部化的通用模型正是层~$A^\sim$，它验证了从局部局部化不期望的一阶相继式；正如反复强调的（陈述~(\ref{item:field})），它是一个域，即使局部局部化的理论不证明域条件。
+\end{remark}
+
+\subsection{理解层模型}
+\label{sec:understanding}
+
+在第~\ref{sec:origins} 节中，我们将层~$A^\sim$ 构造为~$A$ 上的自由局部环，更具体地，是~$\Spec(A)$ 上的常层~$\underline{A}$ 在~$A$ 的通用素滤子~$\fff_0$ 处的局部化。第~\ref{sec:a-remarkable-sheaf} 节中提到的几个性质是这个抽象描述的直接推论。
+
+然而，为了更详细地识别~$A^\sim$——特别是为了验证其域性质——我们需要一个更具体的描述。特别地，我们需要~$\Spec(A)$ 的底层帧的具体描述。由于这个帧被定义为~$A$ 的素滤子理论的林登鲍姆代数，我们需要透彻地掌握该理论证明的相继式集合。
+
+以下定理提供了这种理解。它是我们方法的核心工作马。
+
+\begin{theorem}\label{thm:workhorse}
+设~$A$ 是一个环。~$A$ 的素滤子理论~$\TT$ 的林登鲍姆代数与~$A$ 中的根理想帧有典范同构，该同构映射
+\[ [D(f)] \longmapsto \sqrt{(f)}. \]
+特别地：
+\[
+  \text{$\TT$ 证明~$D(f) \vdash \bigvee_{i \in I} D(g_i)$} \quad\text{iff}\quad
+    f \in \sqrt{(g_i)_i}. \]
+\end{theorem}
+
+\begin{proof}根理想集合~$\Rad(A)$ 按包含关系排序。其最小元素是~$\sqrt{(0)}$，两个根理想~$\aaa \wedge \bbb$ 的交是它们的交集，根理想的并~$\bigvee_i \aaa_i$ 是~$\sqrt{\sum_i \aaa_i}$。通过这种方式，根理想形成一个帧。
+
+$\TT$ 的林登鲍姆代数是由符号~$D(x)$（其中~$x$ 遍历~$A$ 的元素）在素滤子公理下生成的自由帧。因此，要给出一个帧同态~$\OOO(\Spec(A)) \to \Rad(A)$，我们需要为每个生成元指定在~$\Rad(A)$ 中的像，使得素滤子的公理得到满足。这通过声明~$D(f) \mapsto \sqrt{(f)}$ 来实现：
+\begin{align*}
+  D(0) &\vdash \bot & \sqrt{(0)} &\subseteq \sqrt{(0)} \\
+  D(f+g) &\vdash D(f) \vee D(g) & \sqrt{(f+g)} &\subseteq\textstyle \sqrt{\sqrt{(f)} + \sqrt{(g)}} \\
+  \top &\vdash D(1) & \sqrt{(1)} &\subseteq \sqrt{(1)} \\
+  D(f) \wedge D(g) \dashv\!&\vdash D(fg) & \sqrt{(f)} \cap \sqrt{(g)} &= \sqrt{(fg)}
+\end{align*}
+这些根包含中最有趣的可能是~$\sqrt{(f)} \cap \sqrt{(g)} \subseteq \sqrt{(fg)}$，因为这个包含说明了为什么取根是至关重要的；一般来说，我们没有~$(f) \cap (g) \subseteq (fg)$。
+
+以这种方式获得的帧同态是满射，因为根理想~$\aaa$ 的原像由~$\bigvee_{f \in \aaa} [D(f)]$ 给出。根据练习~\ref{ex:isomorphisms-of-frames}，剩下要证明的是该同态反映序关系。
+
+为此，设给定一个元素~$f \in A$ 和一个族~$(g_i)_{i \in I}$，并假设~$\sqrt{(f)} \subseteq \sqrt{\sum_i \sqrt{(g_i)}}$。那么存在值~$n,m \in \NN$，指标~$i_1,\ldots,i_m \in I$ 和元素~$u_1,\ldots,u_m \in A$，使得~$f^n = u_1 g_{i_1} + \cdots + u_m g_{i_m}$。然后我们有以下蕴含链。
+\[
+  D(f) \vdash
+  D(f^n) \vdash
+  \bigvee_{k=1}^m D(u_k g_{i_k}) \vdash
+  \bigvee_{k=1}^m D(g_{i_k}) \vdash
+  \bigvee_i D(g_i). \qedhere
+\]
+\end{proof}
+
+定理~\ref{thm:workhorse} 表明，~$A$ 的素滤子理论中的任何推导都可以化为一个\emph{范式}。形如~``$f^n = u_1 g_{i_1} + \cdots + u_m g_{i_m}$'' 的表达式可以被视为蕴含~$D(f) \vdash \bigvee_i D(g_i)$ 的一个\emph{代数证书}。
+
+\begin{remark}定理~\ref{thm:workhorse} 的一个直接推论是~$\Spec(A)$ 是紧致的，因为如果~$f \in \sqrt{(g_i)_i}$，那么对于合适的指标~$i_1,\ldots,i_m$，也有~$f \in \sqrt{(g_{i_1},\ldots,g_{i_m})}$。然而，~$\Spec(A)$ 甚至是一个\emph{相干 locale} 这一更强结果也可以从一个一般定理推导出来，因为素滤子理论是一个相干理论（练习~\ref{ex:coherent}）。\end{remark}
+
+\begin{remark}\label{rem:consistency}
+定理~\ref{thm:workhorse} 的另一个推论是，~$A$ 的素滤子理论是不一致的（即，它证明相继式~$\top \vdash \bot$，也可以写成~$D(1) \vdash D(0)$），当且仅当~$A$ 是平凡环。反过来说，如果~$A$ 不是平凡环，则该理论是一致的。这个观察可以被视为“非平凡环包含素滤子”这一陈述（一般等价于~$\BPIT$）的有限替代。
+\end{remark}
+
+\begin{remark}鉴于定理~\ref{thm:workhorse} 的重要性，很自然地想知道这个证明的来源。我们的证明是以一种特别的方式进行的，验证了根理想帧具有所需的性质——但是使用根理想的想法从何而来？一般来说，确定一个几何理论的可证明相继式集合是一个具有挑战性的问题。我们最有效的工具可能是\emph{蕴含关系}理论。我们参考了文献~\bracketedrefcite{rinaldi-schuster-wessel:edde,cederquist-coquand:entrel} 及其参考文献，并强烈推荐关于交换代数中动态方法的文献~\bracketedrefcite{coste-lombardi-roy:dynamical-method,coquand-lombardi:logical-approach,coquand:site}。
+\end{remark}
+
+在识别了~$\Spec(A)$ 的底层帧之后，第二个工作马是层~$A^\sim$ 的显式描述。
+
+\begin{proposition}\label{prop:identification}
+设~$A$ 是一个环。对任何~$f \in A$，存在典范同构
+\[ A[f^{-1}] \longrightarrow A^\sim([D(f)]). \]
+特别地，对于~$f = 1$，我们得到第~\ref{sec:a-remarkable-sheaf} 节中的陈述~(\ref{item:iso})。
+\end{proposition}
+
+\begin{proof}对于~$f \in A$，我们设~$S_f \defeq \{ g \in A \,|\, \exists n \in \NN\+ \exists u \in A\+ f^n = ug \} \subseteq A$。这个乘法系统是~$\{ f^0, f^1, \ldots \}$ 的\emph{饱和}。局部化~$A[S_f^{-1}]$ 与~$A[f^{-1}]$ 典范同构，但具有这样的优点：对于元素~$f,g \in A$，如果~$\sqrt{(f)} = \sqrt{(g)}$，则环~$A[S_f^{-1}]$ 和~$A[S_g^{-1}]$ 实际上是\emph{相同的}，而~$A[f^{-1}]$ 和~$A[g^{-1}]$ 仅仅是典范同构的。这个性质简化了集合论中的形式化；在其他方面不重要。
+
+在由形如~$[D(f)]$ 的开集给出的~$\Spec(A)$ 的基上，我们定义了一个部分预层：
+\[ [D(f)] \longmapsto A[S_f^{-1}]. \]
+这个部分预层在其定义的基上是一个层。展开定义，这个断言归结为交换代数中的以下基本结果：\par
+\begin{quote}
+设~$B$ 是一个环。设~$1 = f_1 + \cdots + f_m \in B$ 是一个单位分解。设给定元素~$s_i \in B[f_i^{-1}]$。假设对所有指标对，$s_j = s_k$ 在~$B[(f_jf_k)^{-1}]$ 中成立。那么恰好存在一个元素~$s \in B$，使得对所有指标~$i$，$s = s_i$ 在~$B[f_i^{-1}]$ 中成立。
+\end{quote}
+其余论证由层论一般性给出。
+\end{proof}
+
+更一般地，对于任何~$A$-模~$M$，我们可以构造局部化~$M^\sim \defeq \underline{M}[\fff_0^{-1}]$。在~$M$ 是~$A$ 的特殊情况下，这个定义与我们最初对~$A^\sim$ 的定义一致。命题~\ref{prop:identification} 的证明可以推广以证明~$M^\sim([D(f)]) \cong M[f^{-1}]$。
+
+\paragraph{初等改写。}
+作为定理~\ref{thm:workhorse} 和命题~\ref{prop:identification} 的推论，我们可以展开定义，用完全显式的代数术语重新表述层语义，而无需 locale 或层。尽管 locale 理论具有非直谓性质，但由此产生的表述甚至在诸如~CZF~\cite{crosilla:predicativity,aczel-rathjen:cst} 或算术宇宙~\cite{maietti:au,vickers:sketches} 等没有幂集操作的元理论中也是有意义的。事实上，它然后是一个纯粹的语法翻译程序，可以在~PRA 内进行。
+
+使用 locale 和层的方法提供了两个超越纯语法的要素：首先，它们为以我们所做的方式建立语义提供了动机（第~\ref{sec:origins} 节）。其次，它们将~$A^\sim$ 概念化为一个单一实体，正如像~$A/\mmm$ 或~$A_\ppp$ 这样的环是单一实体一样；然而，在展开定义之后，关于~$A^\sim$ 的任何陈述都只是关于~$A$ 及其局部化~$A[f^{-1}]$ 的一个（逻辑上更复杂的）陈述。
+
+一个\emph{环元素~$f \in A$ 上的公式} 是在签名上的一个一阶公式，该签名具有
+\begin{enumerate}
+\item 一个类型~``$A^\sim$'' 和环结构的函数符号，
+\item 对每个~$A$-模~$M$，一个类型~``$M^\sim$'' 和~$A^\sim$-模结构的函数符号，
+\item 对每个线性映射~$M \to N$，一个函数符号~$M^\sim \to N^\sim$，
+\item 对~$A[f^{-1}]$ 的每个元素，一个类型~$A^\sim$ 的常元，以及
+\item 对任何~$A$-模~$M$，对~$M[f^{-1}]$ 的每个元素，一个类型~$M^\sim$ 的常元。
+\end{enumerate}
+
+\begin{corollary}\label{cor:algebraic-reformulation}
+设~$A$ 是一个环。设~$\varphi$ 是~$f \in A$ 上的一个公式。那么~$[D(f)] \models \varphi$ 在表~\ref{table:sheaf-semantics} 的意义下成立，当且仅当~$f \models \varphi$ 在表~\ref{table:algebraic-kripke-joyal} 的意义下成立。
+\end{corollary}
+
+\begin{proof}对~$\varphi$ 的结构进行归纳，利用定理~\ref{thm:workhorse} 和命题~\ref{prop:identification} 提供的显式描述。\end{proof}
+
+\begin{table}[ht]
+  \tbl{$\Spec(A)$ 的层语义的纯代数呈现}{\begin{tabular}{@{}l@{\ \ }c@{\ \ }l@{}}
+    $f \models \top$ &iff& 真 \\
+    $f \models \bot$ &iff& $f$ 是幂零的 \\
+    $f \models x =_{M^\sim} y$ &iff& $x = y \in M[f^{-1}]$ \\
+    $f \models \varphi \wedge \psi$ &iff&
+      $f \models \varphi$ 且 $f \models \psi$ \\
+    $f \models \varphi \vee \psi$ &iff&
+      存在一个分解~$f^n = fg_1 + \cdots + fg_m$，使得 \\
+    &&\quad 对每个~$i$，$fg_i \models \varphi$ 或 $fg_i \models \psi$ \\
+    $f \models \varphi \Rightarrow \psi$ &iff&
+      对所有~$g \in A$，如果 $fg \models \varphi$ 则 $fg \models \psi$ \\
+    $f \models \forall x\?A^\sim\+ \varphi(x)$ &iff&
+      对所有~$g \in A$ 和所有 $x_0 \in A[(fg)^{-1}]$，$fg \models \varphi(x_0)$ \\
+    $f \models \exists x\?A^\sim\+ \varphi(x)$ &iff&
+      存在一个分解~$f^n = fg_1 + \cdots + fg_m$，使得 \\
+    &&\quad 对每个~$i$，$fg_i \models \varphi(x_0)$ 对某个 $x_0 \in A[(fg_i)^{-1}]$ 成立
+  \end{tabular}}
+  \label{table:algebraic-kripke-joyal}
+\end{table}
+
+层语义新表述的定理~\ref{thm:basic-properties-sheaf-semantics} 的类似物如下。
+
+\begin{theorem}\label{thm:basic-properties-sheaf-semantics-algebraic}
+设~$A$ 是一个环。设~$f \in A$。设~$\varphi$ 是~$f$ 上的一个公式。
+\begin{enumerate}
+\item 设~$g \in A$。如果~$f \models \varphi$，则~$fg \models \varphi$。
+\item 设~$f^n = fg_1 + \cdots + fg_m$。如果对所有指标~$i$，$fg_i \models \varphi$，则~$f \models \varphi$。
+\item 设~$\psi$ 是~$f$ 上的另一个公式。如果~$f \models \varphi$ 并且如果~$\varphi$ 在直觉主义中蕴含~$\psi$，则也有~$f \models \psi$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}结合定理~\ref{thm:basic-properties-sheaf-semantics} 和推论~\ref{cor:algebraic-reformulation}，或者通过归纳直接证明，而不使用本稿前面各节的任何预备知识。\end{proof}
+
+\paragraph{域性质。} 我们现在可以验证第~\ref{sec:a-remarkable-sheaf} 节中的陈述~(\ref{item:field})。
+
+\begin{proposition}\label{prop:field-property}
+设~$A$ 是一个约化环。那么~$A^\sim$ 是一个域，即
+\[ 1 \models \forall x\?A^\sim\+ \bigl((\neg(\exists y\?A^\sim\+ xy = 1)) \Rightarrow
+x = 0\bigr). \]
+\end{proposition}
+
+\begin{proof}根据表~\ref{table:algebraic-kripke-joyal}，我们必须验证以下断言。
+\begin{quote}
+对任何元素~$f \in A$ 和任何元素~$x \in A[f^{-1}]$，\\
+${\qquad}$ 对任何元素~$g \in A$，\\
+${\qquad\qquad}$ 如果对任何元素~$h \in A$，\\
+${\qquad\qquad\qquad}$ 如果存在 $(fgh)^n = \sum_{i=1}^m fghp_i$ 使得对每个~$i$，\\
+${\qquad\qquad\qquad\qquad}$ 存在~$y \in A[(fghp_i)^{-1}]$ 使得\\
+${\qquad\qquad\qquad\qquad\qquad}$ $xy = 1$ 在~$A[(fghp_i)^{-1}]$ 中成立，\\
+${\qquad\qquad\qquad}$ 则~$fgh$ 是幂零的，\\
+${\qquad\qquad}$ 则~$x = 0$ 在~$A[(fg)^{-1}]$ 中成立。
+\end{quote}
+因此，设给定元素~$f \in A$，$x \in A[f^{-1}]$ 和~$g \in A$，并假设对任何~$h \in A$，显示的条件成立。我们要证明~$x = 0$ 在~$A[(fg)^{-1}]$ 中成立。
+
+写~$x = \frac{x'}{f}$。对于~$h \defeq x'$，我们有分解~$(fgh)^1 = fgh \cdot 1$，其中~$m = 1$，$p_1 = 1$。对于~$y \defeq \frac{f}{x'} = \frac{f^2gp_1}{fghp_1}$，我们有~$xy = 1$ 在~$A[(fghp_1)^{-1}]$ 中成立。根据假设，元素~$fgh$ 是幂零的，因此为零。因此~$x' = 0$ 在~$A[(fg)^{-1}]$ 中成立。这意味着~$x = 0$ 在~$A[(fg)^{-1}]$ 中成立。
+\end{proof}
+
+命题~\ref{prop:field-property} 的证明清楚地表明，展开层语义的定义会很快产生相当复杂的公式。这种行为是表~\ref{table:algebraic-kripke-joyal} 中除~``$\top$'' 和~``$\wedge$'' 子句外，所有子句都引入额外量词这一基本事实的结果。
+
+这种复杂性的增加应得到适当的理解：层语义允许我们以简单的语言利用复杂的性质。命题~\ref{prop:field-property} 证明中展开的庞然大物根本不值得记忆，不太可能出现在人工编写的证明中。然而，以~``$A^\sim$ 是一个域'' 的形式，它变得易于理解。在证明中出现的否定和特别是双重否定越多，这种状况就越明显。
+
+\begin{example}\label{ex:negneg-interpretation-unrolled}
+为了将来参考，也为了对陈述~(\ref{item:negneg-stable}) 给出不同的视角，我们在此展开~$f \models \neg\neg\varphi$ 的解释。它是：
+\begin{quote}
+对任何元素~$g \in A$，\\
+${\qquad}$ 如果对任何元素~$h \in A$，\\
+${\qquad\qquad}$ 如果~$fgh \models \varphi$，\\
+${\qquad\qquad}$ 则~$fgh$ 是幂零的，\\
+${\qquad}$ 则~$fg$ 是幂零的。
+\end{quote}
+在~$A$ 是约化的且~$f$ 是~$A$ 的单位元的情况下，这个条件蕴含（通过设~$g \defeq 1$）：“如果~$h = 0$ 是唯一满足~$h \models \varphi$ 的元素~$h \in A$，那么~$1 = 0$ 在~$A$ 中。”
+\end{example}
+
+\subsection{评估测试案例}
+\label{sec:example-applications}
+
+\paragraph{单射和满射矩阵的大小。}
+
+在第~\pageref{par:appl-constr-alg} 页，我们展示了以下定理的经典证明。\par
+\begin{quote}
+\textbf{定理。} 设~$M$ 是约化环~$A$ 上的一个行数少于列数的单射矩阵。那么~$A$ 中~$1 = 0$。
+\end{quote}
+我们现在可以展示第~\ref{sec:appl} 节开发的化简技术如何用于重新表述经典证明，使其变成构造性的：
+
+\begin{quote}
+\textbf{证明。} 由于局部化是正合的，矩阵~$M$ 在~$A^\sim$ 上作为矩阵时也是单射的（陈述~(\ref{item:loc-stable})）。由于~$A^\sim$ 是一个域，这与基本的（直觉主义）线性代数矛盾。\footnote{我们引用以下定理：“设~$M$ 是域~$k$ 上的一个行数少于列数的单射矩阵，其中~$k$ 的任何元素要么为零要么可逆。那么~$\bot$。”这个定理通过反复应用初等行和列变换，直到矩阵具有形式~$\left(\begin{smallmatrix}I&0\\0&0\end{smallmatrix}\right)$ 来证明。根据~$M$ 大小的假设，至少有一个零列。这与单射性矛盾。
+
+然而，由于环~$A^\sim$ 只是在较弱的意义上（非单位为零）是一个域，这个定理并不直接适用。我们只知道~$A^\sim$ 的任何元素都是\notnot 为零或可逆的。因此我们采用双重否定稳定性一节（第~\pageref{par:double-negation-stability} 页）中描述的技巧。}
+换句话说，$1 \models \bot$。根据注记~\ref{rem:consistency} 或表~\ref{table:algebraic-kripke-joyal}，这相当于~$1 = 0$ 在~$A$ 中。\qed
+\end{quote}
+
+如果需要，证明可以机械地展开成一个完全不引用层语义的完全显式证明。在这种情况下，展开恰好得到 Fred Richman 的证明~\cite[Theorem~2]{richman:trivial-rings}（只是他需要额外一段来处理环可能不约化的情况，而我们为了简洁简单地假设了）：
+
+\begin{quote}
+\textbf{证明。} 在局部化环~$A[M_{ij}^{-1}]$ 上，矩阵元素~$M_{ij}$ 可逆，因此~$M$ 可以通过初等行和列变换化为形式~$\left(\begin{smallmatrix}1&0\\0&M'\end{smallmatrix}\right)$。矩阵~$M'$ 是单射的并且行数少于列数，因此通过归纳，应用于~$A[M_{ij}^{-1}]$ 上的这个子矩阵，我们有~$1 = 0$ 在~$A[M_{ij}^{-1}]$ 中。由于~$A$ 是约化的，这相当于~$M_{ij} = 0$ 在~$A$ 中。
+
+因此~$M$ 是零矩阵。于是~$M(1,0,\ldots,0)^t = 0$，由单射性，~$1 = 0$ 在~$A$ 中。\qed
+\end{quote}
+
+以完全相同的方式，关于满射矩阵的对偶陈述也可以证明。
+
+最后，人们可能会问方程~$1 = 0$ 的计算内容是什么。答案取决于所讨论的环。在我们先验地知道~$1 \neq 0$ 的环中，这两个陈述在它们的逆否形式中最有用。但在形如~$R[f^{-1}]$ 或~$R/(f)$ 的环中，得知~$1 = 0$ 确实可能是有用的：在前一种情况下，这告诉我们~$f$ 是幂零的（并且~$1 = 0$ 的计算见证可以转化为一个数~$n$，使得~$f^n = 0$），而在后一种情况下，这告诉我们~$f$ 是可逆的。
+
+\paragraph{格罗滕迪克一般自由性引理。} 这个定理是代数几何中的一个基本定理，例如用于发展模空间理论。当以构造性合理的方式表述仿射情况时，这个定理的一个简单版本如下。我们从第~\ref{sec:algebraic-preliminaries} 节回顾，符号~$M[f^{-1}]$ 对任何元素~$f \in A$ 都有意义；在~$f$ 为零或幂零的情况下，局部化模~$M[f^{-1}]$ 将是平凡模。\par
+\begin{quote}
+\textbf{定理。}
+设~$A$ 是一个约化环。设~$M$ 是一个有限生成的~$A$-模。
+如果~$f = 0$ 是唯一使得~$M[f^{-1}]$ 是一个自由~$A[f^{-1}]$-模的元素~$f \in A$，那么~$1 = 0$ 在~$A$ 中。
+\end{quote}
+这个定理对于构造化经典交换代数的程序特别有趣，因为这是一个构造性证明比经典证明短得多且可以说更清晰的例子（例如，参见文献~\cite[Lemme~6.9.2]{ega-4-2}、\cite[Thm.~24.1]{matsumura:commutative-ring-theory} 或 \cite[Thm.~14.4]{eisenbud:commutative-algebra}，它们只覆盖诺特整环的情况，或文献~\bracketedrefcite{staats:generic-freeness}、\cite[Tag~051Q]{stacks-project}，它们通过一系列中间步骤进行，化简到那种情况）。\par
+\begin{quote}
+\textbf{证明。} 根据例子~\ref{ex:negneg-interpretation-unrolled} 和练习~\ref{ex:bridging-modules}(\ref{item:free})，该断言等价于~$M^\sim$ 是\notnot 自由的这一陈述。由于~$A^\sim$ 是一个域，这个陈述由基本的（直觉主义）线性代数得出。\footnote{线性代数的一个标准结果是：“域上的任何有限生成向量空间都是有限自由的（即，有一个有限基）。”证明通过考虑给定的生成族并使用排中律来确定其中一个生成元是否可以用其他生成元表达。在后一种情况下，该族线性无关，因此是一个基；在前一种情况下，证明删除冗余生成元并继续归纳。
+
+在直觉主义中，我们只有排中律的双重否定可用；这就是为什么在直觉主义中我们只能得到有限生成向量空间是\notnot 有限自由的。证明所需的域条件正是~$A^\sim$ 所满足的那个。}\qed\end{quote}
+同样，如果需要，证明可以展开~\cite[Proposition~3]{blechschmidt:generic-freeness}：
+
+\begin{quote}\textbf{证明。}
+我们对~$M$ 的给定生成族长度的进行归纳。设~$M$ 由~$(v_1,\ldots,v_m)$ 生成。
+
+我们证明族~$(v_1,\ldots,v_m)$ 线性无关。设~$\sum_i a_i v_i = 0$。在~$A[a_i^{-1}]$ 上，向量~$v_i \in M[a_i^{-1}]$ 是其他生成元的线性组合。因此~$M[a_i^{-1}]$ 可以作为~$A[a_i^{-1}]$-模由少于~$m$ 个生成元生成。归纳假设应用于~$A[a_i^{-1}]$ 上的这个模，得到~$1 = 0$ 在~$A[a_i^{-1}]$ 中。由于~$A$ 是约化的，这相当于~$a_i = 0$。
+
+我们通过使用~$f = 1$ 的假设来结束。\qed
+\end{quote}
+格罗滕迪克一般自由性引理的完整版本及其构造性证明如下。\par
+\begin{quote}
+\textbf{定理。}
+设~$A$ 是一个约化环。设~$B$ 是一个有限型的~$A$-代数。设~$M$ 是一个有限生成的~$B$-模。
+如果~$f = 0$ 是唯一满足以下条件的元素~$f \in A$：
+\begin{enumerate}
+\item $B[f^{-1}]$ 和 $M[f^{-1}]$ 是 $A[f^{-1}]$ 上的自由模，
+\item $A[f^{-1}] \to B[f^{-1}]$ 是有限表现的，并且
+\item $M[f^{-1}]$ 作为 $B[f^{-1}]$-模是有限表现的，
+\end{enumerate}
+那么~$1 = 0$ 在~$A$ 中。
+
+\textbf{证明。} 可以检查该断言是层语义对以下关于层的陈述的解释：\notnot 以下情况成立
+\begin{enumerate}
+  \item $B^\sim$ 和 $M^\sim$ 是 $A^\sim$ 上的自由模，
+  \item $A^\sim \to B^\sim$ 是有限表现的，并且
+  \item $M^\sim$ 作为 $B^\sim$-模是有限表现的，
+\end{enumerate}
+
+第 (1) 项由基本线性代数得出，如格罗滕迪克一般自由性引理简单版本的证明，但稍微复杂一些，因为我们现在需要处理可数生成族~\cite[Theorem~11.16]{blechschmidt:phd}。第 (2) 项是因为匿名诺特环上的有限生成代数是\notnot 有限表现的（在描述~$R[X_1,\ldots,X_n]/\aaa$ 中，理想~$\aaa$ 是\notnot 有限生成的）。第 (3) 项是因为匿名诺特环上的有限生成模是\notnot 有限表现的。\qed
+\end{quote}
+这个证明的一个变体，其中对诺特条件的引用已被显式计算取代，已在文献~\bracketedrefcite{blechschmidt:generic-freeness} 中展开。
+
+\paragraph{McCoy 定理。}\label{par:mccoy}
+线性代数中一个熟悉的事实是，几何域上的单射~$(n \times m)$-矩阵~$M$ 至少有一个可逆的~$m$-子式。与线性代数中的许多证明一样，证明首先应用初等行和列变换将~$M$ 化为形式~$N \defeq \left(\begin{smallmatrix}I&0\\0&M'\end{smallmatrix}\right)$，其中子矩阵~$M'$ 中的所有项均为零。这一步利用了任何元素要么为零要么可逆的性质。由于~$M$ 是单射的，~$M'$ 的列数为零。因此~$N = \left(\begin{smallmatrix}I\\0\end{smallmatrix}\right)$ 有一个可逆的~$m$-子式，因此~$M$ 也有。
+
+\emph{McCoy 定理} 的一个版本指出，这个事实可以推广到任意环：
+
+\begin{quote}
+\textbf{定理。} 设~$M \in A^{n \times m}$ 是一个单射矩阵。那么~$(\Lambda^m M)$，即~$M$ 的~$m$-子式理想，是正则的。
+\end{quote}
+
+层理论化简技术允许我们给出一个接近线性代数证明的 McCoy 定理的构造性证明。在环~$A$ 是约化的情况下，我们几乎可以逐字复制原始证明；对于一般情况，我们需要以下引理。
+
+\begin{quote}
+\textbf{引理。} 设~$M \in A^{n \times m}$ 是一个单射矩阵，且~$m > 0$。假设~$M$ 的所有项都是幂零的。那么~$1 = 0$ 在~$A$ 中。
+
+\textbf{引理的证明。} 设~$(M)$ 是由~$M$ 的项生成的理想。该假设蕴含存在一个指数~$K \in \NN$，使得~$(M)^K = (0)$。如果~$K \geq 1$，那么也有~$(M)^{K-1} = (0)$，因为对于~$x \in (M)^{K-1}$，~$M (x,0,\ldots,0)^t$ 的项属于~$(M)^K$，因此为零，并且~$M$ 是单射的。因此我们可以假设~$K = 0$。所以~$1 \in (M)^0 = (0)$。\qed
+\end{quote}
+因为我们希望在我们可能不约化的环的一般性下工作，我们不能使用~$A^\sim$ 是一个域这一事实。相反，我们将使用练习~\ref{ex:gen-field-property} 中建立的推广：~$A^\sim$ 的任何非单位都是幂零的。然后证明如下。\par
+\begin{quote}
+\textbf{定理的证明。} 设~$x \in A$ 使得~$x (\Lambda^m M) = (0)$。我们要证明~$x = 0$。通过取因子环~$A/\ann(x)$，我们可以假设~$(\Lambda^m M) = (0)$ 且~$x = 1$；新的目标是验证~$1 = 0$。我们在层语义中通过验证~$\bot$ 来做到这一点。
+
+我们可以有限次地使用排中律，因为我们要验证的是~$\bot$。通过反复利用任何矩阵项是可逆或不可逆的，我们可以使用行和列变换将~$M$ 化为形式~$N \defeq \left(\begin{smallmatrix}I&0\\0&M'\end{smallmatrix}\right)$，其中~$M'$ 的所有项都不可逆。由于~$A^\sim$ 的非单位是幂零的，~$M'$ 的项是幂零的，并且由于~$M'$ 是单射的且~$1 \neq 0$，前面的引理表明~$M'$ 的列数为零。
+
+因此~$N = \left(\begin{smallmatrix}I\\0\end{smallmatrix}\right)$ 且~$(1) = (\Lambda^m N) = (\Lambda^m M) = (0)$，矛盾。\qed
+\end{quote}
+
+\begin{remark}不是出于实用目的，而是出于逻辑兴趣，这个证明也可以重新表述如下。我们不取因子环~$A/\ann(x)$，而是继续考虑~$A$。在层语义下工作，然后我们引入通常否定~$\neg\varphi \equiv (\varphi \Rightarrow \bot)$ 的一个变体，即~$\negg\varphi \equiv (\varphi \Rightarrow x = 0)$。我们仍然可以对这个新的否定使用排中律，因此利用~$A^\sim$ 的任何元素~$f$ 是可逆的或“非”可逆的。由练习~\ref{ex:gen-field-property}，这等价于说~$f$ 的某个幂消灭~$x$。证明的其余部分只需稍作修改即可进行。
+\end{remark}
+
+与其他例子一样，证明可以机械地展开，得到一个完全显式的证明：
+
+\begin{quote}
+\textbf{定理的证明。} 设~$x \in A$ 使得~$x (\Lambda^m M) = (0)$。我们要证明~$x = 0$。通过取因子环~$A/\ann(x)$，我们可以假设~$(\Lambda^m M) = (0)$ 且~$x = 1$；新的目标是验证~$1 = 0$。
+
+如果~$m = 0$，断言是直接的，因为在这种情况下~$(1) = (\Lambda^m M) = (0)$。所以假设~$m > 0$。
+
+在局部化环~$A[M_{ij}^{-1}]$ 上，矩阵项~$M_{ij}$ 是可逆的，因此~$M$ 可以通过初等行和列变换化为形式~$\left(\begin{smallmatrix}1&0\\0&M'\end{smallmatrix}\right)$。矩阵~$M'$ 仍然是单射的，并且~$(\Lambda^{m-1} M') = (\Lambda^m M)$，因此我们可以通过归纳假设~$1 = 0$ 在~$A[M_{ij}^{-1}]$ 中成立。
+
+因此~$M$ 的所有项都是幂零的，该断言由前面的引理得出。\qed
+\end{quote}
+
+McCoy 定理的其他简短显式证明在文献~\bracketedrefcite{blocki:mccoy}、\cite[Theorem~5.22]{lombardi-quitte:constructive-algebra} 和 \cite[Exercise~5.23A(3)]{lam:exercises} 中给出。文献~\cite[Proposition~III.8.2.3]{bourbaki:alg} 中的证明使用了排中律。我们无法辨别这些证明只是基于我们证明的同一思想的不同呈现；这些证明都使用了 Cramer 式公式的计算，而我们的证明强调了与域情况的相似性。
+
+我们的证明（层理论版本）有意包含情形区分，以紧密模仿域情况下的证明。也可以不用情形区分，正如我们展开的证明已经展示的那样。Thierry Coquand 和 Claude Quitté 通过应用一个局部-全局原理给出了一个没有情形区分的优美证明~\cite[Theorem~2.4]{coquand-quitte:constructive-finite-free-resolutions}；如果需要，他们的证明也可以放在层理论框架中（练习~\ref{ex:local-global}）。
+
+\subsection*{练习}
+\addcontentsline{toc}{subsection}{练习}
+
+\begin{exercise}[整数的诺特性质]
+\begin{enumerate}
+\item 证明如果整数环~$\ZZ$ 在任何理想都是有限生成的意义上是诺特的，则排中律成立。\smallskip
+
+{\scriptsize\emph{提示。} 对于真值~$\varphi$，考虑理想~$\{ x \in \ZZ \,|\, x = 0 \vee \varphi \}$。\par}
+\item 给出一个空间~$X$ 和常层~$\underline{\ZZ}$ 的一个子层~$F$ 的例子，使得在层语义下，子层~$F$ 是一个理想，并且同样在层语义下，理想~$F$ 不是有限生成的这一情况不成立。
+\item 给出一个证明~$\ZZ$ 是匿名诺特的证明，与例子~\ref{ex:z-noeth} 中给出的证明不同，该证明使用练习~\ref{ex:least-number-principle} 中最小数原理的匿名版本。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[自由域]
+\begin{alphlist}[start=2]
+\item 集合~$M$ 上的一个\emph{自由域} 将是一个域~$K$ 连同映射~$M \to K$，使得任何进入域~$L$ 的映射~$M \to L$ 都能通过给定映射~$M \to K$ 由唯一的域同态~$K \to L$ 分解。证明自由域对任何集合~$M$ 都不存在。
+\item 设~$k$ 是一个域。设计一个\emph{自由~$k$-域}的概念（其中~$k$-域是一个域连同来自~$k$ 的同态），并证明唯一使得存在~$M$ 上的自由~$k$-域的集合~$M$ 是空集。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[$\boldsymbol{A^\sim}$ 的非平凡性]
+设~$A$ 是一个环。在命题~\ref{prop:immediate-consequences} 中，我们给出了一个抽象证明，即~$A^\sim$ 是（局部的，因此）非平凡的，即在~$1 \neq 0$ 的意义上。这个证明不需要假设~$A$ 本身是非平凡的。使用表~\ref{table:algebraic-kripke-joyal} 中给出的语义，通过直接验证~$1 \models \neg(1 =_{A^\sim} 0)$，给出这个事实的新证明。
+\end{exercise}
+
+\begin{exercise}[域性质的推广]\label{ex:gen-field-property}
+设~$A$ 是一个环。我们通过向表~\ref{table:algebraic-kripke-joyal} 添加以下子句，将层语义扩展到无穷一阶公式：
+\begin{center}\tablefont
+\begin{tabular}{@{}l@{\ \ }c@{\ \ }l@{}}
+  $f \models \bigwedge_{k \in K} \varphi_k$ &iff&
+    对所有指标~$k \in K$，$f \models \varphi_k$ \\
+  $f \models \bigvee_{k \in K} \varphi_k$ &iff&
+    存在一个分解~$f^n = fg_1 + \cdots + fg_m$，使得 \\
+  &&\quad 对每个~$i$，存在一个指标~$k \in K$ 使得~$fg_i \models \varphi_k$
+\end{tabular}
+\end{center}
+定理~\ref{thm:basic-properties-sheaf-semantics-algebraic} 也适用于这个扩展，并且此外，这个扩展相对于无穷直觉主义逻辑是可靠的。
+\begin{alphlist}[start=3]
+\item 证明：
+\[ 1 \models \forall f\?A^\sim\+ \forall x\?A^\sim\+
+  \bigl((\exists z\?A^\sim\+ fz = 1) \Rightarrow x = 0\bigr) \Longrightarrow \bigvee_{n \in \NN} (f^n x = 0). \]
+\item 推导出~$A^\sim$ 在“任何非单位都是幂零的”意义上是“几乎一个域”。
+\item 证明~$A$ 是约化的，当且仅当~$A^\sim$ 是约化的。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[一个局部-全局原理]\label{ex:local-global}
+设~$A$ 是一个环。我们引入一个算子~$\nabla$，定义为
+\[ \nabla\varphi \defeqv \bigl(\forall s\?A^\sim\+ ((\varphi \Rightarrow s = 0) \Rightarrow s = 0)\bigr).\]
+\begin{alphlist}[start=6]
+\item 验证~$\nabla$ 是一个\emph{局部算子}，即
+\[ (\varphi \Rightarrow \nabla\varphi), \quad
+(\nabla\nabla\varphi \Rightarrow \nabla\varphi) \quad\text{以及}\quad
+((\nabla\varphi \wedge \nabla\psi) \Leftrightarrow \nabla(\varphi \wedge \psi))
+\]
+在层语义下成立。
+\item 证明等词是~$\nabla$-稳定的，即
+\[ 1 \models \forall x\?A^\sim\+ \forall y\?A^\sim\+ \nabla(x = y) \Rightarrow x = y. \]
+
+{\scriptsize\emph{注记。} 如果~$A$ 是约化的，那么~$\nabla$ 与~$\neg\neg$ 一致，并且该断言化简为第~\pageref{item:negneg-stable} 页的陈述~(\ref{item:negneg-stable})。一般来说，算子~$\nabla$ 与\emph{概形理论稠密开子集}的概念有关~\cite[Lemma~9.11]{blechschmidt:phd}。\par}
+\item 验证~$A^\sim$ 的一个元素是正则的，当且仅当它是~$\nabla$-可逆的，即：
+\[ 1 \models \forall f\?A^\sim\+
+  \bigl(
+    (\forall s\?A^\sim\+ fs = 0 \Rightarrow s = 0) \Longleftrightarrow
+    \nabla(\exists g\?A^\sim\+ fg = 1)
+  \bigr)
+\]
+\item 验证有限生成理想的类似陈述：
+\begin{multline*}1 \models \forall f_1\?A^\sim\+ \ldots \forall f_n\?A^\sim\+ \\
+  \bigl(
+    (\forall s\?A^\sim\+ (\textstyle\bigwedge_{i=1}^n f_is = 0) \Rightarrow s = 0) \Longleftrightarrow
+    \nabla(1 \in (f_1,\ldots,f_n))
+  \bigr) \end{multline*}
+\item 解释局部-全局原理“如果~$(f_1,\ldots,f_n)$ 是一个正则理想，并且如果理想~$(g_1,\ldots,g_m)$ 在每个局部化~$A[f_i^{-1}]$ 上考虑时是正则的，那么~$(g_1,\ldots,g_m)$ 在~$A$ 上是正则的”如何被视为局部算子肯定前件的一个实例（$(\nabla\varphi \wedge (\varphi \Rightarrow \nabla\psi)) \Longrightarrow \nabla\psi$）。
+\item 填写细节，展开以下 McCoy 定理（第~\pageref{par:mccoy} 页）的证明，并将结果与文献~\cite[Theorem~2.4]{coquand-quitte:constructive-finite-free-resolutions} 中的证明进行比较。
+
+\begin{quote}
+\textbf{定理。} 设~$M \in A^{n \times m}$ 是一个单射矩阵。那么~$(\Lambda^m M)$，即~$M$ 的~$m$-子式理想，是正则的。
+
+\textbf{证明。} 我们在~$\nabla$ 下验证存在一个可逆的~$m$-子式，即我们验证~$\nabla(\bigvee_f (\exists g\?A^\sim\+ fg=1))$，其中析取遍及~$M$ 的~$m$-子式。
+
+由于~$M$ 是单射的，由第一列生成的理想是正则的，因此在~$\nabla$ 下是单位理想。由于我们的目标是~$\nabla$-稳定的，我们可以假设它实际上就是单位理想。因此第一列中的某一项是可逆的。应用初等行和列变换，我们可以将~$M$ 化为形式~$\left(\begin{smallmatrix}1&0\\0&M'\end{smallmatrix}\right)$。继续这种方式，我们得到形式~$\left(\begin{smallmatrix}I\\0\end{smallmatrix}\right)$。这个矩阵显然有一个可逆的~$m$-子式，因此原始矩阵也有。\qed
+\end{quote}
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[连接模及其诱导层]\label{ex:bridging-modules}
+设~$M$ 是环~$A$ 上的一个模。
+\begin{alphlist}[start=3]
+\item 证明~$M$ 是有限生成的，当且仅当~$M^\sim$ 是有限生成的。
+\item\label{item:free} 证明~$M$ 是有限局部自由的（即，存在一个分解~$1 = f_1 + \cdots + f_n$，使得每个模~$M[f_i^{-1}]$ 在~$A[f_i^{-1}]$ 上是有限自由的），当且仅当~$M^\sim$ 是有限自由的。
+\item 证明~$M$ 是有限表现的，当且仅当~$M^\sim$ 是有限表现的。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[局部单射性和满射性]
+设~$M$ 和~$N$ 是环~$A$ 上的模。设~$f : M \to N$ 是一个线性映射。
+\begin{alphlist}[start=2]
+\item 证明~$f$ 是单射的，当且仅当~$f^\sim : M^\sim \to N^\sim$ 是单射的。
+\item 证明~$f$ 是满射的，当且仅当~$f^\sim : M^\sim \to N^\sim$ 是满射的。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[层模型的单位]
+设~$A$ 是一个环。设~$f \in A$。设~$x \in A[f^{-1}]$。使用练习~\ref{ex:global-existence} 证明~$f \models \exists y\?A^\sim\+ xy = 1$，当且仅当~$x$ 在~$A[f^{-1}]$ 中可逆。
+\end{exercise}
+
+\begin{exercise}[可逆性的可判定性]
+证明~$\ZZ^\sim$ 的任何元素可逆或不可逆这一情况不成立。\smallskip
+
+{\noindent\scriptsize\emph{注记。} 由于~$\ZZ^\sim$ 是局部环理论的一个（层）模型，这个观察表明局部环理论不证明可逆性是可判定的。使用大致相同的技术，这个结果也由 Thierry Coquand 证明~\cite{coquand:local-rings}。
+
+更一般地，可以证明：环~$A$ 的 Krull 维数~$\leq n$，当且仅当~$A^\sim$ 的 Krull 维数~$\leq n$；并且一个局部环（如~$A^\sim$）的 Krull 维数~$\leq 0$，当且仅当任何元素要么可逆要么幂零。因此，~$A^\sim$ 的元素的可逆性是可判定的，当且仅当~$A$ 的 Krull 维数~$\leq 0$。在这种情况下，在技术条件下，~$\Spec(A)$ 上的层宇宙是经典的，因此任何陈述都是可判定的。\emph{环控制着逻辑：}假设元理论是经典的并且假设技术条件，~$\Spec(A)$ 上的层宇宙由经典逻辑支配，当且仅当~$A^\sim$ 的 Krull 维数~$\leq 0$。
+
+用于这些目的的正确构造性 Krull 维数概念可以在文献~\bracketedrefcite{coquand-ducos-lombardi-quitte:krull-integral,coquand-lombardi-roy:char-krull} 中找到。它已被用于给出~$\dim k[X_1,\ldots,X_n] = n$ 的简短构造性证明，其中~$k$ 是一个几何域~\cite{coquand-lombardi:krull-dim-polynomial-ring}。关于~$A$ 的维数与~$A^\sim$ 的维数之间关系的证明记录在文献~\cite[Section~3.4]{blechschmidt:phd} 中。\par}
+\end{exercise}
+
+\begin{exercise}[谱的平凡性]
+设~$A$ 是一个环。在不假设~$\BPIT$ 的情况下，验证~$\Spec(A)$ 同构于单点 locale，当且仅当~$A$ 的任何元素要么可逆要么幂零。\smallskip
+
+{\noindent\scriptsize\emph{提示。} 使用练习~\ref{ex:frame-of-radical-ideals} 第~(\ref{item:join-top}) 部分中计算的唯一映射~$\OOO(\pt) \to \OOO(\Spec(A)),\,\varphi \mapsto \bigvee\{\top\,|\,\varphi\}$ 的描述。\par}
+\end{exercise}
+
+\begin{exercise}[谱的局部性]
+设~$A$ 是一个环。证明~$A$ 的谱在练习~\ref{ex:local-locales} 的意义上是局部的，当且仅当~$A$ 作为环是局部的。
+\end{exercise}
+
+\begin{exercise}[谱的空间性]
+设~$A$ 是一个环。
+\begin{alphlist}[start=3]
+\item 验证~$\Spec(A)$ 是空间的，当且仅当对任何元素~$x \in A$ 和任何理想~$\aaa \subseteq A$，
+\[ x \in \sqrt{\aaa} \quad\text{如果}\quad
+\text{对所有素滤子~$\fff \subseteq A$，如果~$x \in \fff$，则~$\fff \between \aaa$}, \]
+其中符号~``$\between$'' 表示两个集合有共同元素。
+\item 假设排中律，证明~$\Spec(A)$ 是空间的，当且仅当对任何理想~$\aaa \subseteq A$，熟悉恒等式
+\[ \sqrt{\aaa} = \bigcap_{\ppp \supseteq \aaa} \ppp \]
+成立。
+\item 得出结论：任何环的谱是空间的，当且仅当~$\BPIT$ 成立。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[作为赋值域的 Prüfer 域]
+一个\emph{整环} 是一个环，使得~$1 \neq 0$，并且~$xy = 0$ 蕴含~$x = 0$ 或~$y = 0$。一个\emph{赋值域} 是一个整环，使得对任意两个元素，其中一个整除另一个。一个\emph{Prüfer 域} 是一个整环，使得任何有限生成理想~$\aaa$ 都是局部主理想（在存在分解~$1 = f_1 + \cdots + f_n$ 的意义上，使得对每个指标~$i$，理想~$\aaa[f_i^{-1}]$ 是~$A[f_i^{-1}]$ 中的主理想）。
+\begin{alphlist}[start=4]
+\item 设~$A$ 是一个环。证明如果~$A$ 是整环，则~$A^\sim$ 是整环。反过来成立吗？
+\item 设~$A$ 是一个赋值域。证明~$A$ 上的任何矩阵都可以通过初等行和列变换化为对角形。
+\item 设~$A$ 是一个整环。证明~$A$ 是 Prüfer 域，当且仅当~$A^\sim$ 是赋值域。
+\item 设~$A$ 是一个 Prüfer 域。证明~$A$ 上的任何矩阵都可以局部地通过初等行和列变换化为对角形，通过将第 (b) 部分的结果应用于~$A^\sim$。
+\end{alphlist}
+\end{exercise}
+
+\begin{exercise}[Kaplansky 定理的基本版本]
+\begin{alphlist}[start=3]
+\item 设~$A$ 是一个局部环。设~$\aaa \subseteq A$ 是一个有限生成理想，使得~$\aaa^2 = \aaa$。证明~$\aaa = (0)$ 或~$\aaa = (1)$。\smallskip
+
+{\scriptsize\emph{提示。} Nakayama 引理。\par}
+\item 设~$A$ 是一个局部环。设~$M \in A^{n \times n}$ 是一个幂等矩阵。通过将第 (a) 部分应用于~$M$ 的~$k$-子式理想，验证~$M$ 相似于一个对角矩阵，其对角元为零和一。推导出~$M$ 的余核是有限自由的。
+\item 设~$A$ 是一个任意环。设~$M \in A^{n \times n}$ 是一个幂等矩阵。通过将第 (b) 部分的结果应用于~$A^\sim$，证明~$M$ 的余核是有限局部自由的。
+\item 在不使用排中律或~$A$ 是诺特的假设下，验证一个~$A$-模~$M$ 是有限生成且投射的，当且仅当它是有限局部自由的。\smallskip
+
+{\scriptsize\emph{注记。} 一个自包含的解法在文献~\bracketedrefcite{blechschmidt:kaplansky} 中给出。\par}
+\end{alphlist}
+\end{exercise}
+
+\section*{致谢}
+
+我们感谢 Peter Arndt、Andrej Bauer、Martin Brandenburg、Thierry Coquand、Martín Escardó、Simon Henry、Matthias Hutzler、Milly Maietti、Marc Nieper-Wißkirchen、Alexander Oldenziel、Anja Petković、Peter Schuster、Helmut Schwichtenberg、Steve Vickers 和 Daniel Wessel 进行了宝贵的讨论，塑造了这项工作。我们也感谢匿名审稿人，其评论提出了对呈现方式的若干改进。
+
+我们感谢 \emph{Proof and Computation 2019} 的组织者 Klaus Mainzer、Peter Schuster 和 Helmut Schwichtenberg 的盛情邀请，并感谢他们创造了一个美好而富有启发性的会议。我们还要感谢当地协调员 Chuangjie Xu 以及该会议的所有参与者。
+
+\printbibliography[title={参考文献}]
+
+\end{document}

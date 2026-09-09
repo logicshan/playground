@@ -8,6 +8,8 @@
 \usetikzlibrary{arrows.meta}
 \usepackage{tikz-cd}
 
+\usepackage[normalem]{ulem}
+
 \usepackage{unicode-math}
 %\setmathfont{STIX Two Math}
 %\setmathfont{TeX Gyre Termes Math}
@@ -58,9 +60,10 @@ If drawn out as a commutative diagram, this becomes a ``hexagon identity'':
 \end{frame}
 
 \begin{frame}{Special cases}
+\sout{
 If $F$ and $G$ both factor through the projection $C^{\mathrm{op}}\times C\to C$, then the notion reduces to an ordinary natural transformation, and similarly if they both factor through $C^{\mathrm{op}}$.
 
-If $F$ factors through $C$ while $G$ factors through $C^{\mathrm{op}}$, then we obtain a notion of natural transformation from a covariant functor to a contravariant one, and dually.
+If $F$ factors through $C$ while $G$ factors through $C^{\mathrm{op}}$, then we obtain a notion of natural transformation from a covariant functor to a contravariant one, and dually.}
 
 If $G$ is constant, the hexagon identity reduces to the ``domain'' version of extranaturality, involving a commutative square of the form
 \[
@@ -197,8 +200,13 @@ $$
 $$
 \boxed{
 \alpha=\omega\circ\Delta u
-}
+}  \qquad\textcolor{red}{这里并不严谨, dinatural transformation 一般不能复合. 后面 coend 的定义也有类似问题}
 $$
+
+严格来说, 要求:
+\[
+\boxed{\forall c\in\mathcal{C},\quad \alpha_c = \omega_{c}\circ u}
+\]
 \end{frame}
 
 \begin{frame}
@@ -232,7 +240,7 @@ $$
 使：
 $$
 \boxed{
-\alpha=\Delta u\circ\iota
+\alpha_c=u\circ\iota_c
 }
 $$
 \end{frame}

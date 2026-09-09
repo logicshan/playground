@@ -1,0 +1,390 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper, left = 1cm, right = 1cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz-cd}
+
+\usepackage{enumitem}
+
+\newlist{descrenum}{enumerate}{1}
+\setlist[descrenum]{
+    label=\arabic*.,
+    font=\bfseries,
+    align=left,
+    labelsep=*,
+    leftmargin=*,
+    itemindent=0pt,
+    listparindent=0pt,
+}
+
+% 宏：\descterm{标签} 自动换行
+\newcommand{\descterm}[1]{\mbox{#1}\\}
+
+\begin{document}
+\begin{descrenum}
+  \item \descterm{cone initial with respect to a functor}
+Let $F : \mathbf{A} \to \mathbf{B}$ be a functor. A cone $\mathcal{C} = (f_i : C \to X_i)_{i \in I}$ in $\mathbf{A}$ is said to be \emph{initial with respect to $F$} whenever, for every cone $\mathcal{D} = (g_i : D \to X_i)_{i \in I}$ in $\mathbf{A}$ and every morphism $h : FD \to FC$ such that $F\mathcal{D} = F\mathcal{C} \cdot h$, there exists a unique $\mathbf{A}$-morphism $\bar{h} : D \to C$ with $\mathcal{D} = \mathcal{C} \cdot \bar{h}$ and $h = F\bar{h}$.
+\[\begin{tikzcd}[row sep=1.2em, column sep=1.5em]
+C & & FC \arrow[rr, "Ff_i"] & & FX_i \\[0.5em]
+& \arrow[r, maps to] & {} \\[0.5em]
+D \arrow[uu, dashed, "\bar{h}"] & & FD. \arrow[uu, "h"'] \arrow[uurr, "Fg_i"'] & &
+\end{tikzcd}\]
+  \item \textit{For functors $F : \mathbf{A} \to \mathbf{B}$ and $G : \mathbf{B} \to \mathbf{A}$, there is a bijection between}
+
+\begin{enumerate}
+    \item \textit{Pairs of natural transformations $\eta: 1_{\mathbf{A}} \to GF$ and $\varepsilon: FG \to 1_{\mathbf{B}}$ satisfying}
+    \[
+    \begin{tikzcd}[column sep=large, row sep=large]
+    F(A) \arrow[r, "F(\eta_A)"] \arrow[rd, "1_{F(A)}"'] & FGF(A) \arrow[d, "\varepsilon_{F(A)}"] & \text{\textit{and}} & G(B) \arrow[r, "\eta_{G(B)}"] \arrow[rd, "1_{G(B)}"'] & GFG(B) \arrow[d, "G(\varepsilon_B)"] \\
+    & F(A) & & & G(B)
+    \end{tikzcd}
+    \]
+    \textit{for all $A$ and $B$, and}
+    \item \textit{Natural Isomorphisms}
+    \[
+    \mathbf{B}(F-, -) \longrightarrow \mathbf{A}(-, G-).
+    \]
+\end{enumerate}
+
+\item In the remainder of this subsection, consider an adjunction
+\[
+F : \mathbf{A} \longrightarrow \mathbf{B}, \quad G : \mathbf{B} \longrightarrow \mathbf{A}, \quad \eta : 1_{\mathbf{A}} \longrightarrow GF, \quad \varepsilon : FG \longrightarrow 1_{\mathbf{B}}. \tag{1}
+\]
+
+Let us first recall the following well-known facts.
+
+\begin{enumerate}
+    \item The left adjoint functor $F$ preserves colimits and the right adjoint $G$ preserves limits.
+    \item The functor $F$ is fully faithful if and only if $\eta$ is a natural isomorphism. Dually, $G$ is fully faithful if and only if $\varepsilon$ is a natural isomorphism.
+    \item Assume that $G$ is fully faithful, hence, we may think of $\mathbf{B}$ as a full reflective subcategory of $\mathbf{A}$ with inclusion functor $G : \mathbf{B} \to \mathbf{A}$. Then `$\mathbf{B}$ is as (co)complete as $\mathbf{A}$ is'. More in detail, consider a diagram $D : I \to \mathbf{B}$ in $\mathbf{B}$. Then a limit cone $(p_i : L \to GD(i))_{i \in I}$ in $\mathbf{A}$ is up to isomorphism already in $\mathbf{B}$. For a colimit cocone $(c_i : GD(i) \to C)$ in $\mathbf{A}$, the cocone $(D(i) \simeq FGD(i) \xrightarrow{Fc_i} FC)_{i \in I}$ is a colimit of $D$.
+\end{enumerate}
+
+We consider the full subcategories
+\[
+\mathrm{Fix}(\eta) \quad \text{and} \quad \mathrm{Fix}(\varepsilon)
+\]
+of $\mathbf{A}$ (resp. $\mathbf{B}$) defined by all objects $A$ in $\mathbf{A}$ (resp. $B$ in $\mathbf{B}$) where $\eta_A$ (resp. $\varepsilon_B$) is an isomorphism.
+\item \begin{enumerate}
+    \item \textit{The adjunction (1) restricts to an equivalence}
+    \[
+    \mathrm{Fix}(\eta) \sim \mathrm{Fix}(\varepsilon).
+    \]
+    \item \textit{The following assertions are equivalent.}
+    \begin{enumerate}
+        \item[(i)] \textit{$\mathrm{Fix}(\eta) \hookrightarrow \mathbf{A}$ is right adjoint with left adjoint $GF$ (the monad $(GF, \eta, G\varepsilon_F)$ is idempotent).}
+        \item[(ii)] \textit{$\eta_G$ is an isomorphism.}
+        \item[(iii)] \textit{$\mathrm{Fix}(\varepsilon) \hookrightarrow \mathbf{B}$ is left adjoint with right adjoint $FG$.}
+        \item[(iv)] \textit{$\varepsilon_F$ is an isomorphism.}
+    \end{enumerate}
+\end{enumerate}
+Many (dual) equivalences are constructed using the path indicated above: start with an adjunction (1), and then identify the subcategories $\mathrm{Fix}(\eta)$ and $\mathrm{Fix}(\varepsilon)$.
+\item\descterm{cogenerator 是什么}
+在一个范畴 \(\mathbf A\) 中，一个对象 \(Q\) 称为 \textbf{cogenerator（余生成元）}，粗略地说，如果两个不同的态射
+\[
+f,g:A\to B
+\]
+总能够被某个
+\[
+h:B\to Q
+\]
+区分，即
+\[
+hf\neq hg.
+\]
+也就是说：
+\[
+f\neq g
+\quad\Longrightarrow\quad
+\exists h:B\to Q,\; hf\neq hg.
+\]
+所以 \(Q\) 可以用来“检测”范畴中的态射是否相等。
+
+这与 generator 完全对偶：
+\begin{itemize}
+\item generator \(G\)：用 \(G\to A\) 检测态射；
+\item cogenerator \(Q\)：用 \(B\to Q\) 检测态射。
+\end{itemize}
+\item A compact Hausdorff space is called Boolean whenever the simultaneously open and closed subsets (clopen for short) form a basis for the topology.
+\item \descterm{点分离（Point-separating）}
+\begin{itemize}
+\item \textbf{数学定义}：映射族 \((f_i)_{i \in I}\) 被称为是\textbf{点分离的}，是指对于 \(X\) 中任意两个\textbf{不相等}的点 \(x \neq y\)，都\textbf{至少存在一个}指标 \(i \in I\)，使得：
+\[
+f_i(x) \neq f_i(y).
+\]
+\item \textbf{直观理解}：这个映射族包含的信息足够丰富，\textbf{没有把 \(X\) 中两个不同的点映射到所有 \(X_i\) 中的相同位置}。换句话说，通过观察这些映射在 \(X_i\) 中的取值，我们完全可以区分开 \(X\) 中的每一个点。
+\end{itemize}
+\item 你可以把 initiality 记成：
+$$
+\boxed{
+\text{“结构由这些 maps 完全决定。”}
+}
+$$
+
+$$
+\boxed{
+\text{initiality}
+=
+\text{“不要给 }X\text{ 偷偷添加任何额外结构；}
+}
+$$
+
+$$
+\boxed{
+\text{只从 }f_i:X\to X_i\text{ 这些 maps
+所看到的信息，就已经完全决定了 }X\text{ 的结构。}
+}
+$$
+\item \descterm{Mono-cone}
+设 \(\mathcal{C}=(f_i:C\to X_i)_{i\in I}\) 是范畴 \(\mathbf{A}\) 中的一个锥（cone / source）。
+
+它被称为 \textbf{mono-cone}，如果这族态射 \(\{f_i\}_{i\in I}\) 是\textbf{联合单的}（jointly monic），即：
+
+对任意两个态射 \(u,v:D\to C\)，只要
+\[
+f_i\circ u=f_i\circ v\quad\text{对所有 }i\in I\text{ 都成立},
+\]
+就必然有
+\[
+u=v.
+\]
+
+换句话说，这族映射“合在一起”能区分 \(C\) 的不同元素（在集合层面看就是：如果两个点在所有 \(f_i\) 下的像都相同，那么它们本身就相同）。
+
+直观理解
+\begin{itemize}
+  \item 当 \(I\) 只有一个元素时，mono-cone 就是普通的\textbf{单态射}（monomorphism）。
+  \item 当 \(I\) 有多个元素时，它是“多条箭共同构成的单态射”。
+\end{itemize}
+
+在具体范畴里（比如 \(\mathbf{Set}\)）：
+一个锥 \((f_i:X\to X_i)\) 是 mono-cone，当且仅当映射
+\[
+X\to\prod_{i\in I}X_i,\qquad x\mapsto(f_i(x))_i
+\]
+是单射。
+\item \descterm{有限极限素描}
+一个 \textbf{finitary limit sketch}
+\[
+\mathcal{S}=(\mathcal{C},\mathcal{L},\sigma)
+\]
+由三部分组成：
+
+\begin{itemize}
+    \item 小范畴 $\mathcal{C}$（“语法”）；
+    \item 一组有限形状的图 $\mathcal{L}$（需要变成极限的图）；(
+    一个有限形状的图就是从有限指标范畴 $I$ 到 $\mathcal{C}$ 的一个函子
+    \[ D : I \to \mathcal{C} \]
+    相当于在 $\mathcal{C}$ 中指定了一些对象和态射. 不要把图想的太抽象, 它很具体; 比如说, 如果一个范畴有 product, 那么对应这个范畴的 sketch, 对每一对这个范畴中的对象, 都会有一个图.)
+    \item 函数 $\sigma$：给 $\mathcal{L}$ 中每个图指定一个锥。相当于我们有一个 dependent function
+    \[ \sigma : (D : \mathcal{L}) \to \{ \text{cones over } D \} \]
+    一个锥相当于一个自然变换 $\Delta_L\Rightarrow D$, 其中 $\Delta_L : I \to \mathcal{C}$ 是一个常值函子, $\Delta_L(i) = L$, $\Delta_L(f) = 1_L$.
+\end{itemize}
+\item\descterm{有限极限素描的模型(model)}
+函子 \(M:\mathcal{C}\to\mathbf{A}\) 把 \(\sigma\) 指定的锥送到真正的极限。  
+\(\mathrm{Mod}(\mathcal{S},\mathbf{A})\) 是所有模型构成的全子范畴。
+
+$\sigma(D) = \lambda : \Delta_L \Rightarrow D$
+
+$M(\sigma(D)) =M(\lambda) : M\circ \Delta_L \Rightarrow M\circ D = \lim_I (M\circ D)$
+\[\begin{tikzcd}
+I \arrow[r,"D"] & \mathcal{C} \arrow[r,"M"] & \mathbf{A}
+\end{tikzcd}\]
+\item\descterm{finitely presentable}
+一个对象 $B\in\mathbf B$ 称为 \textbf{finitely presentable}，如果
+
+\[
+\mathbf B(B,-):\mathbf B\to\mathbf{Set}
+\]
+
+保持 filtered colimits。
+
+也就是说，对于 filtered diagram $D:I\to\mathbf B$：
+
+\[
+\mathbf B
+\left(
+B,\operatorname{colim}_iD_i
+\right)
+\cong
+\operatorname{colim}_i\mathbf B(B,D_i).
+\]
+
+直观上：
+
+\begin{quote}
+一个 finitely presentable 对象可以被“有限信息”描述，以至于从它出发的 morphism 能够在 filtered colimit 中某个有限阶段被检测到。
+\end{quote}
+\item\descterm{Locally finitely presentable category}
+定义要求三个条件：
+\begin{enumerate}[label=(\arabic*)]
+\item cocomplete
+\[
+\mathbf B
+\]
+
+有所有 small colimits。(\textcolor{red}{注意：cocomplete 只要求具有所有 small colimits})
+
+\item finitely presentable objects 只有一个 set 大小的代表族
+
+不是 proper class。
+
+\item 每个对象都是 finitely presentable objects 的 filtered colimit
+
+即：
+
+\[
+\boxed{
+B\cong\operatorname{colim}_{i\in I}B_i
+}
+\]
+
+其中：
+
+\begin{itemize}
+    \item $I$ filtered；
+    \item 每个 $B_i$ finitely presentable。
+\end{itemize}
+\end{enumerate}
+因此：
+
+\[
+\boxed{
+\mathbf B\text{ locally finitely presentable}
+\iff
+\text{它由有限可表示对象 filtered-colimit 地生成。}
+}
+\]
+
+\item 可以把 \textbf{locally finitely presentable category}
+（局部有限呈现范畴，简称 LFP category）理解成一句话：
+
+\[
+\boxed{
+\text{整个范畴中的对象，都可以由“有限信息的对象”通过 filtered colimit 拼出来。}
+}
+\]
+
+这里“有限信息的对象”就是
+\textbf{finitely presentable objects（有限呈现对象）}。
+
+\begin{quote}
+\textbf{LFP 范畴就是一个可以用有限对象作为“积木”，然后通过 filtered colimit 构造所有对象的范畴。}
+\end{quote}
+
+为什么不是简单地说“由有限对象构造”？
+
+因为这里的“有限”不是简单的“底层集合有限”。
+
+关键定义是：
+
+\[
+B\in\mathbf B
+\]
+
+是 \textbf{finitely presentable}，如果
+
+\[
+\mathbf B(B,-):
+\mathbf B\to\mathbf{Set}
+\]
+
+保持 filtered colimits。
+
+也就是说，如果
+
+\[
+X=\operatorname{colim}_i X_i
+\]
+
+是一个 filtered colimit，那么自然映射
+
+\[
+\operatorname{colim}_i\mathbf B(B,X_i)
+\longrightarrow
+\mathbf B(B,X)
+\]
+
+是双射。
+
+它说：
+
+\begin{quote}
+从一个 finitely presentable 对象 $B$ 出发去观察一个巨大对象 $X$，所有关于 $B$ 的有限数据，都已经在某个有限阶段 $X_i$ 中出现。
+\end{quote}
+
+例如在 $\mathbf{Set}$ 中：
+
+\[
+B=\{1,\dots,n\}
+\]
+
+是有限集合。
+
+一个函数
+
+\[
+f:B\to X
+\]
+
+只需要知道有限多个元素：
+
+\[
+f(1),\dots,f(n).
+\]
+
+如果
+
+\[
+X=\operatorname{colim}_iX_i,
+\]
+
+那么这有限多个元素最终都会同时出现在某个 $X_i$ 中。
+
+因此
+
+\[
+f:B\to X
+\]
+
+实际上已经来自某个
+
+\[
+f_i:B\to X_i.
+\]
+
+这正是
+
+\[
+\mathbf{Set}(B,-)
+\]
+
+保持 filtered colimit 的含义。
+
+\item \descterm{$\mathcal{S}$-单态射（$\mathcal{S}$-monomorphism）}
+设 $\mathcal{S} = (\mathcal{C}, \mathcal{L}, \sigma)$ 是一个有限极限图式（Limit Sketch）. 
+范畴 $\mathcal{C}$ 中的一个态射 $m \colon A \to B$ 被称为 \textbf{$\mathcal{S}$-单态射}，如果对于\textbf{每一个模型} $M \in \mathrm{Mod}(\mathcal{S}, \mathbf{Set})$，函数
+
+
+$$M(m) \colon M(A) \longrightarrow M(B)$$
+
+
+在集合范畴 $\mathbf{Set}$ 中都是\textbf{单射（Injective function / Monomorphism）}。
+
+\item\descterm{mono-cone}
+在范畴论（尤其是具体范畴、拓扑范畴、素描理论）中，\textbf{mono-cone}（也常叫 \textbf{jointly monic cone} 或 \textbf{mono-source}）指的是一类特殊的锥。
+
+设 \(\mathcal{C}\) 是一个范畴，\((f_i : C \to C_i)_{i \in I}\) 是一个锥（一族从同一个对象出发的态射）。
+
+这个锥称为 \textbf{mono-cone}，如果它是\textbf{联合单的}（jointly monic），即：
+
+对任意两个平行态射 \(u,v : D \to C\)，只要
+\[
+f_i \circ u = f_i \circ v \quad\text{对所有 } i\in I
+\]
+都成立，就必然有
+\[
+u = v.
+\]
+\end{descrenum}
+\end{document}

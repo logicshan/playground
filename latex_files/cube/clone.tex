@@ -1,0 +1,1938 @@
+\documentclass[12pt,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[left = 1cm, right = 1cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+
+\usepackage{fullpage}
+\usepackage{array}
+
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+
+\newlist{descrenum}{enumerate}{1}
+\setlist[descrenum]{
+    label=\textcolor{red}{\arabic*.},  % 标号 1. 2. 变为红色
+    font=\bfseries,
+    align=left,
+    labelsep=*,
+    leftmargin=*,
+    itemindent=0pt,
+    listparindent=0pt,
+}
+
+% 条目标题红色，强制换行
+\newcommand{\descterm}[1]{\mbox{\textcolor{red}{#1}}\\}
+
+\begin{document}
+\begin{descrenum}
+\item \descterm{single-sorted algebraic theory}
+\begin{enumerate}
+\item \textbf{基本概念}
+  
+  ``单序代数理论''（single-sorted algebraic theory）是代数理论中最常见、最基础的一类，它只涉及\textbf{一种}对象类型（一个 sort），而不是多种不同类型的元素。
+
+\item \textbf{直观理解}
+  
+  想象你在定义一组“代数结构”，比如群、环、格、布尔代数等。这些结构都作用在\textbf{同一个集合}上：
+  \begin{itemize}
+  \item 元素都来自同一个集合 $X$；
+  \item 运算（加法、乘法、逆元、并、交等）都把这个集合的若干个元素映射回同一个集合；
+  \item 等式（结合律、交换律、单位元等）也都是在这同一个集合的元素之间成立。
+  \end{itemize}
+  这就是“单序”（single-sorted）的含义：\textbf{只有一个 sort}。
+
+  对比一下：
+  \begin{itemize}
+  \item \textbf{单序}：群、环、向量空间（如果把标量域固定）、格、布尔代数等；
+  \item \textbf{多序（multi-sorted）}：模（有标量域和模元素两个 sort）、范畴（对象和态射两个 sort）、图（顶点与边）等。
+  \end{itemize}
+
+\item \textbf{正式定义的基本组成部分}
+  
+  一个单序代数理论通常由两部分给出：
+  \begin{enumerate}
+  \item \textbf{签名（signature）} $\Sigma$：对每个自然数 $n$，给出一组 $n$ 元运算符号 $\Sigma_n$。
+    
+    例（群的签名）：
+    \begin{itemize}
+    \item $\Sigma_0 = \{e\}$（单位元，0 元运算）
+    \item $\Sigma_1 = \{(-)^{-1}\}$（逆元）
+    \item $\Sigma_2 = \{\cdot\}$（乘法）
+    \end{itemize}
+    
+  \item \textbf{公理（equations / axioms）}：一组形如
+    \[
+    x_1,\dots,x_n \vdash t = u
+    \]
+    的等式，其中 $t,u$ 是用签名中的运算符号和变量构造出来的项（term）。
+    
+    例（群的公理）：结合律、单位元律、逆元律等。
+  \end{enumerate}
+  
+  \textbf{模型（algebra / model）}就是一个集合 $X$，加上对每个运算符号的解释（真正的函数 $X^n\to X$），使得所有公理在 $X$ 中成立。
+
+\item \textbf{与抽象克隆、Lawvere 理论、有限元单子的关系}
+  
+  “单序代数理论”这个概念可以用不同但等价的方式来描述（这些都是“与表示无关”的描述）：
+  
+  \[
+  \begin{array}{|c|c|}
+  \hline
+  \text{描述方式} & \text{核心思想} \\ \hline
+  \text{抽象克隆（abstract clone）} & \text{直接给出所有 } n \text{ 元运算的集合 } T(n)\text{，以及投影和复合（代入）运算} \\ \hline
+  \text{Lawvere 理论} & \text{一个小范畴，对象是自然数，态射 } m\to n \text{ 对应 } n \text{ 个 } m \text{ 元运算，有有限积} \\ \hline
+  \text{有限元单子（finitary monad）} & \mathbf{Set} \text{ 上的单子，它由有限集上的值完全决定} \\ \hline
+  \end{array}
+  \]
+  
+  这些结构彼此等价，都精确地刻画了“一个单序代数理论”所包含的全部信息（包括所有派生运算和它们满足的等式）。
+
+\item \textbf{简单例子}
+  \begin{itemize}
+  \item \textbf{群}：单序代数理论
+  \item \textbf{环}：单序代数理论
+  \item \textbf{格 / 布尔代数}：单序代数理论
+  \item \textbf{向量空间（固定标量域）}：单序
+  \item \textbf{模（标量域可变）}：通常看作双序（或把标量域固定后变成单序）
+  \end{itemize}
+\end{enumerate}
+
+如果你已经看过 nLab 上关于 abstract clone 的页面，那么那里的“abstract clone”正好就是单序代数理论的一种紧凑、与表示无关的形式化。
+
+\item\descterm{motivation of abstract clone}
+An abstract clone is a structure that describes a single-sorted algebraic theory in a presentation-invariant way.
+
+An abstract clone is equivalent to a cartesian operad, that is, a cartesian multicategory with one object. However, clones are presented differently, and quite economically, with projections rather than with symmetries, contraction and weakening.
+
+Abstract clones are equivalent to Lawvere theories, and also to finitary monads. These are all different ways of giving presentation-invariant descriptions of single-sorted algebraic theories.
+
+\item\descterm{superposition}
+\begin{enumerate}
+\item \textbf{基本概念}
+  
+  \textbf{Superposition} 在这里就是\textbf{复合（composition）}的另一种传统说法，特别是在通用代数（universal algebra）和克隆理论里常用的术语。
+
+\item \textbf{具体含义}
+  
+  设你有一堆定义在同一个集合 $S$ 上的运算（函数）：
+  \begin{itemize}
+  \item $f: S^m \to S$（一个 $m$ 元运算）
+  \item $g_1, g_2, \dots, g_m: S^n \to S$（$m$ 个 $n$ 元运算）
+  \end{itemize}
+  
+  那么它们的 \textbf{superposition}（复合）是新的 $n$ 元运算
+  \[
+  h: S^n \to S
+  \]
+  定义为：
+  \[
+  h(x_1,\dots,x_n) \;=\; f\bigl(g_1(x_1,\dots,x_n),\; g_2(x_1,\dots,x_n),\; \dots,\; g_m(x_1,\dots,x_n)\bigr)
+  \]
+  
+  也就是：先把每个 $g_i$ 作用在输入上，再把结果喂给 $f$。
+  
+  这正是抽象克隆里的复合运算 $c_{m,n}$ 在“具体”情况下的样子。
+
+\item \textbf{为什么叫 superposition？}
+  
+  这个词来自较早的通用代数文献（尤其是东欧和俄罗斯学派，以及克隆理论的经典著作）。它强调的是“把若干个函数\textbf{叠加}在一起形成一个新函数”，和数学分析里把函数复合起来的感觉类似。现代范畴论/代数文献里更常直接说 \textbf{composition} 或 \textbf{substitution}。
+
+\item \textbf{例子}
+  
+  取 $S = \mathbb{R}$，运算：
+  \begin{itemize}
+  \item $f(x,y) = x + y$（二元加法）
+  \item $g_1(x) = x^2$
+  \item $g_2(x) = \sin x$
+  \end{itemize}
+  
+  则 superposition 得到
+  \[
+  h(x) = f(g_1(x), g_2(x)) = x^2 + \sin x
+  \]
+  
+  再比如群运算：
+  \begin{itemize}
+  \item 乘法 $\cdot: G\times G\to G$
+  \item 逆元 $(-)^{-1}: G\to G$
+  \end{itemize}
+  
+  就可以通过 superposition 得到诸如 $x\cdot y^{-1}$、$(x\cdot y)^{-1}$ 等派生运算。
+
+\item \textbf{和 concrete clone 定义的关系}
+  
+  一个 \textbf{concrete clone on $S$} 就是：
+  \begin{enumerate}
+  \item 包含所有投影函数 $\pi_i^n: S^n\to S$，$\pi_i^n(x_1,\dots,x_n)=x_i$
+  \item 对 superposition（即上面的复合）封闭
+  \end{enumerate}
+  
+  这样得到的集合正好对应抽象克隆里的 $T(n) =$ 所有被允许的 $n$ 元运算。
+  
+  简单说：\textbf{superposition = 把运算复合/代入在一起}。
+
+\end{enumerate}
+
+\item \descterm{concrete clone}
+A set of algebraic operations on a fixed set \(S\) is a \textbf{concrete clone} on \(S\) if it contains all (component) projections \(S^n \to S\) and is closed under composition (``superposition'').
+
+\item \descterm{abstract clone}
+\begin{enumerate}
+\item \textbf{定义}
+  
+  一个 \textbf{abstract clone} \(\mathcal{C}\) 由以下三部分数据构成：
+  
+  \begin{enumerate}
+  \item \textbf{载体集合族} \\
+    对每一个正整数 \(n \in \mathbb{N}_+ = \{1,2,3,\dots\}\)，给定一个集合
+    \[
+    C_n.
+    \]
+  
+  \item \textbf{投影元素} \\
+    对每一个正整数 \(n \in \mathbb{N}_+\)，以及对每一个满足 \(1 \leq i \leq n\) 的整数 \(i\)，给定一个元素
+    \[
+    \pi^n_i \in C_n.
+    \]
+  
+  \item \textbf{复合运算} \\
+    对任意两个正整数 \(m,n \in \mathbb{N}_+\)，给定一个函数
+    \[
+    \circ_n^m \colon C_m \times \underbrace{C_n \times C_n \times \cdots \times C_n}_{m\text{ 个}} \longrightarrow C_n.
+    \]
+    即，对任意 \(f \in C_m\) 以及任意 \(g_1,g_2,\dots,g_m \in C_n\)，
+    \[
+    \circ_n^m(f,g_1,g_2,\dots,g_m)
+    \]
+    是 \(C_n\) 中的一个确定元素。我们把这个元素记作
+    \[
+    f \circ (g_1,g_2,\dots,g_m).
+    \]
+  \end{enumerate}
+  
+  这些数据必须满足下面三条公理（对所有出现的正整数都成立）：
+  
+  \begin{enumerate}
+  \item \textbf{(AC1)} \\
+    对每一个正整数 \(n \in \mathbb{N}_+\)，以及对每一个元素 \(f \in C_n\)，
+    \[
+    f \circ (\pi^n_1,\pi^n_2,\dots,\pi^n_n) = f.
+    \]
+  
+  \item \textbf{(AC2)} \\
+    对任意正整数 \(m,n \in \mathbb{N}_+\)，对每一个满足 \(1 \leq i \leq m\) 的整数 \(i\)，以及对任意元素 \(g_1,g_2,\dots,g_m \in C_n\)，
+    \[
+    \pi^m_i \circ (g_1,g_2,\dots,g_m) = g_i.
+    \]
+  
+  \item \textbf{(AC3)} \\
+    对任意正整数 \(m,k,n \in \mathbb{N}_+\)，对任意元素 \(f \in C_m\)，任意元素 \(g_1,g_2,\dots,g_m \in C_k\)，以及任意元素 \(h_1,h_2,\dots,h_n \in C_n\)，
+    \[
+    \begin{aligned}
+    &\bigl( f \circ (g_1,g_2,\dots,g_m) \bigr) \circ (h_1,h_2,\dots,h_n) \\
+    &\qquad = 
+    f \circ \Bigl( 
+    g_1 \circ (h_1,h_2,\dots,h_n),\ 
+    g_2 \circ (h_1,h_2,\dots,h_n),\ 
+    \dots,\ 
+    g_m \circ (h_1,h_2,\dots,h_n)
+    \Bigr).
+    \end{aligned}
+    \]
+  \end{enumerate}
+\end{enumerate}
+
+\item\descterm{abstract signature , abstract theory 什么关系}
+这里最容易混淆的是：\textbf{abstract signature 和 abstract theory 并不是同一个抽象层次上的两个东西}。结合你刚才贴的 nLab 内容，可以把它们放在“生成 $\rightarrow$ 加方程 $\rightarrow$ 饱和”的链条中理解。
+
+\begin{enumerate}
+\item \textbf{先区分三个层次}
+  
+  最基本的关系是
+  \[
+  \boxed{
+  \text{signature}
+  \longrightarrow
+  \text{theory}
+  \longrightarrow
+  \text{clone}
+  }
+  \]
+  
+  其中：
+  
+  \begin{enumerate}
+  \item \textbf{Signature}
+    
+    只告诉你：
+    \begin{quote}
+    有哪些基本操作符号，以及它们的 arity。
+    \end{quote}
+    
+    例如群的 signature：
+    \[
+    \Sigma_0=\{e\},\qquad
+    \Sigma_1=\{(-)^{-1}\},\qquad
+    \Sigma_2=\{\cdot\}.
+    \]
+    
+    它完全没有说：
+    \[
+    (xy)z=x(yz)
+    \]
+    之类的方程。
+  
+  \item \textbf{Theory}
+    
+    在 signature 上加入方程：
+    \[
+    \Gamma\vdash t=u.
+    \]
+    
+    例如群理论：
+    \[
+    (xy)z=x(yz),
+    \]
+    \[
+    ex=x,
+    \]
+    \[
+    xx^{-1}=e.
+    \]
+    
+    所以通常说：
+    \[
+    \boxed{\text{theory}=\text{signature}+\text{axioms/equations}.}
+    \]
+  
+  \item \textbf{Abstract clone}
+    
+    它更进一步，不再区分“基本操作”和“derived operation”。
+    
+    例如群中：
+    \[
+    x,\quad y,\quad xy,\quad x^{-1},\quad xy^{-1}x,\ldots
+    \]
+    全部作为 \(T(n)\) 中的操作。
+    
+    并且已经把理论中的等式考虑进去。
+    
+    所以：
+    \[
+    \boxed{
+    T(n)=
+    \frac{\{\text{\(n\)-ary terms}\}}
+    {\text{provable equality}}
+    }
+    \]
+    这就是 abstract clone。
+  \end{enumerate}
+  \end{enumerate}
+\item\descterm{Abstract clones from algebraic signatures}
+An algebraic signature comprises, for each number \(n\), a set \(\Sigma_n\) of formal \(n\)-ary operations. For example, the theory of groups has \(\Sigma_0=\{1\}\); \(\Sigma_1=\{(-)^{-1}\}\); \(\Sigma_2=\{\cdot\}\).
+
+We then build for all \(n\) the terms in \(n\) variables, written \(x_1\dots x_n\vdash x_i\), by the following inductive definition:
+\begin{itemize}
+\item \(x_1\dots x_n\vdash x_i\) is a term if \(1\leq i\leq n\);
+\item if \(n\vdash t_1\ \ \dots\ \  n\vdash t_m\) are terms and \(\sigma\in \Sigma_m\) then \(n\vdash \sigma(t_1,\dots, t_m)\) is a term. Here we write \(n =(x_1\dots x_n)\).
+\end{itemize}
+
+Now we form an abstract clone by putting \(T_\Sigma(n)=\{t\ \ |\ \ (n\vdash t\ \ \text{ is a term})\}\). The functions \(\eta_n\) picks out the variables, and the function \(c_{m,n}\) amount to substitutions of terms for variables, which produces well-formed terms.
+
+The inhabitants of \(T_\Sigma\) are sometimes called ``derived operations'', since although they are not in the signature they have an interpretation in any model.
+
+\item\descterm{Abstract clones from presentations of algebraic theories}
+
+An algebraic theory over a signature is given by a collection of axioms of the form \(\Gamma\vdash t=u\), where \(\Gamma \vdash t\) and \(\Gamma \vdash u\). We then form equivalence relations \(\sim_n\) of terms by closing under substitution instances, congruence, and reflexivity, symmetry and transitivity. These are the equations that are true in all models of the theory.
+
+We can now form an abstract clone for the theory, derived from the abstract clone for the signature. Put \(T(n)=T_\Sigma(n)/_{\sim_n}\). The \(\eta\) and \(c\) respect equivalence relations because we closed under substitution instances and congruence.
+
+For example, starting from the theory of groups, \(T(n)\) will be the free group on \(n\) generators.
+
+\item\descterm{等价关系 \(\sim_n\)}
+这里的等价关系 \(\sim_n\) 是\textbf{由公理生成的、满足特定封闭性的最小等价关系}。下面给出严格定义。
+
+\begin{enumerate}
+\item \textbf{先有什么数据？}
+  \begin{itemize}
+  \item 签名 \(\Sigma = (\Sigma_n)_{n \in \mathbb{N}}\)。
+  \item 对每个 \(n\)，项集合 \(T_\Sigma(n)\)（即所有形如 \(x_1 \dots x_n \vdash t\) 的项）。
+  \item 一组公理 \(E\)：每个公理都是形如
+    \[
+    x_1 \dots x_k \vdash t = u
+    \]
+    的等式（其中 \(t,u \in T_\Sigma(k)\)）。
+  \end{itemize}
+
+\item \textbf{\(\sim_n\) 的定义（归纳生成）}
+  
+  对每个 \(n \in \mathbb{N}\)，在 \(T_\Sigma(n)\) 上定义二元关系 \(\sim_n\)，它是满足以下条件的\textbf{最小等价关系}：
+  
+  \begin{enumerate}
+  \item \textbf{（R）自反、对称、传递（等价关系公理）}
+    \begin{itemize}
+    \item \(t \sim_n t\)
+    \item 若 \(t \sim_n u\)，则 \(u \sim_n t\)
+    \item 若 \(t \sim_n u\) 且 \(u \sim_n v\)，则 \(t \sim_n v\)
+    \end{itemize}
+  
+  \item \textbf{（A）公理的代入实例（Substitution instances of axioms）}
+    
+    如果 \(x_1 \dots x_k \vdash t = u\) 是 \(E\) 中的一条公理，并且有任意项
+    \[
+    s_1,\dots,s_k \in T_\Sigma(n),
+    \]
+    那么
+    \[
+    t[s_1/x_1,\dots,s_k/x_k] \;\sim_n\; u[s_1/x_1,\dots,s_k/x_k].
+    \]
+    （即把公理中的变量替换成任意 \(n\)-元项后，所得等式成立。）
+  
+  \item \textbf{（C）同余性质（Congruence / Compatibility with operations）}
+    
+    如果 \(\sigma \in \Sigma_m\)，并且
+    \[
+    t_1 \sim_n u_1,\quad \dots,\quad t_m \sim_n u_m,
+    \]
+    那么
+    \[
+    \sigma(t_1,\dots,t_m) \;\sim_n\; \sigma(u_1,\dots,u_m).
+    \]
+    （运算符号保持等价关系。）
+  
+  \item \textbf{（S）替换封闭性（更强的同余，通常由上面推出）}
+    
+    如果 \(t \sim_m u\)，并且 \(s_1,\dots,s_m \in T_\Sigma(n)\)，那么
+    \[
+    t[s_1/x_1,\dots,s_m/x_m] \;\sim_n\; u[s_1/x_1,\dots,s_m/x_m].
+    \]
+  \end{enumerate}
+
+\item \textbf{最终结果}
+  
+  定义
+  \[
+  T(n) \;:=\; T_\Sigma(n) \big/ \sim_n
+  \]
+  （即项在 \(\sim_n\) 下的等价类集合）。
+  
+  这个 \(T = (T(n))_{n}\) 连同由投影和替换诱导的结构，就构成了该代数理论对应的 \textbf{abstract clone}。
+
+\item \textbf{直观理解}
+  
+  \(\sim_n\) 收集了\textbf{所有在任意模型中都成立的等式}（由给定公理通过代入、同余、等价关系运算推出来的）。
+  
+  因此 \(T(n)\) 可以看作“以 \(n\) 个生成元的自由代数中的元素”（在群例子中就是自由群 \(F_n\) 的元素）。
+\end{enumerate}
+
+\item\descterm{abstract clones 和 algebraic theories}
+从 \textbf{abstract clone} 构造出 \textbf{Algebraic theory}（更准确地说是 \textbf{Lawvere theory}）的标准方法如下。
+
+\begin{enumerate}
+\item \textbf{从 Abstract Clone 到 Lawvere Theory}
+  
+  设 \(\mathcal{C} = (C_n)_{n \in \mathbb{N}_+}\)、投影 \(\pi^n_i \in C_n\)、复合运算 \(\circ\) 是一个 abstract clone。
+  
+  我们构造一个范畴 \(\mathcal{L}_\mathcal{C}\)（这就是对应的 Lawvere theory）如下：
+  
+  \begin{enumerate}
+  \item \textbf{对象}
+    
+    \(\mathcal{L}_\mathcal{C}\) 的对象就是所有自然数：
+    \[
+    \mathrm{Ob}(\mathcal{L}_\mathcal{C}) = \mathbb{N} = \{0,1,2,3,\dots\}
+    \]
+    （这里允许 \(0\)，对应终对象；若原 clone 不包含零元，可适当处理）。
+    
+    更精确地，我们把对象记为 \(x^n\)（\(n\) 次幂），其中 \(x\) 是 generic object。
+  
+  \item \textbf{态射}
+    
+    从对象 \(m\) 到对象 \(n\) 的态射集合定义为：
+    \[
+    \mathcal{L}_\mathcal{C}(m,n) \;:=\; (C_m)^n
+    \]
+    即 \(n\) 个 \(m\)-元运算符号的元组。
+    
+    直观上：一个态射 \(m \to n\) 是 \(n\) 个“以 \(m\) 个变量表示的项”。
+  
+  \item \textbf{复合}
+    
+    设 \(f = (f_1,\dots,f_n) \in \mathcal{L}_\mathcal{C}(m,n) = (C_m)^n\)，
+    \(g = (g_1,\dots,g_k) \in \mathcal{L}_\mathcal{C}(n,k) = (C_n)^k\)。
+    
+    它们的复合 \(g \circ f \in \mathcal{L}_\mathcal{C}(m,k)\) 定义为：
+    \[
+    g \circ f \;=\; \bigl( g_1(f_1,\dots,f_n),\ g_2(f_1,\dots,f_n),\ \dots,\ g_k(f_1,\dots,f_n) \bigr)
+    \]
+    这里 \(g_i(f_1,\dots,f_n)\) 使用的是 abstract clone 中的复合运算 \(\circ\)。
+  
+  \item \textbf{恒等态射}
+    
+    对象 \(n\) 上的恒等态射 \(\mathrm{id}_n \in \mathcal{L}_\mathcal{C}(n,n)\) 是投影元组：
+    \[
+    \mathrm{id}_n \;=\; (\pi^n_1,\ \pi^n_2,\ \dots,\ \pi^n_n).
+    \]
+  
+  \item \textbf{有限积结构}
+    \begin{itemize}
+    \item 对象 \(0\) 是终对象。
+    \item 对象的积由 \(x^m \times x^n = x^{m+n}\) 给出（严格结合）。
+    \item 投影态射由 abstract clone 的投影给出。
+    \end{itemize}
+  \end{enumerate}
+  
+  可以验证：\(\mathcal{L}_\mathcal{C}\) 确实具有有限积，并且每个对象都是某个固定对象 \(x = x^1\) 的有限次幂。因此 \(\mathcal{L}_\mathcal{C}\) 是一个 \textbf{Lawvere theory}。
+
+\item \textbf{反向与等价性}
+  \begin{itemize}
+  \item 从 Lawvere theory \(\mathcal{L}\) 出发，定义
+    \[
+    C_n \;:=\; \mathcal{L}(n,1)
+    \]
+    （从 \(n\) 到 \(1\) 的态射），投影和复合由范畴的复合与投影给出，就得到一个 abstract clone。
+  \item 上述两个构造互逆（在同构意义下），因此：
+  \end{itemize}
+  
+  \begin{quote}
+  \textbf{Abstract clone \(\;\simeq\;\) Lawvere theory}
+  \end{quote}
+  
+  （忽略零元运算时几乎完全对应）。
+
+\item \textbf{总结}
+  
+  \[
+  \begin{array}{c|c}
+  \text{Abstract Clone 数据} & \text{对应到 Lawvere Theory 的内容} \\ \hline
+  C_n & \text{态射集合 } \mathcal{L}(n,1) \\
+  \text{投影 } \pi^n_i & \text{积的投影态射} \\
+  \text{复合 } f \circ (g_1,\dots,g_n) & \text{范畴中的态射复合} \\
+  \text{---} & \text{对象 } n\text{、有限积结构}
+  \end{array}
+  \]
+  
+  这就是从 abstract clone 构造 Algebraic theory（Lawvere theory）的标准、严格方法。
+\end{enumerate}
+
+\item\descterm{从 Lawvere Theory 到 Abstract Clone 的构造}
+从 \textbf{Lawvere theory} \(\mathcal{L}\) 构造 \textbf{abstract clone} 的具体过程如下。
+
+\begin{enumerate}
+\item \textbf{前提}
+  
+  设 \(\mathcal{L}\) 是一个 Lawvere theory，即：
+  \begin{itemize}
+  \item \(\mathcal{L}\) 有有限积；
+  \item 存在 generic object \(x\)，使得每个对象都同构于 \(x^n\)（我们直接把对象记为 \(n\)，把 \(x^n\) 就记作 \(n\)）；
+  \item 有严格的积保持函子 \(I : \mathbb{F}^{\mathrm{op}} \to \mathcal{L}\)。
+  \end{itemize}
+  
+  我们把对象 \(n\) 理解为 \(x^n\)。
+
+\item \textbf{Abstract Clone 的构造}
+  
+  \begin{enumerate}
+  \item \textbf{载体集合}
+    
+    对每个正整数 \(n \geq 1\)，定义
+    \[
+    C_n \;:=\; \mathcal{L}(n,\ 1).
+    \]
+    也就是说，\(C_n\) 是 \(\mathcal{L}\) 中所有从对象 \(n\) 到对象 \(1\) 的态射的集合。
+    
+    （这些态射可以理解为“\(n\)-元项”。）
+  
+  \item \textbf{投影}
+    
+    对每个 \(n \geq 1\) 和每个 \(1 \leq i \leq n\)，定义投影元素
+    \[
+    \pi^n_i \;\in\; C_n
+    \]
+    为 \(\mathcal{L}\) 中积 \(n = 1 \times 1 \times \cdots \times 1\)（\(n\) 个 \(1\)）的第 \(i\) 个投影态射：
+    \[
+    \pi^n_i \;:\; n \longrightarrow 1.
+    \]
+    （这正是 Lawvere theory 自带的积投影。）
+  
+  \item \textbf{复合运算}
+    
+    对任意 \(m,n \geq 1\)，定义复合映射
+    \[
+    \circ_n^m \colon C_m \times (C_n)^m \longrightarrow C_n
+    \]
+    如下：
+    
+    设 \(f \in C_m = \mathcal{L}(m,1)\)，
+    设 \(g_1,g_2,\dots,g_m \in C_n = \mathcal{L}(n,1)\)。
+    
+    首先，这 \(m\) 个态射 \(g_1,\dots,g_m\) 诱导出唯一的态射
+    \[
+    \langle g_1,\dots,g_m \rangle \;:\; n \longrightarrow m
+    \]
+    （由积的万有性质：它是使得 \(\pi^m_i \circ \langle g_1,\dots,g_m \rangle = g_i\) 的唯一态射）。
+    
+    然后定义
+    \[
+    f \circ (g_1,\dots,g_m) \;:=\; f \circ \langle g_1,\dots,g_m \rangle \;\in\; \mathcal{L}(n,1) = C_n.
+    \]
+    这里右侧的 \(\circ\) 是范畴 \(\mathcal{L}\) 中的普通态射复合。
+  \end{enumerate}
+
+\item \textbf{验证它是 Abstract Clone}
+  
+  可以验证这三项数据满足 abstract clone 的三条公理：
+  
+  \begin{enumerate}
+  \item \textbf{(AC1)} \(f \circ (\pi^n_1,\dots,\pi^n_n) = f\)
+    
+    因为 \(\langle \pi^n_1,\dots,\pi^n_n \rangle = \mathrm{id}_n\)，所以 \(f \circ \mathrm{id}_n = f\)。
+  
+  \item \textbf{(AC2)} \(\pi^m_i \circ (g_1,\dots,g_m) = g_i\)
+    
+    这正是积投影的定义。
+  
+  \item \textbf{(AC3)} 结合律
+    
+    由范畴中态射复合的结合律直接推出。
+  \end{enumerate}
+  
+  因此，\((C_n,\ \pi^n_i,\ \circ)\) 构成一个 \textbf{abstract clone}。
+
+\item \textbf{总结公式}
+  
+  \[
+  \begin{aligned}
+  C_n &= \mathcal{L}(n,1), \\
+  \pi^n_i &= \text{第 } i \text{ 个积投影 } n \to 1, \\
+  f \circ (g_1,\dots,g_m) &= f \circ \langle g_1,\dots,g_m \rangle.
+  \end{aligned}
+  \]
+  
+  这就是从 Lawvere theory 到 abstract clone 的完整、具体构造。
+\end{enumerate}
+
+\item\descterm{范畴的骨架（Skeleton）}
+\textbf{范畴的骨架（Skeleton）} 是范畴论中的一个标准概念。
+
+\begin{enumerate}
+\item \textbf{定义}
+  
+  设 \(\mathcal{C}\) 是一个范畴。
+  
+  \(\mathcal{C}\) 的一个 \textbf{骨架（skeleton）} 是一个满子范畴 \(\mathcal{D} \subseteq \mathcal{C}\)，满足以下两个条件：
+  
+  \begin{enumerate}
+  \item \textbf{骨架性（skeletal）}：\(\mathcal{D}\) 中任意两个同构的对象必须是\textbf{同一个对象}（即：如果 \(A \cong B\) 在 \(\mathcal{D}\) 中，则 \(A = B\)）。
+  
+  \item \textbf{本质满（essentially surjective / isomorphism-dense）}：\(\mathcal{C}\) 中的每一个对象都同构于 \(\mathcal{D}\) 中的某个对象。
+  \end{enumerate}
+  
+  等价地说：骨架是“在每个同构类中只保留一个代表对象”后得到的满子范畴。
+
+\item \textbf{直观理解}
+  \begin{itemize}
+  \item 范畴中可能有很多彼此同构的对象（例如 \(\mathbf{FinSet}\) 中所有 3 元集合都彼此同构）。
+  \item 骨架就是把每个同构类\textbf{只留下一个代表}，从而去掉“多余的同构对象”，得到一个更“瘦”但与原范畴等价的范畴。
+  \end{itemize}
+
+\item \textbf{重要性质}
+  \begin{itemize}
+  \item 每个小范畴都有骨架（需要选择公理）。
+  \item 同一个范畴的任意两个骨架是同构的（因此骨架在同构意义下唯一）。
+  \item 两个范畴等价，当且仅当它们的骨架同构。
+  \item 骨架与原范畴\textbf{等价}（equivalence of categories）。
+  \end{itemize}
+
+\item \textbf{在 Lawvere theory 定义中的应用}
+  
+  文中说的
+  \[
+  \aleph_0 \quad\text{（或 }\mathbb{F}\text{）是 }\mathbf{FinSet}\text{ 的一个骨架}
+  \]
+  意思是：我们取有限集合范畴 \(\mathbf{FinSet}\) 的一个骨架，其对象恰好是标准有限序数 \(\{0,1,2,\dots,n-1\}\)（或干脆用自然数 \(n\) 本身代表），态射是所有函数。这样对象集合变得非常干净（就是自然数），方便后续定义 Lawvere theory。
+\end{enumerate}
+
+\item\descterm{Lawvere theory}
+文章原文定义是：取有限集合范畴的一个 skeleton \(\mathbb N_0\)，Lawvere theory 是一个具有有限积的 small category \(L\)，并且存在一个严格保持有限积、且 identity-on-objects 的函子(这要求 $L$ 和 $\mathbb{N}_0$ 有相同的对象)
+\[
+I:\mathbb N_0^{op}\to L.
+\]
+
+\begin{enumerate}
+\item \textbf{严格定义}
+  
+  先定义：
+  \[
+  \mathbb N_0=\{0,1,2,\ldots\}
+  \]
+  
+  这里的 \(\mathbb N_0\) \textbf{不是单纯的自然数集合}，而是一个范畴。
+  
+  更准确地说，它是：
+  \begin{quote}
+  有限集合范畴 \(\mathbf{FinSet}\) 的一个 skeleton。
+  \end{quote}
+  
+  于是可以把对象 \(n\) 理解成标准有限集合
+  \[
+  [n]=\{1,\ldots,n\},
+  \]
+  其中
+  \[
+  [0]=\varnothing.
+  \]
+  
+  \(\mathbb N_0\) 中的 morphism 就是有限集合之间的所有函数：
+  \[
+  f:n\to m.
+  \]
+  
+  因此：
+  \[
+  \mathbb N_0(n,m)\cong \operatorname{Set}([n],[m]).
+  \]
+
+\item \textbf{Definition：Lawvere theory}
+  
+  一个 \textbf{Lawvere theory} 是一个 small category \(L\)，满足：
+  
+  \begin{enumerate}
+  \item \textbf{条件 1：\(L\) 有有限积}
+    
+    也就是说，\(L\) 中存在：
+    \begin{itemize}
+    \item terminal object \(1_L\)；
+    \item 任意两个对象 \(A,B\) 的 product \(A\times B\)；
+    \item 因而存在有限个对象的积。
+    \end{itemize}
+    
+    在 Lawvere theory 中，我们把对象编号为自然数：
+    \[
+    0,1,2,3,\ldots
+    \]
+    并且通常严格地规定
+    \[
+    m\times n=m+n.
+    \]
+    
+    所以：
+    \[
+    1\times1=2,
+    \]
+    \[
+    2\times1=3,
+    \]
+    等等。
+    
+    特别重要的是：
+    \[
+    n=\underbrace{1+\cdots+1}_{n\text{ 次}}.
+    \]
+    
+    因此可以把 \(n\) 理解为：
+    \begin{quote}
+    \(n\) 个变量 / \(n\) 个输入位置。
+    \end{quote}
+  \end{enumerate}
+
+\item \textbf{为什么出现 \(\mathbb N_0^{op}\)？}
+  
+  这是 Lawvere theory 定义中最容易让人困惑的地方。
+  
+  我们原来的有限集合范畴有 morphism
+  \[
+  f:n\to m.
+  \]
+  
+  取 opposite category 后：
+  \[
+  f^{op}:m\to n.
+  \]
+  
+  所以：
+  \[
+  \mathbb N_0^{op}(m,n)
+  =
+  \mathbb N_0(n,m).
+  \]
+  
+  也就是说，一个普通函数
+  \[
+  f:n\to m
+  \]
+  在 Lawvere theory 的结构中对应一个箭头
+  \[
+  m\to n.
+  \]
+  
+  为什么要反过来？
+  
+  因为这个方向恰好对应\textbf{变量替换 / 投影组合}。
+
+\item \textbf{一个最重要的例子：投影}
+  
+  假设我们有两个变量
+  \[
+  x_1,x_2.
+  \]
+  
+  考虑有限集合中的函数
+  \[
+  \pi_i:[n]\to[1]
+  \]
+  把第 \(i\) 个元素映射到唯一的元素。
+  
+  在 opposite category 中，它变成
+  \[
+  1\to n.
+  \]
+  
+  所以 Lawvere theory 中天然有 \(n\) 个 morphisms：
+  \[
+  p_i^n:1\to n,
+  \qquad i=1,\ldots,n.
+  \]
+  
+  这些就是\textbf{投影}。
+  
+  例如 \(n=3\)：
+  \[
+  p_1^3,p_2^3,p_3^3:1\to3.
+  \]
+  
+  如果把
+  \[
+  1
+  \]
+  理解成“一个输出”，而
+  \[
+  3
+  \]
+  理解成“三个输入变量”，那么
+  \[
+  1\to3
+  \]
+  就可以理解成：
+  \[
+  x_1,\quad x_2,\quad x_3.
+  \]
+  
+  所以 Lawvere theory 中的 morphism
+  \[
+  1\to n
+  \]
+  正好承担了“选择第几个变量”的作用。
+
+\item \textbf{条件 2：为什么要求存在}
+  \[
+  I:\mathbb N_0^{op}\to L?
+  \]
+  
+  这个 \(I\) 是 Lawvere theory 最核心的结构之一。
+  
+  它把“纯粹的变量操作”嵌入到理论 \(L\) 中。
+  
+  更具体地说：
+  \[
+  I(n)=n.
+  \]
+  
+  因为它是 \textbf{identity-on-objects}。
+  
+  也就是说：
+  \[
+  \operatorname{Ob}(L)=\mathbb N_0.
+  \]
+  
+  文章也明确指出：
+  \begin{quote}
+  因此 Lawvere theory \(L\) 的 objects 恰好就是 \(\mathbb N_0\) 的 objects，可以直接记作自然数。
+  \end{quote}
+  
+  所以我们可以把
+  \[
+  L
+  \]
+  想象成：
+  \[
+  0,1,2,3,\ldots
+  \]
+  这些对象不变，但是在它们之间加入了大量新的 morphisms。
+
+\item \textbf{那么 \(L\) 和 \(\mathbb N_0^{op}\) 到底有什么区别？}
+  
+  这是理解 Lawvere theory 的关键。
+  
+  \[
+  \mathbb N_0^{op}
+  \]
+  里面只有\textbf{结构上必然存在的箭头}，也就是有限集合中的函数对应的那些箭头。
+  
+  而
+  \[
+  L
+  \]
+  在这些箭头之外，还可以拥有大量新的箭头。
+  
+  例如：
+  \[
+  f:2\to1.
+  \]
+  
+  在 \(\mathbb N_0^{op}\) 中，这种箭头对应一个有限集合函数
+  \[
+  1\to2.
+  \]
+  
+  一共有两个：
+  \[
+  1\mapsto1
+  \]
+  或者
+  \[
+  1\mapsto2.
+  \]
+  
+  它们对应两个 projection：
+  \[
+  x_1,\quad x_2.
+  \]
+  
+  但是在一个描述群的 Lawvere theory 中，我们还希望存在
+  \[
+  +:2\to1
+  \]
+  表示
+  \[
+  (x,y)\mapsto x+y.
+  \]
+  
+  还可能有
+  \[
+  -:1\to1
+  \]
+  表示
+  \[
+  x\mapsto -x.
+  \]
+  
+  以及
+  \[
+  e:0\to1
+  \]
+  表示单位元。
+  
+  这些箭头不是 \(\mathbb N_0^{op}\) 原本的箭头，而是\textbf{理论本身新增的 operation symbols}。
+  
+  所以可以粗略地说：
+  \[
+  \boxed{
+  \mathbb N_0^{op}
+  =
+  \text{变量/投影的基础结构}
+  }
+  \]
+  而
+  \[
+  \boxed{
+  L
+  =
+  \text{基础结构 + 理论中的所有操作及其方程}
+  }
+  \]
+
+\item \textbf{“finite-product-preserving” 到底是什么意思？}
+  
+  定义要求
+  \[
+  I:\mathbb N_0^{op}\to L
+  \]
+  是 \textbf{finite-product-preserving}。
+  
+  意思是：
+  \[
+  I(A\times B)\cong I(A)\times I(B).
+  \]
+  
+  而这里因为我们采用 strict convention，可以直接写成：
+  \[
+  I(m+n)=I(m)\times I(n).
+  \]
+  
+  由于 \(I\) 又是 identity-on-objects：
+  \[
+  I(n)=n,
+  \]
+  所以：
+  \[
+  \boxed{m+n=m\times n}
+  \]
+  在 Lawvere theory 的对象层面严格成立。
+  
+  例如：
+  \[
+  2=1\times1,
+  \]
+  \[
+  3=1\times1\times1,
+  \]
+  \[
+  4=1\times1\times1\times1.
+  \]
+  
+  这就是为什么 Lawvere theory 的对象可以自然解释成“有限个变量”。
+
+\item \textbf{“strict” 又是什么意思？}
+  
+  定义中有两个很容易混淆的词：
+  \begin{itemize}
+  \item strict finite-product-preserving
+  \item strictly associative
+  \end{itemize}
+  
+  文章明确写道，\(L\) 有 finite products，而且这些 product 的结合律是严格的。
+  
+  通常范畴论中：
+  \[
+  (A\times B)\times C
+  \]
+  和
+  \[
+  A\times(B\times C)
+  \]
+  只要求\textbf{同构}：
+  \[
+  (A\times B)\times C
+  \cong
+  A\times(B\times C).
+  \]
+  
+  但 Lawvere theory 通常选择一个严格化，使得直接认为
+  \[
+  (A\times B)\times C
+  =
+  A\times(B\times C).
+  \]
+  
+  于是：
+  \[
+  m\times n=m+n
+  \]
+  可以严格成立，而不是“同构于”。
+  
+  这是为了让 notation 非常干净。
+
+\item \textbf{\(L(n,1)\) 为什么表示 \(n\)-ary operation？}
+  
+  这是 Lawvere theory 与 clone 连接起来的最关键公式：
+  \[
+  \boxed{\text{\(n\)-ary operations}=L(n,1)}
+  \]
+  
+  为什么？
+  
+  对象
+  \[
+  n
+  \]
+  代表 \(n\) 个输入。
+  
+  对象
+  \[
+  1
+  \]
+  代表一个输出。
+  
+  所以：
+  \[
+  f:n\to1
+  \]
+  就是：
+  \[
+  \boxed{
+  n\text{ inputs}\longrightarrow1\text{ output}
+  }
+  \]
+  也就是一个 \(n\)-ary operation。
+
+\item \textbf{例如群的 Lawvere theory}
+  
+  假设我们研究群。
+  
+  群的 signature 可以写成：
+  \[
+  \Sigma=
+  \{e,\cdot,^{-1}\}.
+  \]
+  
+  其中：
+  \[
+  e:0\to1
+  \]
+  是常数；
+  \[
+  \cdot:2\to1
+  \]
+  是二元运算；
+  \[
+  ^{-1}:1\to1
+  \]
+  是一元运算。
+  
+  然后通过 composition，可以产生更多 operations。
+  
+  例如：
+  \[
+  2\to1
+  \]
+  的 morphism 可以有
+  \[
+  x_1x_2,
+  \]
+  \[
+  x_2x_1,
+  \]
+  \[
+  (x_1x_2)^{-1},
+  \]
+  等等。
+  
+  进一步：
+  \[
+  3\to1
+  \]
+  可以有
+  \[
+  (x_1x_2)x_3,
+  \]
+  \[
+  x_1(x_2x_3),
+  \]
+  \[
+  x_1x_3x_2,
+  \]
+  等等。
+  
+  但是群的结合律告诉我们：
+  \[
+  (x_1x_2)x_3
+  =
+  x_1(x_2x_3).
+  \]
+  
+  所以在 Lawvere theory 中，它们不是两个不同的 operation，而是\textbf{同一个 morphism}。
+  
+  这就是 Lawvere theory 如何把“signature + equations”压缩成一个范畴。
+
+\item \textbf{Lawvere theory 中的 composition 是什么？}
+  
+  假设：
+  \[
+  f:n\to1
+  \]
+  和
+  \[
+  g_1,\ldots,g_n:m\to1.
+  \]
+  
+  那么可以把它们组成：
+  \[
+  f\circ(g_1,\ldots,g_n):m\to1.
+  \]
+  
+  它对应：
+  \[
+  f(g_1,\ldots,g_n).
+  \]
+  
+  例如：
+  \[
+  f(x,y)=x\cdot y
+  \]
+  以及
+  \[
+  g_1(x,y,z)=x^{-1},
+  \]
+  \[
+  g_2(x,y,z)=yz.
+  \]
+  
+  那么：
+  \[
+  f(g_1,g_2)
+  \]
+  就是
+  \[
+  x^{-1}(yz).
+  \]
+  
+  因此：
+  \[
+  \boxed{
+  \text{categorical composition}
+  =
+  \text{substitution of operations}
+  }
+  \]
+  
+  这就是为什么 Lawvere theory 是 clone 的范畴化版本。
+  
+  文章也明确把 Lawvere theory 描述为 clone 的 category-theoretic abstraction。
+
+\item \textbf{为什么一个 \(L(n,m)\) 的 morphism 不只是一个 \(n\)-ary operation？}
+  
+  这是另一个非常重要的点。
+  
+  我们刚才说：
+  \[
+  L(n,1)
+  \]
+  是 \(n\)-ary operations。
+  
+  但是一般的
+  \[
+  f:n\to m
+  \]
+  实际上表示：
+  \[
+  \boxed{
+  m\text{ 个 }n\text{-ary operations}
+  }
+  \]
+  
+  因为：
+  \[
+  m=1+\cdots+1.
+  \]
+  
+  所以通过 product universal property，可以把
+  \[
+  f:n\to m
+  \]
+  分解成
+  \[
+  f=
+  \langle f_1,\ldots,f_m\rangle
+  \]
+  其中：
+  \[
+  f_i:n\to1.
+  \]
+  
+  也就是说：
+  \[
+  L(n,m)
+  \cong
+  L(n,1)^m.
+  \]
+  
+  因此：
+  \[
+  f:n\to m
+  \]
+  可以理解成一个 \(m\)-tuple：
+  \[
+  (f_1,\ldots,f_m)
+  \]
+  其中每个
+  \[
+  f_i
+  \]
+  都是 \(n\)-ary operation。
+
+\item \textbf{一个非常直观的例子}
+  
+  考虑：
+  \[
+  f:3\to2.
+  \]
+  
+  它可以表示：
+  \[
+  f=
+  \begin{pmatrix}
+  f_1\\
+  f_2
+  \end{pmatrix}
+  \]
+  
+  其中：
+  \[
+  f_1:3\to1,
+  \]
+  \[
+  f_2:3\to1.
+  \]
+  
+  比如：
+  \[
+  f_1(x,y,z)=x+y,
+  \]
+  \[
+  f_2(x,y,z)=y\cdot z.
+  \]
+  
+  那么：
+  \[
+  f(x,y,z)
+  =
+  (x+y,yz).
+  \]
+  
+  所以：
+  \[
+  \boxed{
+  L(n,m)
+  \approx
+  \text{\(m\)-tuples of \(n\)-ary operations}
+  }
+  \]
+  这也是为什么 Lawvere theory 比只看 clone 的 \(C_n\) 更完整地编码了“多输出操作”。
+
+\item \textbf{Lawvere theory 中的 equations 在哪里？}
+  
+  这是一个非常漂亮的地方：
+  
+  \textbf{Lawvere theory 的 equation 不再作为额外的数据单独放进去。}
+  
+  例如群的结合律：
+  \[
+  (xy)z=x(yz)
+  \]
+  在 syntax 层面是一个 equation。
+  
+  经过 quotient 以后：
+  \[
+  [(xy)z]=[x(yz)].
+  \]
+  
+  在 Lawvere theory 中，它直接变成：
+  \[
+  (xy)z=x(yz)
+  \]
+  对应\textbf{同一个 morphism}
+  \[
+  3\to1.
+  \]
+  
+  因此：
+  \[
+  \boxed{
+  \text{equational theory}
+  \quad\longrightarrow\quad
+  \text{category whose morphisms are terms modulo equations}
+  }
+  \]
+  这是理解 Lawvere theory 的核心。
+
+\item \textbf{所以它和你前面学的 abstract clone 是什么关系？}
+  
+  你前面定义的 abstract clone 是：
+  \[
+  (C_n)_{n\ge1}
+  \]
+  其中
+  \[
+  C_n
+  \]
+  是所有 \(n\)-ary operation symbols，并且有 composition：
+  \[
+  C_n\times C_m^n\to C_m.
+  \]
+  
+  而 Lawvere theory 中：
+  \[
+  \boxed{C_n=L(n,1)}
+  \]
+  
+  于是：
+  \[
+  g\in C_n
+  \]
+  对应：
+  \[
+  g:n\to1.
+  \]
+  
+  而 clone composition
+  \[
+  g(f_1,\ldots,f_n)
+  \]
+  就是 Lawvere theory 中的 composition：
+  \[
+  g\circ\langle f_1,\ldots,f_n\rangle.
+  \]
+  
+  所以可以画成：
+  \[
+  \begin{array}{ccc}
+  \text{Abstract clone} &\longleftrightarrow& \text{Lawvere theory}\\[4pt]
+  C_n && L(n,1)\\
+  g(f_1,\ldots,f_n)&&
+  g\circ\langle f_1,\ldots,f_n\rangle\\
+  \text{projection}&&
+  1\to n
+  \end{array}
+  \]
+  
+  这正是你上传的文章所说的 connection：它把 Lawvere theory 作为 clone 的范畴论抽象，并指出 abstract clone 捕捉了同一层次的结构。
+
+\item \textbf{为什么要有 \(I:\mathbb N_0^{op}\to L\)，而不是只说 \(L\) 有 finite products？}
+  
+  因为\textbf{仅仅有 finite products 远远不够}。
+  
+  比如任意一个有有限积的范畴都可以有对象
+  \[
+  A,B,C,\ldots
+  \]
+  但 Lawvere theory 想研究的是：
+  \begin{quote}
+  “一个 sort 的 finitary algebraic theory”。
+  \end{quote}
+  
+  因此必须规定所有对象都是：
+  \[
+  0,1,2,\ldots
+  \]
+  并且：
+  \[
+  n=1+\cdots+1.
+  \]
+  
+  这就是 \(I\) 的作用。
+  
+  它强制 \(L\) 具有统一的“有限变量”结构。
+
+\item \textbf{Model 是什么？}
+  
+  文章的 Definition 5.2 接着定义：
+  \begin{quote}
+  一个 Lawvere theory \(L\) 在具有有限积的范畴 \(C\) 中的 model，是一个保持有限积的 functor
+  \[
+  M:L\to C.
+  \]
+  \end{quote}
+  
+  特别是在
+  \[
+  C=\mathbf{Set}
+  \]
+  中，一个 model：
+  \[
+  M:L\to\mathbf{Set}
+  \]
+  会把对象 \(1\) 解释成一个集合：
+  \[
+  M(1)=A.
+  \]
+  
+  由于保持 product：
+  \[
+  M(n)=M(1^n)=A^n.
+  \]
+  
+  因此：
+  \[
+  \boxed{M(n)=A^n}
+  \]
+  
+  而一个 operation
+  \[
+  f:n\to1
+  \]
+  被映射成：
+  \[
+  M(f):A^n\to A.
+  \]
+  这就变成了我们熟悉的具体 \(n\)-ary function。
+
+\item \textbf{这就把 abstract clone 变成 concrete clone}
+  
+  例如：
+  \[
+  f:2\to1
+  \]
+  在 Lawvere theory 中只是一个抽象 operation。
+  
+  Model
+  \[
+  M:L\to Set
+  \]
+  把它变成：
+  \[
+  M(f):A^2\to A.
+  \]
+  
+  例如：
+  \[
+  M(f)(x,y)=x+y.
+  \]
+  
+  因此：
+  \[
+  \boxed{
+  \text{Lawvere theory}
+  \xrightarrow{\text{model}}
+  \text{具体 algebra}
+  }
+  \]
+  
+  而所有
+  \[
+  M(f),\qquad f\in L(n,1)
+  \]
+  组成具体 clone。
+  
+  文章的 Proposition 5.3 正是在说明这个关系：一个 concrete clone 可以通过某个 Set-model of a Lawvere theory 得到。
+
+\item \textbf{最终把整个结构串起来}
+  
+  你现在可以把这四个层次严格地区分开：
+  
+  \begin{enumerate}
+  \item \textbf{第一层：Signature}
+    
+    例如群：
+    \[
+    \Sigma=\{e,\cdot,^{-1}\}.
+    \]
+    它只告诉你\textbf{有哪些基本 operation symbols}。
+  
+  \item \textbf{第二层：Terms}
+    
+    构造：
+    \[
+    x_1,\quad x_2,\quad
+    x_1x_2,\quad
+    (x_1x_2)x_3,\ldots
+    \]
+    得到 term algebra。
+  
+  \item \textbf{第三层：Quotient by equations}
+    
+    根据群公理定义：
+    \[
+    t\sim u
+    \]
+    例如：
+    \[
+    (xy)z\sim x(yz).
+    \]
+    然后：
+    \[
+    T(n)=T_\Sigma(n)/\sim_n.
+    \]
+    这里的元素是：
+    \[
+    [t].
+    \]
+  
+  \item \textbf{第四层：Lawvere theory}
+    
+    把这些 equivalence classes 组织成 morphisms：
+    \[
+    \boxed{
+    L(n,1)=T(n).
+    }
+    \]
+    一般：
+    \[
+    L(n,m)\cong L(n,1)^m.
+    \]
+    composition 就是 substitution。
+    
+    于是整个 algebraic theory 被编码成一个 category：
+    \[
+    \boxed{
+    L
+    }
+    \]
+  \end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}
+\item[19.] \textbf{最严格的一句话总结}
+  
+  如果你以后考试/读论文，需要一句\textbf{严格定义}，可以记：
+  \[
+  \boxed{
+  \begin{aligned}
+  \text{A Lawvere theory is a small category }L
+  \text{ with finite products,}\\
+  \text{together with a strict finite-product-preserving}\\
+  \text{identity-on-objects functor }
+  I:\mathbb N_0^{op}\to L,
+  \end{aligned}}
+  \]
+  其中 \(\mathbb N_0\) 是有限集合范畴 \(\mathbf{FinSet}\) 的一个 skeleton。
+  
+  因此：
+  \[
+  \operatorname{Ob}(L)=\mathbb N_0,
+  \]
+  \[
+  m\times n=m+n,
+  \]
+  \[
+  L(n,1)=\{\text{\(n\)-ary abstract operations}\},
+  \]
+  \[
+  L(n,m)\cong L(n,1)^m,
+  \]
+  而 composition 表示 operation 的 substitution。
+\end{enumerate}
+
+\noindent
+\textbf{你现在最应该抓住的核心图}
+
+\[
+\boxed{
+\begin{array}{ccccc}
+\text{signature} &
+\longrightarrow&
+\text{terms} &
+\longrightarrow&
+\text{terms}/\text{equations}
+\\[3pt]
+&&&&\downarrow
+\\[3pt]
+&&&&
+L(n,1)
+\\[3pt]
+&&&&\downarrow
+\\[3pt]
+&&&&
+L
+\\[3pt]
+&&&&\downarrow M
+\\[3pt]
+&&&&
+A^n\to A
+\end{array}}
+\]
+
+也就是说：
+\[
+\boxed{
+\text{Lawvere theory}
+=
+\text{“所有有限变量的 operations + substitution” 的范畴化编码}
+}
+\]
+
+而文章还特别提醒一个技术细节：传统 clone 通常只考虑 \textbf{non-nullary operations}，而 Lawvere theory 可以包含 nullary operations，所以在讨论二者严格等价时需要注意 \(0\)-ary operation 这个 caveat。
+
+如果你接下来要真正把它和前面那个 \textbf{abstract clone 的 \(C_n\)、等价关系 \(\sim_n\)、quotient term algebra、finitary monad} 对起来，最关键的一步就是解释 \textbf{为什么 \(L(n,1)=T_\Sigma(n)/\sim_n\)，以及为什么这个 \(L\) 会产生一个 finitary monad}。这一步能把你现在学的几乎所有概念串成一条线。
+
+\item\descterm{Identity-on-Objects 的含义}
+\textbf{identity-on-objects} 可以直译成：
+\begin{quote}
+在对象上恒等（保持每个对象完全不变）。
+\end{quote}
+它是范畴之间的 functor 的一个性质。
+
+\begin{enumerate}
+\item \textbf{先回忆 functor 是什么}
+  
+  设有两个范畴：
+  \[
+  F:\mathcal C\to\mathcal D.
+  \]
+  
+  Functor \(F\) 做两件事：
+  
+  \begin{enumerate}
+  \item \textbf{对象}
+    
+    把每个对象 \(X\) 送到一个对象
+    \[
+    F(X).
+    \]
+  
+  \item \textbf{态射}
+    
+    把每个 morphism
+    \[
+    f:X\to Y
+    \]
+    送到
+    \[
+    F(f):F(X)\to F(Y).
+    \]
+    
+    并且保持：
+    \[
+    F(id_X)=id_{F(X)}
+    \]
+    和
+    \[
+    F(g\circ f)=F(g)\circ F(f).
+    \]
+  \end{enumerate}
+
+\item \textbf{identity-on-objects 是什么？}
+  
+  如果 \(F\) 满足：
+  \[
+  \boxed{F(X)=X\quad\text{for every object }X}
+  \]
+  那么就说：
+  \[
+  \boxed{F\text{ is identity-on-objects}}
+  \]
+  
+  也就是：
+  \begin{quote}
+  Functor 对所有对象什么都没做，原封不动地保留。
+  \end{quote}
+  
+  注意：
+  \[
+  \boxed{\text{identity-on-objects 不意味着 identity-on-morphisms}}
+  \]
+  它只要求对象不变。
+
+\item \textbf{一个简单例子}
+  
+  假设：
+  \[
+  \mathcal C:
+  \qquad
+  A,B,C
+  \]
+  有一些 morphisms。
+  
+  另一个范畴：
+  \[
+  \mathcal D:
+  \qquad
+  A,B,C
+  \]
+  
+  Functor
+  \[
+  F:\mathcal C\to\mathcal D
+  \]
+  满足：
+  \[
+  F(A)=A,
+  \]
+  \[
+  F(B)=B,
+  \]
+  \[
+  F(C)=C.
+  \]
+  那么它就是 identity-on-objects。
+  
+  但是 morphisms 可以发生变化。
+  
+  例如：
+  \[
+  f:A\to B
+  \]
+  可能被送到另一个 morphism
+  \[
+  F(f):A\to B.
+  \]
+  
+  所以：
+  \[
+  \boxed{
+  \text{对象不变，但 morphisms 可以不同。}
+  }
+  \]
+
+\item \textbf{回到 Lawvere theory}
+  
+  现在看你刚才的问题：
+  \[
+  I:\mathbb N_0^{op}\to L.
+  \]
+  
+  定义要求 \(I\) 是：
+  \begin{quote}
+  identity-on-objects
+  \end{quote}
+  
+  所以：
+  \[
+  \boxed{I(n)=n\qquad\forall n\in\mathbb N_0}
+  \]
+  
+  因此 \(L\) 的对象就是：
+  \[
+  0,1,2,3,\ldots
+  \]
+  不会变成别的东西。
+  
+  文章也明确说：
+  \begin{quote}
+  “Thus the objects of any Lawvere theory \(L\) are exactly the objects of \(\mathbb N_0\)”。
+  \end{quote}
+
+\item \textbf{但是 morphisms 会增加}
+  
+  这是最重要的理解。
+  
+  \[
+  \mathbb N_0^{op}
+  \overset{I}{\longrightarrow}
+  L
+  \]
+  中：
+  
+  \begin{itemize}
+  \item \textbf{对象}
+    
+    完全一样：
+    \[
+    0\mapsto0,
+    \]
+    \[
+    1\mapsto1,
+    \]
+    \[
+    2\mapsto2,
+    \]
+    \[
+    3\mapsto3,
+    \]
+    等等。
+  \end{itemize}
+  
+  但是：
+  
+  \begin{itemize}
+  \item \textbf{morphisms}
+    
+    \(L\) 可以有比 \(\mathbb N_0^{op}\) \textbf{更多的 morphisms}。
+  \end{itemize}
+  
+  例如：
+  \[
+  2\to1
+  \]
+  在 \(\mathbb N_0^{op}\) 中只有来自有限集合函数的那些“基本”箭头。
+  
+  但是在群的 Lawvere theory 中，还可以有：
+  \[
+  \cdot:2\to1
+  \]
+  表示二元运算：
+  \[
+  (x,y)\mapsto xy.
+  \]
+  
+  所以可以把它理解成：
+  \[
+  \boxed{
+  \begin{array}{c}
+  \text{对象不增加、不改变}\\
+  \Downarrow\\
+  0,1,2,3,\ldots\\[5pt]
+  \text{但 morphisms 增加}\\
+  \Downarrow\\
+  \text{加入理论中的 operations}
+  \end{array}
+  }
+  \]
+
+\item \textbf{一个非常形象的理解}
+  
+  把 \(\mathbb N_0^{op}\) 想成一个\textbf{骨架}：
+  \[
+  0,1,2,3,\ldots
+  \]
+  
+  Lawvere theory \(L\) 在这个骨架上：
+  \begin{quote}
+  不改变节点（objects），但是增加边（morphisms）。
+  \end{quote}
+  
+  所以：
+  \[
+  \boxed{
+  I\text{ identity-on-objects}
+  }
+  \]
+  就是：
+  \begin{quote}
+  两个范畴的节点完全对应；只是 \(L\) 上有更多表示 algebraic operations 的箭头。
+  \end{quote}
+\end{enumerate}
+
+\begin{enumerate}
+\item[7.] \textbf{最后区分三个概念}
+  
+  这三个很容易混：
+  
+  \begin{enumerate}
+  \item \textbf{identity-on-objects}
+    
+    \[
+    F(X)=X
+    \]
+    只要求：
+    \[
+    \boxed{\text{objects 不变}}
+    \]
+  
+  \item \textbf{identity functor}
+    
+    \[
+    Id_{\mathcal C}:\mathcal C\to\mathcal C
+    \]
+    不仅：
+    \[
+    Id(X)=X
+    \]
+    而且：
+    \[
+    Id(f)=f.
+    \]
+    
+    所以：
+    \[
+    \boxed{
+    \text{identity functor}
+    \Rightarrow
+    \text{identity-on-objects}
+    }
+    \]
+    但反过来不一定。
+  \end{enumerate}
+  
+  \begin{itemize}
+  \item \textbf{identity-on-objects ≠ full}
+    
+    identity-on-objects 只说：
+    \[
+    F(X)=X.
+    \]
+    它\textbf{完全没有说}：
+    \[
+    \operatorname{Hom}_{\mathcal C}(X,Y)
+    \]
+    和
+    \[
+    \operatorname{Hom}_{\mathcal D}(X,Y)
+    \]
+    之间是什么关系。
+  \end{itemize}
+  
+  而在 Lawvere theory 中，正是因为 \(L\) 可以拥有额外的 morphisms，才有：
+  \[
+  \boxed{
+  L(n,1)=\text{理论中的 \(n\)-ary operations}.
+  }
+  \]
+  
+  这就是为什么 Definition 5.1 里这个 \textbf{identity-on-objects} 条件非常关键。
+\end{enumerate}
+\end{descrenum}
+\end{document}

@@ -1,0 +1,2060 @@
+% !TeX program = xelatex
+\documentclass[a4paper,12pt,twoside]{article}
+%\pdfoutput=1 % 用于 arXiv 的透明度支持
+\usepackage[
+  top=2cm,
+  bottom=4cm,
+  heightrounded,
+  left=2.98cm,
+  right=2.98cm,
+  bindingoffset=0.0cm
+]{geometry}
+
+\usepackage[UTF8]{ctex}   % 中文支持
+\usepackage{microtype}
+\usepackage[skip=0.5\baselineskip plus 2.8pt]{parskip}
+
+\usepackage[sectionbib]{natbib}
+\bibliographystyle{abbrvnat}
+\setcitestyle{numbers,comma,square}
+
+\usepackage[pdfencoding=auto]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!30!black, citecolor=green!15!black, urlcolor=red!35!black}
+
+\usepackage{amsfonts,amssymb,bbm,stmaryrd}
+\usepackage[scr=boondoxo,scrscaled=1.05]{mathalfa}
+\usepackage{amsmath}
+\usepackage{amsthm}
+
+\usepackage{mathtools}
+\usepackage[noabbrev,capitalise]{cleveref}
+\usepackage{centernot,float,subcaption,url,array,booktabs,colortbl}
+
+\usepackage[separate-uncertainty=true,multi-part-units=single]{siunitx}
+
+\usepackage[shortlabels]{enumitem}
+\setlist[enumerate,1]{label={\roman*)}}  % 使用罗马数字小写
+
+\usepackage{tikz}
+\usetikzlibrary{matrix,positioning}
+\usetikzlibrary{calc}
+\usetikzlibrary{arrows}
+\tikzset{> =stealth}
+
+\pgfdeclarelayer{bg}
+\pgfdeclarelayer{over}
+\pgfsetlayers{bg,main,over}
+
+\newcommand{\addQEDstyle}[2]{\AtBeginEnvironment{#1}{\pushQED{\qed}\renewcommand{\qedsymbol}{#2}}\AtEndEnvironment{#1}{\popQED}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+
+\newtheorem{example}[theorem]{例子}
+\addQEDstyle{example}{$\triangle$}
+
+\usepackage[english]{babel}
+% 自定义断词（中文无需，保留以防混合使用）
+\babelhyphenation{sup-lat-tice sup-lat-tices inf-lat-tice inf-lat-tices topo-logical mor-phism mor-phisms homo-mor-phism homo-mor-phisms mono-mor-phism mono-mor-phisms epi-mor-phism epi-mor-phisms theo-ry theo-ries mathe-ma-tics mathe-ma-tics mathema-ti-cal mathe-ma-ti-cian mathe-ma-ti-cians hyper-doc-trine mul-ti-pli-ca-tive}
+
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\phi}{\varphi}
+
+\mathchardef\mhyphen="2D
+
+\renewcommand{\land}{\mathrel{\wedge}}
+\renewcommand{\lor}{\mathrel{\vee}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\Srpnsk}{\mathbb{S}}
+\newcommand{\lowerReals}{\overrightarrow{\R}}
+\newcommand{\upperReals}{\overleftarrow{\R}}
+
+\newcommand{\id}{\mathrm{id}}
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Pos}{\mathbf{Pos}}
+\newcommand{\Sup}{\mathbf{Sup}}
+\newcommand{\Inf}{\mathbf{Inf}}
+\newcommand{\DLat}{\mathbf{DLat}}
+\newcommand{\Frm}{\mathbf{Frm}}
+\newcommand{\Loc}{\mathbf{Loc}}
+\newcommand{\Dcpo}{\mathbf{DCPO}}
+\newcommand{\PreFrm}{\mathbf{PreFrm}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand*{\SLat}[1]{{#1}\mhyphen\mathbf{SLat}}
+\newcommand{\Fin}{\mathbf{Fin}}
+
+\newcommand{\op}{{^\mathrm{\hspace{0.5pt}op}}}
+\newcommand{\comp}{{^\mathsf{c}}}
+\newcommand{\heyting}{\mathbin{\Rightarrow}}
+\newcommand{\cl}{c\ell}
+\newcommand{\interior}{\mathrm{int}}
+\newcommand*{\dirsup}[1][\hspace{0.75ex}]{\operatorname*{\bigvee{}^{\!\uparrow}_{\hspace{-0.2ex} #1}}}
+\newcommand*{\powerset}[1]{\Omega^{#1}}
+
+\DeclareMathOperator{\Hom}{Hom}
+\renewcommand{\O}{\mathcal{O}}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Pfin}{\mathcal{P}_\mathrm{fin}}
+\newcommand{\Sloc}{\mathcal{S}}
+\newcommand{\Idl}{\mathscr{I}}
+
+\newcommand{\llround}{\ensuremath{(\!(}}
+\newcommand{\rrround}{\ensuremath{)\!)}}
+
+\begin{document}
+
+\title{点式拓扑与构造性数学}
+\author{格雷厄姆·马努埃尔\thanks{斯泰伦博斯大学数学科学系，南非}}
+\date{}
+
+\maketitle
+
+\section*{摘要}
+构造性数学将抽象的存在性断言替换为显式构造，并允许更广泛地应用数学结果。不幸的是，分析和拓扑中的许多标准定理在其通常形式下失效。点式拓扑（pointfree topology）通过空间的开集格来研究空间，解决了这些困难，并使我们能够恢复构造性版本的经典结果以及新的推论。我们希望这些笔记能为该主题提供一个易于理解的介绍。
+
+\section{引言}
+
+构造性数学相对于经典数学有许多优势：模糊的存在性承诺被具体实例取代，定理可以被展开以获得算法。更好的是，构造性结果可以在任意拓扑斯中解释，从而一举多得地给出许多不同的结果。
+
+不幸的是，这也是有代价的。我们被告知必须放弃许多熟悉的结果：不仅是吉洪诺夫定理和哈恩-巴拿赫定理，还有介值定理、极值定理和代数基本定理。我们可以理解大卫·希尔伯特的断言，即要求数学家避免排中律类似于“禁止天文学家使用望远镜或禁止拳击手使用拳头”。然而，尽管你可能听说过，上述所有结果在构造性意义上仍然成立！它们只需要以适当的方式表述。
+
+代价仍然非零，因为大多数数学家缺乏对构造性技术的熟悉，并且需要一点时间来理解什么是允许的，什么是不允许的。尽管如此，障碍并非不可逾越。我希望这些笔记能提供一些帮助，以及一些进一步研究的动力。
+
+上述问题的解决方案在于拓扑学的重构。这也许是构造性数学中表面问题最严重的领域。的确，点集拓扑在构造性意义上非常糟糕，但如果我们改用拓扑的\emph{点式}方法，问题就会消失。点式拓扑通过开集格来研究空间，而不涉及预定义的底层点集，也可以从逻辑角度来理解。虽然这种代数/逻辑方法在经典数学中也有一些优势，但它在推广到构造性环境时真正展现出其优越性。
+
+但正如我们将看到的，点式拓扑不仅仅允许构造性拓扑学的发展；拓扑学视角也揭示了构造性数学中那些乍看起来与拓扑学无关的方面。从这个角度来看，甚至选择公理的一个版本也可以被理解为一个构造性定理。
+
+本章将温和地介绍构造性拓扑学的主要方面及其一些应用。
+
+\section{动机与基本概念}
+
+\subsection{拓扑学}
+
+为了重构拓扑学，首先值得理解拓扑学实际上在研究什么。让我们暂时忘记任何先入为主的观念，想象一个简单的情境。
+
+假设我们有一个想要测量的物理对象。例如，我们想确定一根钢棒的长度 $\ell$。在现实世界中，我们无法以无限精度测量钢棒的长度。也许我们使用一把尺子发现它的长度为 $\SI{10.1 \pm 0.3}{cm}$。如果我们想更精确，可以使用刻度更细的尺子，测得钢棒长度为 $\SI{10.0 \pm 0.1}{cm}$。我们可能怀疑钢棒恰好是 $\SI{10}{cm}$，但请注意，由于只能以有限精度测量，我们永远无法确定这是真的。
+
+另一方面，假设我们被告知钢棒严格小于 $\SI{10}{cm}$。这是我们可以通过任意（但不是无限）精确的物理测量来为自己验证的事情。如果 $\ell < \SI{10}{cm}$，则存在某个 $\epsilon > 0$ 使得 $\ell + \epsilon < \SI{10}{cm}$，因此如果我们的测量误差小于 $\epsilon$，我们就可以检查情况确实如此。我们事先不知道 $\epsilon$，但如果我们继续进行越来越精确的测量，在某个时刻我们将能够辨别。
+
+但请注意，如果 $\ell < \SI{10}{cm}$ 不成立，那么我们可能会继续更精细地测量，而永远无法确定我们被误导了（因为也许 $\ell = \SI{10}{cm}$ 恰好成立）。我们说命题 $\ell < \SI{10}{cm}$ 是\emph{可验证的}，但命题 $\ell \ge \SI{10}{cm}$ 则不是。
+
+有一个空间 $\R^+$ 包含钢棒所有可能的长度，可验证的性质恰好对应于 $\R^+$ 的开子集。我们现在将\emph{可验证性}作为开集的定义，即使在不那么熟悉的情境中也是如此。关于这种方法的进一步讨论，见 \citet*{vickers1989book} 第2章。
+
+这种方法的力量在于它立即引出了拓扑空间的定义。注意可验证性质满足以下条件：
+\begin{enumerate}
+  \item 总是真的性质是可验证的。
+  \item 如果 $U$ 和 $V$ 是可验证的性质，那么 $U \wedge V$ 也是可验证的。
+  \item 如果 $\mathcal{U}$ 是一组可验证的性质，那么 $\bigvee \mathcal{U}$ 是可验证的。
+\end{enumerate}
+第一个条件成立，因为如果性质总是真的，那么就无需检查。对于第二个，我们可以依次检查 $U$ 和 $V$ 来验证它们的合取。观察到没有明显的方法可以验证这些性质的\emph{无限}合取，因为这个过程将花费无限长的时间。另一方面，即使可验证性质的无限析取也是可验证的，因为如果 $\bigvee \mathcal{U}$ 成立，那么必有某个 $U \in \mathcal{U}$ 成立，然后这个 $U$ 就可以在有限时间内被验证。注意空析取 $\bot$ 是空洞地可验证的，因为我们只需要在命题为真时能够验证它。
+
+我们通过从一组可能满足某些性质的事物 $X$ 出发，并将 $X$ 上的可验证性质与满足它们的事物的子集等同起来，得到拓扑空间的定义。此外，如果 $f\colon X \to Y$ 是一个物理上可实现的功能，那么对于 $Y$ 的开集 $U$，我们可以通过检查 $f(x) \in U$ 来验证 $x \in f^{-1}(U)$。因此，$f^{-1}(U)$ 应该是 $X$ 的开集。这引出了连续映射的定义。
+
+\subsubsection{帧与几何逻辑}
+
+我们也可以不将可验证性质与点集等同，而是更抽象地处理它们。可验证命题的逻辑称为\emph{几何逻辑}。几何逻辑中的公式可以由“基本命题”通过有限合取或任意析取构建而成。没有蕴含联结词，因为蕴含通常不可验证。然而，我们可以通过\emph{相继式} $\phi \vdash \psi$ 来描述公式之间的顶层蕴含，其解释为只要 $\phi$ 成立，$\psi$ 就成立。
+
+一个\emph{几何理论}由一组基本命题（如上例中的 $\ell < \SI{10}{cm}$）和一组公理（如 $\ell < \SI{10}{cm} \vdash \ell < \SI{11}{cm}$）指定。从这些我们可以使用直观的逻辑规则推导出额外的相继式。（例如，如果对于所有 $\alpha \in I$ 我们有 $\phi_\alpha \vdash \psi$，那么我们可以推出 $\bigvee_{\alpha \in I} \phi_\alpha \vdash \psi$。更多细节见 \citet*{pittsLogic} 第4节，但忽略关于蕴含和否定的规则，并将有限析取改为无限析取。）
+
+正如经典命题逻辑可以用布尔代数进行代数研究一样，几何逻辑可以用帧来研究。
+\begin{definition}
+ 一个\emph{帧}是一个具有有限交\footnote{只要求零元交(也就是顶元素$1$)和二元交就足够了}（或下确界）和任意并\footnote{任何允许任意并的偏序集，通过标准论证也必然允许任意交，因此构成完备格。然而，无限交对于框架的结构而言仅仅是附带产生的。它们没有逻辑解释，也不会被框架同态所保持。}（或上确界）的偏序集，满足分配条件 $a \wedge \bigvee_{\alpha \in I} b_\alpha = \bigvee_{\alpha \in I} a \wedge b_\alpha$，
+ 其中 $\wedge$ 表示二元交，$\bigvee$ 表示任意并。
+\end{definition}
+帧的元素对应于（可证明等价的）几何公式的等价类。帧中的交和并对应于几何逻辑中的合取和析取，分配条件确保合取和析取如我们所期望的那样相互作用。相继式简单地用 ${\le}$ 关系解释。我们说帧是几何逻辑的\emph{林登鲍姆-塔斯基代数}。我们将在 \cref{sec:classifying_locales} 中进一步探讨这种关系。
+
+注意任何拓扑空间的开集格构成一个帧。事实上，$X$ 上的拓扑只不过是 $X$ 的幂集的一个\emph{子帧}（即，在有限交和任意并下封闭的子集）。点式拓扑是直接使用帧来研究拓扑学，而不涉及预定义的底层点集。
+
+然而，虽然我们不从预定义的点集开始，但仍然可以定义帧的点。从逻辑角度看，这些点对应于帧所表示的几何理论的\emph{模型}。这里，模型是对每个可验证性质（说明哪些开集“包含”该点）的一致真值指派。明确地说，我们有如下条件：
+\begin{itemize}
+ \item 顶元素 $1$ 必须在模型中成立。
+ \item 如果 $a$ 成立且 $a \le b$，那么 $b$ 也必须成立。
+ \item 如果 $a$ 和 $b$ 都在模型中成立，那么 $a \wedge b$ 也成立。
+ \item 如果 $\bigvee_{\alpha \in I} a_\alpha$ 成立，那么对某个 $\alpha \in I$，$a_\alpha$ 成立。
+\end{itemize}
+用序理论术语来说，这定义了一个所谓的\emph{完全素滤子}，但我们简称为\emph{点}。
+
+如果 $\O X$ 是拓扑空间 $X$ 的开集帧，那么 $X$ 的每个点都给出 $\O X$ 的一个点，但它们可能不是一一对应的。例如，如果 $X$ 包含两个恰好位于相同开集中的点，它们都将对应于 $\O X$ 的同一个点。然而，在大多数感兴趣的情况下，$\O X$ 的点确实可以用来完全恢复 $X$。如果是这种情况，我们说空间 $X$ 是\emph{ sober（空间）}。Sobriety 是一个相当弱的条件；经典地，每个豪斯多夫空间和每个有限 $T_0$ 空间都是 sober 的。
+
+帧可以理解为具有操作 $1$、$\wedge$ 和适当类别的各种元数的并操作。\emph{帧同态} 就是保持这些操作的函数。
+
+拓扑空间的连续映射通过取原像，在相反方向上诱导它们开集帧之间的帧同态。这引出了以下定义。
+\begin{definition}
+ 范畴 $\Loc$（\emph{ locale（局部）}）是范畴 $\Frm$（帧和帧同态）的对偶范畴。一个 locale 只是一个帧，但从拓扑而非代数的角度看待。
+ 
+ 为避免混淆，我们将在帧和 locale 之间做出清晰的区别：如果 $X$ 是一个 locale，我们写作 $\O X$ 表示其对应的“开集帧”；如果 $f\colon X \to Y$ 是一个 locale 态射，我们写作 $f^*\colon \O Y \to \O X$ 表示对应的帧同态。
+\end{definition}
+
+取开集给出从 $\Top$ 到 $\Loc$ 的函子。这有一个右伴随，它将 locale $X$ 发送到其点集，并赋予由形如 $O_a = \{P \mid a \in P\}$ 的开集构成的拓扑；并将 locale 态射 $f\colon X \to Y$ 发送到通过在 $f^*$ 下取原像作用于完全素滤子的映射。这是一个幂等伴随，它限制在 sober 拓扑空间和\emph{空间性的} locale 之间的等价。一个 locale 是空间性的，如果它的开集完全由它们所包含的点决定。
+
+并非所有 locale 都是空间性的。在经典数学中，非空间性的 locale 可能看起来相当不寻常，但在构造性意义上，不能被证明是空间性的 locale 无处不在。
+
+\subsection{构造性数学}
+
+上面介绍的几何逻辑对于推理拓扑空间或 locale 内的点的性质是有用的。相比之下，你所熟悉的经典逻辑适用范围更广，可以用来推理整个经典数学（这本身涉及处理许多拓扑空间）。在做构造性数学时，\emph{直觉主义逻辑} 取代了经典逻辑的角色。
+
+正如我们在上面讨论拓扑学时所做的，在考察直觉主义逻辑之前，让我们退后一步，思考逻辑是关于什么的。这对于那些只习惯于经典数学的人来说可能很有帮助，因为他们很难理解削弱一些他们认为显然成立的假设意味着什么。构造性数学削弱的假设是\emph{排中律}：$\phi \lor \neg \phi$，这在大多数数学家的思维方式中根深蒂固，以至于他们很难意识到自己何时在使用它。
+
+理解经典逻辑的一种方式是将其视为描述柏拉图式真理的逻辑。如果数学对象真实存在，那么它们怎么可能没有确定的性质呢？当然，一个命题要么对这样一个对象成立，要么不成立（尽管我们能否证明是哪一种情况又是另一回事）。这本身没问题，但它并不是我们可能想用逻辑来做的唯一事情。
+
+非经典逻辑可以被理解为描述不同的东西。我们已经看到了一个例子：几何逻辑描述\emph{可验证的真理}。还有用于知识、可能性、模糊概念和资源的非经典逻辑（更多细节见 \cite{bell2001logical} 或 \cite{gabbay2016elementary} 第2章）。
+
+构造性数学使用\emph{直觉主义逻辑}，它通常被理解为描述\emph{我们已经知道为真}的事物。从这个角度来看，$\phi \lor \neg \phi$ 意味着要么我们知道 $\phi$ 成立，要么我们知道假设 $\phi$ 会导致矛盾（因为 $\neg \phi$ 意味着 $\phi \heyting \bot$）。现在不难理解为什么接受这总是成立是不合理的。请注意，构造性数学家\emph{并不}断言排中律是假的，因为那将意味着如果我们曾经发现 $\phi$ 是真的或 $\phi$ 是假的，我们就会得到一个矛盾。关于构造性数学的更多细节见 \citet*{bauer2013intuitionistic,bauer2017stages} 和 \citet*{vanDalen2001intuitionistic}。
+
+我们注意到非矛盾律 $\neg (\phi \wedge \neg \phi)$ 在构造性意义上仍然有效，因为它只是说从 $\phi$ 和 $\phi \heyting \bot$ 我们可以推出 $\bot$。从经典角度来看，人们可能会觉得这等同于排中律，但要推导出这种等价性需要使用排中律本身或其他等价公理。
+
+一个等价于排中律的逻辑公理是双重否定消去：$\neg\neg \phi \implies \phi$。这意味着一旦在构造性数学中引入了否定，就很难消除它们，因此尽可能用\emph{肯定公式}来定义基本概念非常重要。
+
+例如，要求一个集合 $S$ 非空（$S \ne \emptyset$）在构造性意义上是一个相当弱的条件，通常不是非常有用。我们通常转而要求该集合是\emph{有居的（inhabited）}——即 $\exists x \in S$。这样我们就可以使用元素 $x$ 来更容易地证明进一步的结果。（另一方面，如果一个集合不是有居的，那么它就是空的。）
+
+人们常说构造性数学不允许反证法，但这种说法应该仔细解释。当然，我们可以通过假设 $\phi$ 并推出矛盾来证明 $\neg\phi$，因为这是 $\neg\phi$ 的定义。另一方面，假设 $\neg \phi$ 并推出矛盾只能证明 $\neg\neg \phi$，这通常不足以推出 $\phi$。
+
+\emph{选择公理} 是另一个著名的非构造性公理，因为它声称选择函数存在，却没有给出任何如何实际构造的指示。可以证明选择公理蕴含排中律（例如，见 \cite[定理1.3]{bauer2017stages}），尽管它要强得多。另一方面，可数选择和依赖选择可以在不迫使排中律成立的情况下被假设，但我们也不认为它们完全是构造性的。一个版本的\emph{有限}选择可以通过归纳构造性地证明。
+
+\subsubsection{构造性逻辑的一些模型}
+
+理解直觉主义逻辑的另一个好方法是通过它的\emph{模型}。这可以形式化为在不同拓扑斯中解释逻辑，但我们可以简单地将它们理解为不同的逻辑宇宙，在其中进行数学。为了理解直觉主义逻辑中的一个陈述，考虑它在一个或多个不同模型中可能意味着什么通常是有帮助的。
+
+一个相当直观的模型对应于图灵机的可计算性。这与布劳威尔-海廷-柯尔莫哥洛夫解释有关，该解释断言一个逻辑公式为真当且仅当它有一个\emph{实现者（realiser）}，可以根据其句法形式递归定义。例如，析取的实现者只是选择一个析取项以及该析取项的实现者。蕴含 $\phi \implies \psi$ 的实现者是一个将 $\phi$ 的实现者转换为 $\psi$ 的实现者的过程。（见 \citet*{bauer2013intuitionistic} 了解更多细节。）这里我们把这些实现者视为由图灵机给出。如果 $\phi(n)$ 表示第 $n$ 个图灵机停机，那么公式 $\forall n \in \N.\ \phi(n) \vee \neg\phi(n)$ 将被解释为停机问题是可判定的，因此在这个模型中它是假的。\footnote{注意对于任何\emph{给定的}命题 $\psi$，我们仍然有 $\neg\neg(\psi \vee \neg \psi)$，正如我们上面论证的。是涉及许多不同命题的全称量化公式为假。}
+
+由于直觉主义逻辑比经典逻辑更一般，我们对经典逻辑的通常理解也给出了直觉主义逻辑的一个模型。记住构造性定理不能与经典结果矛盾是有帮助的。另一方面，这也说明了一个模型不一定足以完全理解。
+
+我们的最后一类模型来自拓扑学，对应于\emph{局部真}的概念，其中命题的真值允许在某个空间上逐点变化。在这个模型中，真值对应于某个固定 locale $X$ 中的开集。命题 $\top$ 表示\emph{处处}为真，命题 $\bot$ 表示\emph{无处}为真，合取和析取对应于交和并。
+
+蕴含更微妙。由于帧 $\O X$ 上的操作 $a \wedge (-)$ 保持并，它有一个右伴随 $a \heyting (-)$，使 $\O X$ 成为海廷代数。我们使用这个海廷蕴含来解释逻辑蕴含。如果 $X$ 是空间性的，那么 $U \heyting V$ 由集合 $\{x \in X \mid x \in U \implies x \in V\}$ 的\emph{内部}给出，这是我们在仍然给出开集的情况下，对朴素期望的最接近近似。注意 $U \lor \neg U$ 仅在 $U$ 有\emph{补}时才等于 $\top$ ——即 $U$ 是闭开的。因此，排中律在这种模型中很少成立。
+
+\begin{remark}
+ 直觉主义逻辑用于描述局部真与几何逻辑之间有一些明确的相似之处。然而，它们并不相同。最明显的是，直觉主义逻辑涉及蕴含联结词，而几何逻辑没有。这与帧中的海廷蕴含不被帧同态保持有关。我们将看到，拓扑学确实有自己的方式来处理否定。在那里，开集的补不是另一个开集，而是某种新东西：一个\emph{闭集}（对应于\emph{可反驳的}性质）。高阶直觉主义逻辑也允许在任何集合上进行存在和全称量化，而几何逻辑中量词的地位更为微妙。总之，直觉主义逻辑具有更大的表达能力，但代价是与拓扑概念的关联较弱。
+\end{remark}
+
+\subsubsection{真值}
+
+经典地，恰好有两个真值：$\top$（真）和 $\bot$（假）。构造性地，情况更为微妙。我们写 $\Omega$ 表示真值的集合。当然，我们仍然有 $\bot,\top \in \Omega$。如果 $\phi$ 是一个没有自由变量的命题，我们写 $\llbracket \phi \rrbracket$ 表示 $\phi$ 的真值。那么 $\Omega$ 按 $\llbracket \phi \rrbracket \le \llbracket \psi \rrbracket$ 当且仅当 $\phi \implies \psi$ 来排序，逻辑联结词赋予它海廷代数的结构。特别地，二元交由逻辑合取给出，二元并由逻辑析取给出。
+
+注意由于 $\phi \iff (\phi \iff \top)$，对任意 $p \in \Omega$，我们有 $p = \llbracket p = \top \rrbracket$。所以真值完全由“它们是否等于 $\top$”决定。这可以用来表明 $\Omega$ 在某种意义上仍然没有多于两个元素。
+
+\begin{lemma}
+ 对 $p \in \Omega$，如果 $p \ne \top$，则 $p = \bot$。
+\end{lemma}
+\begin{proof}
+ 假设 $\llbracket\phi\rrbracket \ne \top$。这意味着 $\neg(\llbracket\phi\rrbracket = \top)$。因此 $\neg \phi$ 成立，所以 $\llbracket \phi\rrbracket \le \bot$。因此 $\llbracket \phi\rrbracket = \bot$。
+\end{proof}
+
+另一方面，如果 $p \ne \bot$，我们只能证明 $\neg\neg (p = \top)$。我们不能证明 $\Omega$ 只包含 $\top$ 和 $\bot$。
+\begin{lemma}
+ 等式 $\Omega = \{\bot, \top\}$ 等价于排中律。
+\end{lemma}
+\begin{proof}
+ 只需注意 $\llbracket \phi\rrbracket \in \{\bot, \top\} \iff \neg\phi \vee \phi$。
+\end{proof}
+\begin{remark}
+ 证明一个陈述蕴含某个非构造性原理被称为\emph{布劳威尔反例}。虽然假设这样的陈述成立可能不会导致矛盾，但它不可能有构造性证明，并且将在该非构造性原理不成立的任何数学模型中失效。
+\end{remark}
+
+一个命题 $\phi$ 如果 $\phi \vee \neg\phi$ 为真，则称其为\emph{可判定的}。构造性地，集合 $2 = \{\bot, \top\}$ 仍有一些用途，它是可判定真值的集合。
+
+$\Omega$ 的定义性质是它对子集进行分类。如果 $X$ 是一个集合，$\chi\colon X \to \Omega$，那么 $\{x \in X \mid \chi(x) = \top\}$ 定义了 $X$ 的一个子集。反过来，如果 $S \subseteq X$，那么我们可以定义特征映射 $\chi_S\colon X \to \Omega$ 为 $x \mapsto \llbracket x \in S\rrbracket$。这些对应关系是互逆的，因此 $\Omega^X$ 可以与 $X$ 的\emph{幂集}等同起来。
+
+\begin{remark}
+ 特别地，注意进入 $\Omega$ 的函数完全由它们发送到 $\top$ 的元素决定。此外，由于上述对应关系是单调的，对于两个这样的映射 $f \le g$ 当且仅当 $f(x) = \top \implies g(x) = \top$。
+\end{remark}
+
+另一方面，指数 $2^X$ 只包含 $X$ 的\emph{可判定子集}。
+\begin{definition}
+ 子集 $S \subseteq X$ 被称为\emph{可判定的}，如果 $\forall x \in X.\ x \in S \vee x \notin S$。
+\end{definition}
+可判定子集类似于拓扑中的闭开子集或帧中的补元。事实上，它们正是 $\Omega^X$ 中的补元，其补集为 $\{x \in X \mid x \notin S\}$。
+
+\begin{definition}
+ 当集合 $X$ 上的相等关系是 $X \times X$ 的可判定子集时，我们说 $X$ 具有\emph{可判定相等}。
+\end{definition}
+自然数 $\N$ 和有理数 $\Q$ 都具有可判定相等，但除非排中律成立，否则 $\Omega$ 并非如此。
+
+格 $\Omega$ 在点式拓扑中也扮演着重要角色。
+\begin{lemma}
+ 格 $\Omega$ 是一个帧，任意并由 $\bigvee S = \llbracket \top \in S\rrbracket$ 给出。此外，它是\emph{初始}帧：唯一的帧映射 ${!}^*\colon \Omega \to \O X$ 将 $p \in \Omega$ 发送到 $\bigvee\{1 \mid p = \top\}$。
+\end{lemma}
+\begin{proof}
+ 我们已知 $\Omega$ 是一个海廷代数。所以 $a \wedge (-)$ 有右伴随，因此保持现有的上确界。因此，要证明 $\Omega$ 是一个帧，只需证明它允许任意并。我们现在证明 $S \subseteq \Omega$ 的并由 $\llbracket \top \in S\rrbracket$ 给出。
+
+ 要看到这是 $S$ 的上界，取 $s \in S$ 并证明 $s \le \llbracket \top \in S\rrbracket$。如果 $s = \top$，则 $\top = s \in S$，所以 $s = \top \implies \top \in S$，所需不等式成立。
+
+ 要看到 $\llbracket \top \in S\rrbracket$ 是\emph{最小}上界，我们必须证明对任何上界 $u \in \Omega$，我们有 $\top \in S \implies u = \top$。假设 $u$ 是 $S$ 的上界且 $\top \in S$。那么特别地，$\top \le u$，因此 $u = \top$，如所要求。
+
+ 现在我们证明 $\Omega$ 是初始帧。设 $\O X$ 是一个帧。任何从 $\Omega$ 到 $\O X$ 的帧映射必须将 $\top$ 发送到 $1$ 并保持并。但现在对任意 $p \in \Omega$，我们有 $p = \llbracket p = \top\rrbracket = \bigvee\{ \top \mid p = \top\}$\footnote{集合 $\{\top \mid p = \top\}$ 从经典角度看可能有点奇怪。它是 $\{\top\}$ 的子集，对应于常值映射，将 $\top$ 发送到 $\Omega$ 中的元素 $\llbracket p = \top \rrbracket$。经典地，我们很少考虑由没有自由变量的命题定义的子集，因为任何这样的子集要么是整个集合，要么是空的。}，因此唯一可能的映射是 ${!}^*\colon p \mapsto \bigvee \{ 1 \mid p = \top \}$。最后，不难验证这确实是一个帧同态。
+\end{proof}
+
+\begin{remark}
+ 有趣的是，集合 $2 = \{0,1\}$ 在构造性意义上不能被证明是一个帧。可判定子集的并总是存在，但任意子集的并可能不存在。事实上，如果 2 是完备的，那么 $\bigvee\{1\mid \phi\} = 0 \iff {\bigvee\{1\mid \phi\} \le 0} \iff (\phi \implies 1 \le 0) \iff \neg \phi$。但 2 具有可判定相等，因此要么 $\bigvee\{1\mid \phi\} = 0$，要么 $\bigvee\{1\mid \phi\} \ne 0$。因此，我们推出 $\neg\phi \vee \neg\neg\phi$。这个逻辑原理弱于排中律，但它仍然是非构造性的。
+\end{remark}
+
+回想一下，帧 $\O X$ 的\emph{点}由将其元素一致地指派给真值给出。我们很快看到这些正是从 $\O X$ 到 $\Omega$ 的帧同态。由于 $\Omega$ 是初始帧，它对应于\emph{终端 locale} $1$，因此 locale $X$ 的点就是从 $1$ 到 $X$ 的态射。因此，我们的定义与范畴论中点的通常定义一致。
+
+注意 $1$ 由于是终端的而具有唯一的点，$\Omega$ 同构于 $1 = \{*\}$ 的幂集，因此同构于唯一单点拓扑空间的开集帧。所以我们可以将空间性 locale $1$ 与 sober 空间 $1$ 等同。更一般地，我们可以证明 locale 忠实地表示集合（视为离散空间）。这种\emph{离散 locale} 的开集帧由幂集格给出。
+
+\subsubsection{为什么采用构造性方法？}\label{sec:why_work_constructively}
+
+构造性证明通常比经典证明需要更多注意，因此很自然要问为什么值得这样做。可能最有说服力的论据是构造性证明的适用范围更广：它们在任何（具有自然数对象的）拓扑斯中都成立。在这些模型中用外部概念解释结果，会根据我们使用的拓扑斯产生新的不同结果。
+
+我们强调，做构造性数学并不需要深刻理解拓扑斯理论，正如做经典数学不需要深入了解集合论一样。当涉及到在特定拓扑斯中解释结果时，需要一些关于该拓扑斯和范畴逻辑的基本知识，不过即使如此，如果知道如何解释基本结构，通常也能填补细节。这就是我们在这些笔记中采取的方法。更多信息见 \citet*[Part D]{elephant2}。
+
+让我们考虑一个例子，说明在拓扑斯中解释结果如何有用。考虑 locale $B$ 上的层拓扑斯 $\Sh(B)$。这个拓扑斯的内部逻辑对应于 $B$ 上的“局部真”。可以证明，$\Sh(B)$ 内部的 locale 外部对应于进入 $B$ 的 locale 态射（见 \citet*[Section C1.6]{elephant2}）。因此，如果我们在这个拓扑斯中解释关于 locale 的构造性定理，我们得到关于进入 $B$ 的 locale 态射的类似结果。经典地，有整个\emph{纤维拓扑学}领域研究这种情况（对于拓扑空间），但通过构造性工作，我们可以自动推导出许多这些结果。我们将在 \cref{sec:fibrewise_application} 中看到一个更具体的例子。
+
+当然，在范畴 $\Set$（在经典元理论中）解释结果只是恢复经典结果。一些其他重要例子如 \cref{tab:interpretations} 所示。如果我们主要感兴趣在特定类别的拓扑斯中解释结果，我们可能能够利用某些经典原理，但对于最一般的结果，我们不应假设其中任何一个。
+
+\begin{table}[H]
+\begin{tabular}{>{\raggedright\arraybackslash}m{2.25cm}>{\raggedright\arraybackslash}m{5.75cm}>{\raggedright\arraybackslash}m{5.5cm}}
+  \toprule
+  \textbf{拓扑斯} & \textbf{解释} & \textbf{允许的经典公理} \\
+  \midrule
+  $\Set$ & 经典结果 & 选择公理 \\
+  \rowcolor{gray!20}
+  $G\textsf{-}\Set$ & $G$-等变拓扑 & 排中律 \\
+  $\mathrm{Eff}$ & 可计算分析 & 依赖选择 \\
+  \rowcolor{gray!20}
+  $\Sh(B)$ & 在 $B$ 上的纤维拓扑 & --- \\
+  \bottomrule
+\end{tabular}
+\caption{在不同拓扑斯中解释构造性拓扑学，可以免费获得许多子领域的结果。这里 $B$ 是一个 locale（或 sober 空间），$G$ 是任何 \'etale-完备的局部群（如离散或射有限群，见 \cite{moerdijk1988classifying}）。} \label{tab:interpretations}
+\end{table}
+
+\section{帧表示与代数技术}
+
+点式拓扑的一个便利之处在于帧只是一种代数结构。有一个微妙之处在于它们有适当类别的操作，但我们仍然可以证明从 $\Frm$ 到 $\Set$ 的遗忘函子有左伴随，并且 $\Frm$ 有余等化子。\footnote{我们注意到左伴随的存在足以推出任何方程呈现的范畴在 $\Set$ 上是单调的。然而，构造性地，这本身不足以推出完备性。尽管如此，只要我们有多余的等化子，完备性确实成立。例如，见 \citet*[Proposition 5.6.11]{riehl2017category}。}因此，大多数来自泛代数的基本思想仍然适用。特别地，$\Frm$ 是完备的和余完备的，我们可以像通常那样讨论子帧和商帧。
+
+一个特别重要的结果是我们可以用生成元和关系来呈现帧。一个\emph{表示}具有形式 $\langle G \mid R\rangle$，其中 $G$ 是一组生成元，$R$ 是一组相等关系（称为关系），它们是生成元的形式组合之间的等式。\footnote{我们也会发现使用\emph{不等式}作为关系很方便，但由于 $a \le b \iff a \wedge b = a$（或者 $a \le b \iff a \vee b = b$），这些可以替换为等价等式。}形式地，$R$ 可以定义为 $F G \times F G$ 的子集，其中 $F G$ 是 $G$ 上的自由帧。由表示定义的帧可以构造为 $F G$ 除以由 $R$ 生成的同余的商。
+从 $G$ 到 $\langle G \mid R \rangle$ 将生成元发送到它们在 $F G$ 商中的像的函数满足以下泛性质：从 $G$ 到帧 $L$ 的任何函数 $f$，如果生成元的像在 $f$ 下满足 $R$ 中的关系，则诱导唯一的帧同态 $\overline{f}\colon \langle G \mid R\rangle \to L$，使得以下图表交换。
+\begin{center}
+ \begin{tikzpicture}[node distance=2.45cm, auto]
+  \node (FG) {$\langle G \mid R \rangle$};
+  \node (G) [below of=FG] {$G$};
+  \node (Y) [right of=G] {$L$};
+  \draw[->] (G) to node {} (FG);
+  \draw[->, dashed] (FG) to node {$\overline{f}$} (Y);
+  \draw[->] (G) to node [swap] {$f$} (Y);
+ \end{tikzpicture}
+\end{center}
+
+我们将看到这提供了一种非常方便的方式来构造空间，这在点集拓扑中是完全不可用的。
+
+\subsection{分类 locale}\label{sec:classifying_locales}
+
+表示可以被理解为描述（命题）几何理论。生成元对应于基本命题，关系对应于公理。相继式 $\phi \vdash \psi$ 对应于关系 $\phi \le \psi$（或作为等式 $\phi \wedge \psi = \psi$）。我们称对应于该表示的 locale 为几何理论的\emph{分类 locale}。
+
+如前所述，locale 的点对应于几何理论的模型。表示的泛性质对应于这样一个事实：我们只需检查公理即可证明某物是一个模型。$\langle G \mid R\rangle$ 的一个点只是一个从 $\langle G \mid R\rangle$ 到 $\Omega$ 的帧同态，这对应于尊重关系的生成元到真值的指派。
+
+作为一个非常简单的例子，一个生成元上的自由帧的点对应于 $\Omega$ 的元素。结果证明这个帧是空间性的，$\Omega$ 上的拓扑由单个开集 $\{\top\}$ 生成。这个空间（以及对应的 locale）被称为\emph{谢尔宾斯基空间}。
+
+我们通常将几何理论概念化为描述它们假设的模型——即 locale 的点。尽管事实上我们没有通常意义上的几何逻辑的完备性定理，因此非平凡理论甚至可能根本没有模型。\footnote{如果我们不仅看 $\Set$ 中的模型，而且看所有格罗滕迪克拓扑斯中的模型，完备性定理就恢复了。事实上，理解 locale 的一种方式是将从每个格罗滕迪克拓扑斯的角度来看点是什么进行简洁编码。}此外，理论本身不仅描述了 locale 的点，还描述了“拓扑”。
+
+看一个例子将有所帮助。我们将描述一个给出实数 locale 的理论。回想一下实数可以使用戴德金分割构造，因此让我们考虑有理数上的戴德金分割理论。这样的\emph{戴德金分割}是 $\Q$ 的子集对 $(L,U)$，满足若干条件。直觉是，对于某个实数 $\rho$，我们期望 $L = \{q \in \Q \mid q < \rho\}$ 且 $U = \{q \in \Q \mid q > \rho\}$。具体条件如下：
+\begin{enumerate}[1)]
+ \item $L$ 是向下封闭的：如果 $q \in L$ 且 $p \le q$，则 $p \in L$
+ \item $L$ 是\emph{圆形的}：如果 $p \in L$，则存在 $q > p$ 使得 $q \in L$
+ \item $L$ 是有居的：存在 $q \in L$（以排除 $\rho = -\infty$）
+ \item $U$ 是向上封闭的：如果 $p \in U$ 且 $p \le q$，则 $q \in U$
+ \item $U$ 是圆形的：如果 $q \in U$，则存在 $p < q$ 使得 $p \in U$
+ \item $U$ 是有居的：存在 $q \in U$（以排除 $\rho = \infty$）
+ \item $L$ 和 $U$ 不相交：如果 $p \in L$ 且 $q \in U$，则 $p < q$
+ \item 对 $(L,U)$ 是\emph{有位置的}：如果 $p < q$，则要么 $p \in L$，要么 $q \in U$
+\end{enumerate}
+这些可以表述为一个几何理论。我们对每个 $q \in \Q$ 定义一个基本命题 $\ell_q$，解释为“$q \in L$”，以及一个基本命题 $u_q$，解释为“$q \in U$”。
+用这些术语，条件变成以下公理：
+\begin{displaymath}
+\begin{array}{l@{\qquad\quad}r@{\hspace{1.5ex}}c@{\hspace{1.5ex}}l@{\quad}@{}l@{\qquad\quad}r@{}}
+ (1) & \ell_q &\vdash& \ell_p & \text{ 对 $p \le q$} & \text{（$L$ 向下封闭）} \\
+ (2) & \ell_p &\vdash& \bigvee_{q > p} \ell_q & \text{ 对 $p \in \Q$} & \text{（$L$ 圆形）} \\
+ (3) & \top &\vdash& \bigvee_{q \in \Q} \ell_q && \text{（$L$ 有居）} \\
+ (4) & u_p &\vdash& u_q & \text{ 对 $p \le q$} & \text{（$U$ 向上封闭）} \\
+ (5) & u_q &\vdash& \bigvee_{p < q} u_p & \text{ 对 $q \in \Q$} & \text{（$U$ 圆形）} \\
+ (6) & \top &\vdash& \bigvee_{q \in \Q} u_q && \text{（$U$ 有居）} \\
+ (7) & \ell_p \land u_q &\vdash& p < q & \text{ 对 $p,q \in \Q$} & \text{（$L$ 和 $U$ 不相交）} \\
+ (8) & \top &\vdash& \ell_p \lor u_q & \text{ 对 $p < q$} & \text{（有位置性）}
+\end{array}
+\end{displaymath}
+注意这个理论的模型正是 $\Q$ 的戴德金分割（如果对每个模型，我们取 $L$ 为使 $\ell_q$ 成立的 $q \in \Q$ 的集合，$U$ 为使 $u_q$ 成立的 $q \in \Q$ 的集合）。
+
+然后这个几何理论的（描述）可以如上翻译为帧表示。基本命题 $\ell_q$ 和 $u_q$ 成为生成元，公理成为关系。例如，$\top \vdash \bigvee_{q \in \Q} \ell_q$ 给出关系 $1 \le \bigvee_{q \in \Q} \ell_q$。公理模式 (7) 值得特别提及；它涉及元理论真值 $p < q$，可以通过将其解释为析取 $\bigvee\{\top \mid p < q\}$ 的简写在几何逻辑中理解。这样我们看到对应的关系是 $\ell_p \land u_q \le {\bigvee\{1 \mid p < q\}}$。注意在结果帧中，$p < q$ 成为开集 ${!}^*(\llbracket p < q \rrbracket)$，其中 ${!}^*$ 是从 $\Omega$ 出发的唯一帧映射。
+
+这些关系可以稍微简化。例如，(1) 和 (2) 一起等价于等式 $\ell_p = \bigvee_{q > p} \ell_q$。此外，由于有理数的不等式是可判定的，我们可以等价地将 (7) 的关系表达为对于 $p \ge q$，$\ell_p \land u_q = 0$（而在 $p < q$ 的情况下条件平凡）。我们得出以下命题。
+\begin{proposition}
+ 戴德金分割理论的分类 locale 具有底层帧
+ \begin{align*}
+  \O \R = \langle \ell_q, u_q,\ q \in \Q \mid {} & \ell_p = \bigvee_{q > p} \ell_q,\ u_q = \bigvee_{p < q} u_p, \\
+                                                 & \bigvee_{q \in \Q} \ell_q = 1,\ \bigvee_{q \in \Q} u_q = 1, \\
+                                                 & \ell_p \wedge u_q = 0\, \text{ 对 $p \ge q$},\\
+                                                 & \ell_p \vee u_q = 1\, \text{ 对 $p < q$} \rangle.
+ \end{align*}
+\end{proposition}
+这被称为\emph{实数 locale}。元素 $\ell_q$ 和 $u_p$ 可以解释为子基本开集 $(q, \infty)$ 和 $(-\infty, p)$。locale 的点根据构造是实数：如果 $p\colon 1 \to \R$ 是一个 locale 映射，那么 $L = \{q \in \Q \mid p^*(\ell_q) = \top\}$ 和 $U = \{q \in \Q \mid p^*(u_q) = \top\}$ 定义一个戴德金分割。在这个点集上诱导的拓扑是通常的拓扑。
+然而，实数 locale 在构造性意义上不一定是空间性的！\footnote{构造性数学中 $\R$ 非空间性的一个例子是来自可计算性理论的有效拓扑斯 $\mathrm{Eff}$。见 \cref{rem:spatial_interval_noncompact} 和 \citet*{bauer2006konig}。}这样一个重要的 locale 非空间性，是点式方法在构造性数学中如此重要的一个主要原因。
+
+注意通过将戴德金分割描述为一个几何理论并找到分类 locale，我们不仅得到了正确的点集；我们还“免费”得到了正确的拓扑！此外，即使它不一定由它的（全局）点决定，我们也得到了完整的 locale。
+
+我们以几个额外的例子结束这一小节。
+\begin{example}[康托尔空间]\label{ex:cantor_space}
+康托尔空间是二元序列的 locale。我们可以验证任何给定索引处的位是 0 还是 1，分别为生成元 $z_n$ 和 $u_n$。
+这两种选择恰好有一种成立，因此我们有表示 \[\O(2^\N) \cong \langle z_n, u_n,\ n \in \N \mid z_n \wedge u_n = 0, z_n \vee u_n = 1\rangle.\]
+如预期，这个 locale 的点对应于 $\N$ 的可判定子集。
+\end{example}
+
+\begin{example}[斯通谱]\label{ex:stone_spectrum}
+设 $L$ 是一个有界分配格。$L$ 的斯通谱是 $L$ 的\emph{素滤子}的空间。
+一个素滤子是子集 $F \subseteq L$，使得
+\begin{itemize}
+ \item 如果 $a \in F$ 且 $a \le b$，则 $b \in F$，
+ \item $1 \in F$，
+ \item 如果 $a \in F$ 且 $b \in F$，则 $a \wedge b \in F$，
+ \item $0 \notin F$，
+ \item 如果 $a \vee b \in F$，则 $a \in F$ 或 $b \in F$。
+\end{itemize}
+写作 $a^f$ 表示一个基本命题，意为 $a \in F$，这可以表达为一个几何理论。
+结果帧表示是
+\[\langle a^f,\ a \in L \mid 1^f = 1, (a \wedge b)^f = a^f \wedge b^f, 0^f = 0, (a \vee b)^f = a^f \vee b^f\rangle.\]
+交换环的扎里斯基谱可以类似地定义。
+在经典数学中，所有斯通或扎里斯基谱的空间性等价于布尔素理想定理（选择公理的一个推论），但我们总是可以定义适当的 locale。采用点式方法，斯通对偶在构造性意义上有效。
+\end{example}
+\begin{remark}
+ 与上述例子类似，如果 $L$ 是一个帧，那么我们可以将 $L$ 恢复为 $L$ 的完全素理想理论的分类 locale 的（开集帧）。
+\end{remark}
+
+\begin{example}[从 $\N$ 到 $X$ 的满射]
+固定一个有居集合 $X$，考虑以下几何理论。对于每个 $n \in \N$ 和 $x \in X$，有一个基本命题记为 $[f(n) = x]$。公理是：
+\begin{itemize}
+ \item $[f(n) = x] \wedge [f(n) = y] \vdash x = y$，对 $n \in \N$ 和 $x,y \in X$，
+ \item $\top \vdash \bigvee_{x \in X} [f(n) = x]$，对 $n \in \N$，
+ \item $\top \vdash \bigvee_{n \in \N} [f(n) = x]$，对 $x \in X$。
+ \end{itemize}
+这种理论的模型由满射函数 $f\colon \N \twoheadrightarrow X$ 给出，其中命题 $[f(n) = x]$ 解释为 $f(n) = x$。
+第一个公理模式确保关系是函数的，第二个确保它是全的，第三个施加满射性。
+
+这个 locale 可以被证明是非平凡的（见 \citet*[Example C1.2.8]{elephant2}）。
+然而，如果我们取 $X = \Omega^\N$，那么由康托尔定理，没有从 $\N$ 到 $X$ 的满射，因此这个 locale 根本没有点！
+这个 locale 的非平凡性与在力迫扩张后可能出现这样的满射这一事实有关。
+这个例子可以说相当病态，但类似的 locale 在拓扑斯理论中已有应用（见 \citet*{galoisTheoryGrothendieck}）。一个没有模型的直观理论公理化导致了一个非平凡 locale 的完整刻画，这是很了不起的。
+\end{example}
+
+\subsection{自由帧}\label{sec:free_frames}
+
+为了证明帧是代数的，特别是为了能够用生成元和关系来呈现它们，我们必须证明自由帧的存在。这意味着构造遗忘函子 $U\colon \Frm \to \Set$ 的左伴随。
+
+分两步进行将有所帮助。遗忘函子 $U$ 通过 $\wedge$-半格范畴 $\SLat{\wedge}$ 分解。
+\begin{definition}
+ 回想一下，\emph{半格} 只是一个交换幂等幺半群。这样的结构通过 $a \le b \iff ab = b$ 诱导一个自然序结构，并且相对于这个序，$ab$ 给出 $\{a,b\}$ 的最大下界。为了强调这个观点，我们将 $ab$ 写作 $a \wedge b$，并称该结构为 $\wedge$-半格。我们也可以反过来定义序，在这种情况下我们将 $ab$ 写作 $a \vee b$，并称其为 $\vee$-半格。
+\end{definition}
+
+任何帧都可以通过简单地忘记并操作来视为一个 $\wedge$-半格。由于取伴随保持复合，从 $\Frm$ 到 $\Set$ 的遗忘函子的伴随可以构造为遗忘函子的伴随 $\D\colon \SLat{\wedge} \to \Frm$ 和自由半格函子的复合，后者可以像任何其他有限代数一样构造。因此，只需构造 $\wedge$-半格上的自由帧。
+
+\subsubsection{下集帧}
+
+我们需要向 $\wedge$-半格 $M$ 自由地添加并。$M$ 的元素的形式并由某个子集 $S \subseteq M$ 指定。由幂等性，这种形式并的并又是这些形式并之一，我们不需要迭代这个过程。但 $M$ 的不同子集并不总是给出不同的形式并。例如，如果 $a \le b$，那么 $\bigvee\{a,b\}$ 应该与 $\bigvee\{b\} = b$ 相同。
+
+\begin{definition}
+ 偏序集 $P$ 的子集 $S$ 称为\emph{下集}，如果它是向下封闭的。如果 $a \in P$，我们写 ${\downarrow} a$ 表示由 $a$ 生成的主下集，即 $\{b \in P \mid b \le a\}$。
+\end{definition}
+我们期望子集 $S$ 的并应该完全由 $S$ 生成的下集指定。结果证明没有额外条件，我们有以下结果。
+
+\begin{proposition}
+ $\wedge$-半格 $M$ 上的自由帧由 $M$ 的下集帧 $\D M$（按子集包含排序）给出。
+\end{proposition}
+\begin{proof}
+ 我们首先注意到 $\D M$ 确实是一个帧，因为它是 $M$ 的幂集的子帧。
+ 要证明它是 $M$ 上的自由帧，我们必须证明存在 $\wedge$-半格同态 $\eta_M \colon M \to \D M$，使得对于从 $M$ 到帧 $L$ 的任何 $\wedge$-半格同态 $f$，存在唯一的帧同态 $f^\flat\colon \D M \to L$，使得以下图表交换。
+ \begin{center}
+   \begin{tikzpicture}[node distance=2.5cm, auto]
+    \node (FM) {$\D M$};
+    \node (M) [below of=FM] {$M$};
+    \node (L) [right of=M] {$L$};
+    \draw[->] (M) to node {$\eta_M$} (FM);
+    \draw[->, dashed] (FM) to node {$f^\flat$} (L);
+    \draw[->] (M) to node [swap] {$f$} (L);
+   \end{tikzpicture}
+ \end{center}
+ 映射 $\eta_M$ 将 $m$ 发送到 ${\downarrow} m$，这很快可以看出保持有限交。
+ 任何如上所述的映射 $f^\flat$ 必须将 ${\downarrow} m$ 发送到 $f(m)$，因此由并保持，我们有 \[f(D) = f^\flat(\bigcup_{d \in D} {\downarrow} d) = \bigvee_{d \in D} f(d).\]
+ 因此，这个条件唯一地指定了 $f^\flat$。剩下要证明这样定义的 $f^\flat$ 确实是一个帧同态。
+
+ 很容易看出它保持并和 $1$。现在考虑 $D, E \in \D M$。我们有
+ \begin{align*}
+  f^\flat(D) \wedge f^\flat(E) &= \ \bigvee_{\mathclap{d \in D, e \in E}} f(d) \wedge f(e) \\
+                               &= \ \bigvee_{\mathclap{d \in D, e \in E}} f(d \wedge e) \\
+                               &\le \ \bigvee_{\mathclap{a \in D \cap E}} f(a) \\
+                               &= f^\flat(D \cap E),
+ \end{align*}
+ 其中倒数第二个不等式成立，因为 $d \wedge e \le d \in D$ 且 $d \wedge e \le e \in E$ 给出 $d \wedge e \in D \cap E$。
+ 反向不等式由单调性成立，因此 $f^\flat$ 保持二元交。
+\end{proof}
+
+\subsubsection{自由半格与有限性}
+
+上述论证足以证明集合上的自由帧存在。然而，为了更好地理解自由帧的结构，对集合上的自由 $\wedge$-半格有一个更具体的描述将是有用的。我们实际上会发现用 $\vee$-半格工作更方便，但当然，通过简单地反转序，我们得到对应的 $\wedge$-半格。
+
+集合 $G$ 上的自由半格应该是 $G$ 上的自由交换幺半群除以强制幂等性的同余的商。经典地，很容易看出这与在并下的有限幂集 $\Pfin(G)$ 同构。构造性地，有限性可能非常微妙，分叉成许多不同的不等价概念。让我们借此机会讨论其中一些。
+
+我们从可能是最明显的有限性概念开始。
+\begin{definition}
+ \emph{有限基数} 是形如 $[n] \coloneqq \{i \in \N \mid i < n\}$（对某个 $n \in \N$）的集合。
+ 一个集合被称为\emph{毕肖普有限的}，如果它与一个有限基数同构。\footnote{这里同构是指“存在同构”在高阶直觉主义逻辑的意义上。在类型论中，可以表达一个更严格的定义，但这超出了这些笔记的范围。}
+\end{definition}
+毕肖普有限集合具有可判定相等，并且在二元（甚至毕肖普有限）积和余积以及取可判定子集下封闭。
+
+然而，它们不\emph{一定}在任意子集下封闭。事实上，一个子单例 $\{{*} \mid p = \top\}$ 仅在 $p = \bot \lor p = \top$ 时才是毕肖普有限的。这对经典数学家来说可能相当令人不安，尽管可以说他们的直觉只适用于可判定子集。也许考虑一个模型会有帮助：在 locale $B$ 上的层拓扑斯 $\Sh(B)$ 中，毕肖普有限集合对应于 $B$ 上的有限覆盖空间（即具有有限纤维的覆盖空间）。那么子集下封闭的失败仅仅意味着有限覆盖空间的开子空间可能不是有限覆盖空间。
+
+构造性数学的惊人方面通常可以通过从集合推广到 locale 来理解。我们将看到有限性与紧性密切相关，而（开）子空间可能不是紧的也就不足为奇了。
+
+对我们来说最重要的是，毕肖普有限子集在取并下不封闭。例如，我们无法判定 $\Omega$ 中 $\{\top\}$ 和 $\{p\}$ 的并是否有两个元素，除非 $p = \top \lor p = \bot$。为了得到一个好的有限幂集概念，我们需要一个不同的定义。
+\begin{definition}
+ 一个集合 $X$ 被称为\emph{库拉托夫斯基有限的}或\emph{有限索引的}，如果它是一个有限基数的商——即，如果存在自然数 $n$ 和一个满射 $e\colon [n] \twoheadrightarrow X$。
+\end{definition}
+库拉托夫斯基有限集合比毕肖普有限集合具有更好的封闭性质。除了在可判定子集、毕肖普有限积和毕肖普有限余积下封闭之外，它们还在商（根据构造）和库拉托夫斯基有限并下封闭。我们给出其中一个证明以作说明。其他的不难，是很好的练习。
+\begin{lemma}
+ 库拉托夫斯基有限集合的可判定子集是库拉托夫斯基有限的。
+\end{lemma}
+\begin{proof}
+ 我们首先通过对 $n$ 归纳证明 $[n]$ 的可判定子集是毕肖普有限的。
+ 这对 $n = 0$ 是平凡的。现在假设 $n = k+1$，且 $S$ 是 $[n]$ 的可判定子集。
+ 注意集合 $S\setminus \{k\}$ 是 $[k]$ 的一个可判定子集。因此，由归纳假设，我们有一个同构 $\phi\colon [m] \to S \setminus \{k\}$。
+ 现在由可判定性，要么 $k \in S$，要么 $k \notin S$。如果 $k \notin S$，则 $S = S\setminus\{k\}$，我们就完成了。否则，
+ 我们可以构造一个映射 $\phi'\colon [m+1] \to S$，由
+ \[\phi'(x) = \begin{cases}
+               \phi(x) & \text{如果 $x < m$} \\
+               k       & \text{如果 $x = m$}
+              \end{cases},
+ \]
+ 给出，由于 $\N$ 具有可判定相等，这是良定义的，并且容易看出是一个同构。
+
+ 现在考虑任意库拉托夫斯基有限集合 $X$ 的一个可判定子集 $S$。存在某个 $n \in \N$ 和一个满射 $e\colon [n] \twoheadrightarrow X$。注意 $e^{-1}(S)$ 是 $[n]$ 的一个可判定子集，因此由前面的论证是毕肖普有限的。最后，由满射性我们有 $S = e(e^{-1}(S))$。因此，$S$ 是一个毕肖普有限集合的像，因此本身是库拉托夫斯基有限的。
+\end{proof}
+\begin{remark}
+ 在上述证明中，我们按情况定义了映射 $\phi$。在构造性数学中确保这种定义是良定义的有些微妙。分支必须是穷尽的，并且在任何重叠上一致。在这种情况下，分支条件是可判定的，所以没有问题，但我们不能对任意命题或其否定成立进行情况匹配，因为这不一定穷尽。
+\end{remark}
+
+然而，库拉托夫斯基有限集合仍然不在任意子集下封闭。事实上，以下结果意味着如果每个子单例（即形如 $\{{*} \mid p = \top\}$ 的集合）都是库拉托夫斯基有限的，那么我们可以证明排中律。
+\begin{lemma}
+ 库拉托夫斯基有限集合 $X$ 要么为空，要么有居。
+\end{lemma}
+\begin{proof}
+ 我们有某个 $n \in \N$ 的满射 $e\colon [n] \twoheadrightarrow X$。要么 $n = 0$，要么 $n \ge 1$。在前一种情况下，$[n] = [0]$ 为空，因此 $X$ 也为空。在后一种情况下，$e(0) \in X$，因此 $X$ 有居。
+\end{proof}
+
+\begin{remark}
+库拉托夫斯基有限集合是“有限可列出的”。它们与毕肖普有限集合的区别在于，毕肖普有限集合可以\emph{不重复地}列出。无法解决重复问题表明库拉托夫斯基有限集合的一个缺点：它们可能没有可判定相等（如我们之前考虑的集合 $\{\top, p\}$）。事实上，这个想法可以用来证明一个集合是毕肖普有限的当且仅当它是库拉托夫斯基有限的且具有可判定相等。
+\end{remark}
+
+我们现在可以将这个讨论联系回半格。我们首先注意到 $\vee$-半格允许所有库拉托夫斯基有限并。
+\begin{lemma}
+ 设 $L$ 是一个 $\vee$-半格，$S \subseteq L$ 是一个库拉托夫斯基有限子集。则 $\bigvee S$ 存在，并且等于对任何满射 $e\colon [n] \twoheadrightarrow S$ 的 $\bigvee_{i = 0}^{n-1} e(i)$。
+\end{lemma}
+\begin{proof}
+ 对每个 $s \in S$，存在 $j \in [n]$ 使得 $s = e(j) \le \bigvee_{i = 0}^{n-1} e(i)$。因此 $\bigvee_{i = 0}^{n-1} e(i)$ 是 $S$ 的一个上界。
+
+ 现在假设 $u \in L$ 是 $S$ 的一个上界。则对每个 $j \in [n]$，我们有 $e(j) \le u$，因此 $\bigvee_{i = 0}^{n-1} e(i) \le u$。因此，这是 $S$ 的最小上界。
+\end{proof}
+\begin{corollary}\label{cor:semilattice_maps_preserve_K_finite_joins}
+ $\vee$-半格同态保持库拉托夫斯基有限并。
+\end{corollary}
+
+现在正如所料，我们可以证明自由半格由库拉托夫斯基有限子集给出。
+
+\begin{proposition}
+ 集合 $G$ 上的自由半格由在并下的库拉托夫斯基有限子集 $\Pfin(G)$ 给出。
+\end{proposition}
+\begin{proof}
+ 当然，$\Pfin(G)$ 是一个 $\vee$-半格。
+ 现在设 $L$ 是一个 $\vee$-半格，考虑一个函数 $f\colon G \to L$。
+ 这应该对应于一个唯一的 $\vee$-半格同态 $f^\flat \colon \Pfin(G) \to L$，使得对所有 $g \in G$，$f^\flat(\{g\}) = f(g)$。
+
+ 由 \cref{cor:semilattice_maps_preserve_K_finite_joins}，这样的映射必须满足 $f^\flat(S) = \bigvee_{s \in S} f(s)$。
+ 剩下要证明这确实定义了一个保持 $0$ 和 $\vee$ 的映射，但这很容易检查。
+\end{proof}
+
+综上所述，我们得到自由帧的以下描述。
+\begin{proposition}
+ 集合 $G$ 上的自由帧由 $\D(\Pfin(G)\op)$ 给出。
+\end{proposition}
+因此，自由帧的一个元素是生成集的有穷子集的集合。将内部集合解释为形式有限交，外部集合解释为形式并，我们看到一般元素由形式有限交的形式并给出。事实上，任何使用帧操作的更复杂表达式都可以使用帧分配律化为这种形式。
+
+\subsection{子 locale 与帧商}\label{sec:sublocales}
+
+为了证明帧表示存在，我们不仅需要自由帧，还需要余等化子。
+
+\begin{definition}
+ 帧 $L$ 上的\emph{同余}是 $L$ 上的等价关系，它也是 $L \times L$ 的子帧。
+\end{definition}
+
+任何帧同态 $h\colon L \to M$ 的核等价关系 $\{(u,v) \in L \times L \mid h(u) = h(v)\}$ 是一个同余关系。另一方面，帧除以同余的商仍然是一个帧，商映射是一个帧同态。商上的帧结构需要一些解释。通过根据需要选择代表来定义有限操作很容易，但一般来说，这不能用于无限操作，因为我们需要使用选择公理来选择代表。然而，帧同余的每个同余类都有一个最大元素（通过取所有元素的并），因此在这种情况下，我们可以构造性地选择规范代表。
+
+同余在交下封闭，因此形成一个完备格。我们说包含关系 $R$ 的最小同余是由 $R$ 生成的同余，记为 $\langle R\rangle$。这些可以用来构造 $\Frm$ 中的余等化子。特别地，帧表示 $\langle G \mid R\rangle$ 可以构造为商 $\D(\Pfin(G)\op) / \langle R\rangle$。从表示我们可以按照代数结构的通常方式构造任意余极限。
+
+\subsubsection{子 locale}
+
+现在让我们考虑如何从更几何的角度理解帧商。帧满射对应于 $\Frm$ 中的正则满射，因此对应于 $\Loc$ 中的正则单射。因此，商帧是一种子 locale。事实上，子空间正是 $\Top$ 中的正则子对象。此外，如果 $S$ 是拓扑空间 $X$ 的一个子空间，那么将开集限制到 $S$ 给出了从 $\O X$ 到 $\O S$ 的满射帧同态。因此，称这些为\emph{子 locale} 是合适的。
+
+从逻辑角度看，商帧对应于向几何理论添加额外公理。这些公理只是与商相关的同余的一个生成集。它们添加了额外限制，因此减少了模型（即点）的数量，这有助于解释为什么子 locale 像子空间一样。
+
+\begin{remark}
+ 除了帧同余，用称为\emph{核}（通过将商映射与其右伴随复合得到）的某些闭包算子，或称为\emph{子 locale 集合}（它们是核的不动点）的帧的某些子集来表示子 locale 也很常见。关于这些替代方法的更多细节见 \citet*{picado2012book}。
+\end{remark}
+
+经典拓扑学提示了一些重要的子 locale 类别。首先，对于每个元素 $a \in \O X$，我们期望有一个\emph{开子 locale}。
+\begin{definition}\label{def:open_sublocales}
+ 设 $X$ 是一个 locale，考虑 $a \in \O X$。对应于 $a$ 的\emph{开子 locale} 由从 $\O X$ 到 ${\downarrow} a$ 的帧商给出，该商将 $u$ 发送到 $u \wedge a$。
+\end{definition}
+注意这与我们的拓扑直观一致：与 $a$ 相交将开集限制到开子空间，子空间中的开集对应于 $X$ 中包含在 $a$ 中的开集。
+
+这样一个开帧商的核等价关系由 $\Delta_a = \{(u,v) \mid u \wedge a = v \wedge a\}$ 给出。逻辑上，在开子 locale 中命题 $a$ 变为真。因此，我们期望 $\Delta_a$ 由对 $(a,1)$ 生成。事实确实如此。
+\begin{lemma}
+ 开同余 $\Delta_a = \langle(a,1)\rangle$。
+\end{lemma}
+\begin{proof}
+ 当然，$(a,1) \in \Delta_a$，因为 $a \wedge a = a = 1 \wedge a$。因此 $\langle (a,1) \rangle \subseteq \Delta_a$。
+
+ 现在假设 $u \wedge a = v \wedge a$。在同余 $\langle (a,1)\rangle$ 中，我们有 $u \sim u$ 和 $a \sim 1$，因此由二元交封闭，$u \wedge a \sim u \wedge 1 = u$。类似地，$v \wedge a \sim v$。但由假设 $u \wedge a = v \wedge a$，因此由传递性（和对称性），$u \sim v$。因此，$\Delta_a \subseteq \langle (a,1) \rangle$，结论成立。
+\end{proof}
+
+通过考虑开同余 $\Delta_a$ 中 $1$ 的等价类的最小元素，我们可以恢复元素 $a$，因此上述将开集指派给（开）子 locale 的映射是单射。因此，我们可以毫无混淆地将开集和开子 locale 等同。
+
+还有一个闭子 locale 的概念。对于每个 $a \in \O X$，对应的闭子 locale 通过将命题 $a$ 设为\emph{假}来给出。
+\begin{definition}\label{def:closed_sublocales}
+ 设 $X$ 是一个 locale，考虑 $a \in \O X$。对应于 $a$ 的\emph{闭子 locale} 由从 $\O X$ 到 ${\uparrow} a$ 的帧商给出，该商将 $u$ 发送到 $u \vee a$。
+\end{definition}
+如上，我们可以证明这个映射的核 $\nabla_a$ 确实由 $\langle (0,a)\rangle$ 给出。
+
+这个闭子 locale 的定义在直观上也有意义。如果我们将闭“集”视为开集的形式补集，那么 $(\O X)\op$ 可以看作 $X$ 的闭集格。相对于这个反转的序，我们看到 $X$ 的闭集通过取交来限制为闭子 locale，正如我们所期望的。
+
+现在设 $\Sloc X$ 表示 $X$ 的所有子 locale 的格。这与 $\O X$ 上的同余格在\emph{反转序}下同构。我们不需要这个，但值得注意的是 $\Sloc X$ 是一个分配格。事实上，$(\Sloc X)\op$ 是一个帧！（见 \citet*[Section IV.5]{galoisTheoryGrothendieck} 的细节。）开和闭子 locale 在 $\Sloc X$ 内部的表现如我们所料。最重要的是，我们有以下结果。
+\begin{lemma}
+ 由元素 $a$ 诱导的开和闭子 locale 在子 locale 格中是互余的。\footnote{我们注意到由于 $\Sloc X$ 是一个分配格，子 locale 的补在存在时是唯一的。}
+\end{lemma}
+
+\begin{proof}
+ 我们将在同余格中工作。
+ 首先，注意 $\nabla_a \vee \Delta_a = \langle (0,a) \rangle \vee \langle (a,1) \rangle \supseteq \langle (0,1) \rangle$，这很容易看出是最大同余 $\O X \times \O X$。
+
+ 现在取 $(u,v) \in \nabla_a \cap \Delta_a$。这意味着 $u \vee a = v \vee a$ 且 $u \wedge a = v \wedge a$。我们希望证明 $u = v$，因此这个交是相等关系，即 $\O X$ 上的最小同余。这是关于分配格的标准结果，但我们给出完整证明以求完整。
+
+ 考虑 $(u \wedge v) \vee (u \wedge a) = u \wedge (v \vee a)$。
+ 由于 $(u,v) \in \nabla_a$，我们知道 $v \vee a = u \vee a$，因此 $u \wedge (v \vee a) = u$。
+ 类似地，$(u \wedge v) \vee (v \wedge a) = v$。
+ 但由于 $(u,v) \in \Delta_a$，$u \wedge a = v \wedge a$，因此这些全都相等。
+\end{proof}
+\begin{remark}
+ 如果开子 locale 对应于可验证性质，那么闭子 locale 对应于\emph{可反驳}性质。这些性质是我们可以确定它们的假性（只要它们是假的）的性质。
+\end{remark}
+
+我们还可以证明开子 locale 在 $\Sloc X$ 中的有限交和任意交下封闭（闭子 locale 对偶地）。这来自以下关于闭同余的结果。（回想一下同余相对于子 locale 有反转的序。）
+\begin{lemma}
+ 映射 $a \mapsto \nabla_a$ 保持有限交和任意并。
+\end{lemma}
+\begin{proof}
+ 这个指派显然单调。因此，$\nabla_{a \wedge b} \subseteq \nabla_a \cap \nabla_b$。反过来，假设 $(u,v) \in \nabla_a \cap \nabla_b$。
+ 则 $u \vee (a \wedge b) = (u \vee a) \wedge (u \vee b) = (v \vee a) \wedge (v \vee b) = v \vee (a \wedge b)$，因此 $(u,v) \in \nabla_{a \wedge v}$，如所要求。
+
+ 至于并保持，单调性给出 $\bigvee_{a \in A} \nabla_a \subseteq \nabla_{\bigvee A}$。另一方面，由并封闭我们有 $(0,\bigvee A) \in \bigvee_{a \in A} \langle (0, a)\rangle$，因此 $\nabla_{\bigvee A} = \langle (0, \bigvee A)\rangle \subseteq \bigvee_{a \in A} \nabla_a$。
+\end{proof}
+
+\begin{corollary}\label{cor:clopen_sublocale}
+ 由 $a \in \O X$ 给出的开子 locale 是闭的，当且仅当 $a$ 在 $\O X$ 中是补元。
+\end{corollary}
+因此，这些“闭开”子 locale 对应于可判定性质，即我们可以验证它们是真还是假。
+
+考虑离散 locale 的开和闭子 locale 是富有启发性的。作为离散 locale 看待的集合 $X$ 的开子 locale 只对应于 $X$ 的子集。
+然后由 \cref{cor:clopen_sublocale}，闭开子 locale 正是可判定子集。另一方面，如果终端 locale $1$ 的\emph{每个}子 locale 都是开的，那么特别地，每个开子 locale 的闭补都是开的，因此所有子集都是可判定的，排中律成立。
+
+离散 locale 的一般闭子 locale 更微妙。它们可以理解为子集的形式补集。这解释了构造性数学中有时出现的一些奇怪定义。例如，考虑构造性代数中的以下定义。
+\begin{definition}\label{def:anti-ideal}
+ 交换环 $R$ 的一个\emph{反理想}是子集 $A \subseteq R$，使得
+ \begin{itemize}
+  \item $0 \notin A$，
+  \item 如果 $x + y \in A$，则 $x \in A$ 或 $y \in A$，
+  \item 如果 $xy \in A$，则 $y \in A$。
+ \end{itemize}
+\end{definition}
+经典地，这样的集合只是理想的补集，但构造性地不是这样，因为否定表现不佳。
+局部视角澄清了问题。理想的通常概念是满足某些条件的开子 locale，而反理想是满足相同条件的\emph{闭}子 locale。
+当用互补开子 locale（即 $R$ 的子集）来写这些条件时，我们恢复上述定义（见 \citet*[Section 1.7 and Proposition 1.3.8]{manuell2019thesis}）。
+在拓扑代数中看到闭理想出现并不奇怪，因此它们在研究离散环时出现实际上也不奇怪。
+
+\subsubsection{像与原像}
+
+由于帧是表现良好的代数结构，$\Frm$ 是一个正则范畴，因此有（正则满，单）分解（由映射分解为满射后接单射的通常分解给出）。因此，$\Loc$ 有（满，正则单）分解，并且 $\Loc$ 中的正则单射在拉回下稳定。因此，我们可以使用拉回来沿 locale 态射取子 locale 的原像，如下图表所示。这使得子 locale 格成为一个函子 $\Sloc\colon \Loc\op \to \Pos$。
+\begin{center}
+ \begin{tikzpicture}[node distance=2.5cm, auto]
+  \node (A) {${\Sloc f}^*(S)$};
+  \node (B) [below of=A] {$X$};
+  \node (C) [right of=A] {$S$};
+  \node (D) [right of=B] {$Y$};
+  \draw[right hook->] (A) to node [swap] {} (B);
+  \draw[->] (A) to node {} (C);
+  \draw[->] (B) to node [swap] {$f$} (D);
+  \draw[right hook->] (C) to node {} (D);
+  \begin{scope}[shift=({A})]
+   \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+  \end{scope}
+ \end{tikzpicture}
+\end{center}
+
+由标准代数论证，如果 $C_S$ 是与 $S$ 相关的帧同余，那么与 ${\Sloc f}^*(S)$ 相关的同余由 $\langle (f^* \times f^*)(C_S)\rangle$ 给出。
+因此，开/闭子 locale 的原像是开/闭的（根据它们在生成元方面的描述）。
+
+另一方面，（满，正则单）分解可以直接用来定义子 locale 的\emph{像}。
+\begin{center}
+ \begin{tikzpicture}[node distance=2.5cm, auto]
+  \node (A) {$S$};
+  \node (B) [below of=A] {$X$};
+  \node (C) [right of=A] {${\Sloc f}_!(S)$};
+  \node (D) [right of=B] {$Y$};
+  \draw[right hook->] (A) to node [swap] {} (B);
+  \draw[->>] (A) to node {} (C);
+  \draw[->] (B) to node [swap] {$f$} (D);
+  \draw[right hook->] (C) to node {} (D);
+ \end{tikzpicture}
+\end{center}
+通过在 $\Frm$ 中计算像分解，我们容易发现对应于像 ${\Sloc f}_!(S)$ 的同余由 $(f^* \times f^*)^{-1}(C_S)$ 给出。
+
+使用集合的像和原像之间的类似伴随（并记住同余相对于子 locale 按反转序排列），我们可以看到 ${\Sloc f}_!$ 是 ${\Sloc f}^*$ 的左伴随。
+
+\subsection{帧余积与上格}
+
+如上所述，我们可以使用帧表示构造任意余极限。让我们更详细地研究帧余积的情况。这些对应于 locale 的\emph{积}。
+
+如果 $(X_\alpha)_{\alpha \in I}$ 是一族 locale，那么积 $\prod_{\alpha \in I} X_\alpha$ 的帧有一个表示，对每个 $\alpha \in I$ 和 $u \in \O X_\alpha$ 有一个生成元 $\iota_\alpha(u)$，以及使 $\iota_\alpha$ 映射成为帧同态的关系。映射 $\iota_\beta\colon \O X_\beta \to \coprod_{\alpha \in I}  \O X_\alpha$ 是余积注入，尽管此后我们将称这些为与积投影 $\pi_\beta\colon \prod_{\alpha \in I} X_\alpha \to X_\beta$ 相关的帧映射。
+
+此外，如果每个 $\O X_\alpha$ 本身由一个表示 $\langle G_\alpha \mid R_\alpha\rangle$ 给出，那么积 locale 有一个表示 $\langle \bigsqcup_{\alpha \in I} G_\alpha \mid \bigsqcup_{\alpha \in I} R_\alpha\rangle$，其中 $\bigsqcup_{\alpha \in I} R_\alpha$ 以明显方式理解。
+
+逻辑上，我们看到由余积帧给出的理论描述了具有由每个 $\O X_\alpha$ 建模的方面的东西。确实，积的点正是来自每个 $\O X_\alpha$ 的点族，正如我们所期望的。$\prod_{\alpha \in I} X_\alpha$ 中的开集由形如 $\pi_\alpha^*(u)$ 的元素的有限交的并给出。这些有限交类似于吉洪诺夫拓扑的基本开矩形。从可验证性的角度来看，我们只能使用这样一个基本开集来约束有限多个指标是直观的，因为验证积中的某物涉及依次检查每个分量，而我们只能进行有限多次这样的检查。
+
+\subsubsection{有限积}
+
+我们现在更详细地研究有限积的情况。这里“有限”是指“毕肖普有限”，因为这是考虑非幂等操作时最自然的有限性版本。一般的毕肖普有限积可以由空积和二元积构建。空积是终端 locale $1$，其开集帧由 $\Omega$ 给出。
+
+对于二元积 $X \times Y$，我们将对应的帧余积写作 $\O X \oplus \O Y$。定义符号 $u \oplus v = \pi_1^*(u) \wedge \pi_2^*(v)$ 表示基本矩形将很方便。这些是积的基本开集，其意义如下。
+
+\begin{definition}
+ 我们说帧 $\O X$ 的子集 $B$ 是一个\emph{基}，如果 $\O X$ 的每个元素都是 $B$ 中元素的并。
+ 如果 $G$ 是一个生成集，那么 $G$ 中元素的有限交形成一个基。
+\end{definition}
+
+如果 $f\colon Z \to X$ 和 $g\colon Z \to Y$ 是 locale 映射，由积的泛性质得到的映射 $(f,g)\colon Z \to X \times Y$ 由 $(f,g)^*(u \oplus v) = f^*(u) \wedge g^*(v)$ 定义。
+
+我们已经论证将基于集合的结构视为离散 locale 是有用的（例如，在 \cref{def:anti-ideal} 后的讨论中）。以下结果对于仅在有限积涉及时在这些视角之间无缝转换很重要。
+\begin{proposition}\label{lem:finite_product_of_sets}
+ 离散 locale 的毕肖普有限积是离散的，并且与底层集合的积一致。
+\end{proposition}
+\begin{proof}
+ 当然空积 $1$ 是离散的。如果我们证明二元积的情况，结果将成立。作为右伴随，从 $\Loc$ 到 $\Top$ 的函子保持积，因此只需证明所涉及的积 locale 是空间性的。
+
+ 我们必须证明 $\Omega^X \oplus \Omega^Y$ 的元素由它们包含的点决定。一个一般元素形如 $u = \bigvee_{\alpha \in I} S_\alpha \oplus T_\alpha$。
+ 我们有 $(x,y) \in u$ 当且仅当对某个 $\alpha \in I$，$(x,y) \in S_\alpha \oplus T_\alpha$（其中 $(x,y)$ 对应于分解为 $x\colon 1 \to X$ 和 $y\colon 1 \to Y$ 的 locale 映射 $(x,y)\colon 1 \to X \times Y$）。
+ 注意 $(x,y) \in S_\alpha \oplus T_\alpha = \pi_1^*(S_\alpha) \wedge \pi_2^*(T_\alpha) \iff x \in S_\alpha \land y \in T_\alpha$。
+ 但 $x \in S_\alpha \iff \{x\} \subseteq S_\alpha$，对 $T_\alpha$ 类似。因此，$(x,y) \in u \iff \{x\} \oplus \{y\} \le u$。
+ 最后，由于单例在并下生成帧 $\Omega^X$ 和 $\Omega^Y$，我们可以推出 $u$ 由它包含的点决定。
+\end{proof}
+
+\subsubsection{上格}
+
+我们可以类比交换环的二元余积。在那里，可以先构造余积的底层阿贝尔群结构，作为各组成部分的加法群的张量积，然后再定义适当的乘法运算。如果我们把并看作一种加法，把交看作一种乘法，那么帧余积也会发生类似的事情。阿贝尔群的类比则由\emph{上格}扮演。
+
+\begin{definition}
+ \emph{上格} 是一个具有任意并的偏序集。\footnote{这与完备格相同，但我们使用术语\emph{上格}来强调由并给出的结构是相关的。} \emph{上格同态} 是上格之间保持并的映射。
+ 我们用 $\Sup$ 表示上格和上格同态的范畴。
+\end{definition}
+像帧一样，上格是（大的）代数结构。
+\begin{lemma}
+ 集合 $G$ 上的自由上格由幂集 $\Omega^G$ 给出。
+\end{lemma}
+\begin{proof}
+ 如果 $L$ 是一个上格，$f\colon G \to L$ 是一个函数，那么我们可以通过将 $S \subseteq G$ 发送到 $\bigvee_{s \in S} f(s)$ 来定义一个从 $\Omega^G$ 出发的上格同态。很容易检查这确实是一个上格同态，并且事实上，是使相关图表交换的唯一映射。
+\end{proof}
+
+\begin{lemma}
+ 范畴 $\Sup$ 是完备的和余完备的。
+\end{lemma}
+\begin{proof}
+ 极限像任何代数结构一样计算。现在注意反转序给出了 $\Sup$ 和 $\Inf$（对偶地用交定义的 inf 格）之间的等价。另一方面，通过保持对象不变并取上格同态的右伴随，$\Sup$ 和 $\Inf$ 之间有一个\emph{对偶}等价。复合这些给出 $\Sup$ 的自对偶。因此，我们可以通过取所有涉及态射的右伴随、反转序并以通常方式求极限来计算 $\Sup$ 中的余极限。
+\end{proof}
+
+特别地，我们可以用生成元和关系来定义上格。另外注意 $\Sup$ 和 $\Set$ 之间的伴随通过偏序集范畴 $\Pos$ 分解，并且偏序集 $P$ 上的自由上格可以容易地证明是下集格 $\D P$。我们可以用它来定义由生成元偏序集给出的上格表示。范畴 $\Sup$ 的方便之处使我们能够相当明确地构造由表示描述的上格。
+\begin{proposition}\label{prop:explicit_suplattice_presentation}
+ 如果 $G$ 是一个偏序集，$R$ 是一组形如 $\bigvee S \le \bigvee T$ 的关系，那么 $\langle G \text{ poset} \mid R\rangle_\Sup$ 与 $\D G$ 的子集序同构，该子集由下集 $D$ 组成，使得对 $R$ 中的每个关系 $\bigvee S \le \bigvee T$，当 $T \subseteq D$ 时有 $S \subseteq D$。
+\end{proposition}
+\begin{proof}
+ 将 $R$ 视为具有函数 $s,t\colon R \to \Omega^G$ 的索引集，分别对每个关系选出集合 $S$ 和 $T$，这将是方便的。
+ 我们现在定义上格同态 $\overline{s},\overline{t}\colon \Omega^R \to \D G$，使得 $\overline{s}(\{r\})$ 和 $\overline{t}(\{r\})$ 是由 $s(r)$ 和 $t(r)$ 生成的下集。
+
+ 然后所呈现的上格可以由余等化子表示
+ \begin{center}
+  \begin{tikzpicture}
+   \node (A) {$\Omega^R$};
+   \node [right=1.0cm of A] (B) {$\D G$};
+   \node [right=1.0cm of B] (C) {$\langle G \text{ poset} \mid R\rangle_\Sup$};
+   \draw[transform canvas={yshift=0.5ex},->] (A) to node [above] {$\overline{t}$} (B);
+   \draw[transform canvas={yshift=-0.5ex},->] (A) to node [below] {$\overline{s} \vee \overline{t}$} (B);
+   \draw[->>] (B) to node [above] {$q$} (C);
+  \end{tikzpicture}
+ \end{center}
+ 其中上格同态 $\overline{s} \vee \overline{t}$ 由 $\overline{s}$ 和 $\overline{t}$ 的逐点并给出。
+
+ $\overline{t}$ 的右伴随 $\overline{t}_*$ 由
+ \begin{align*}
+  \overline{t}_*(D) &= \bigvee\{ U \in \Omega^R \mid \overline{t}(U) \subseteq D \} \\
+                    &= \{r \in R \mid t(r) \subseteq D\}.
+ \end{align*}
+ 给出。类似地，$(\overline{s} \vee \overline{t})_*(D) = \{r \in R \mid s(r) \cup t(r) \subseteq D\}$。
+ 在 $\Inf$ 中取这些的等化子，我们得到 $D \in \D G$ 的集合，使得 $\overline{t}_*(D) = (\overline{s} \vee \overline{t})_*(D)$，也就是说，这些 $D$ 使得对所有 $r \in R$，$t(r) \subseteq D \iff s(r) \cup t(r) \subseteq D$。结论成立。
+\end{proof}
+
+帧表示和上格表示之间有着密切的联系。正如我们可以用生成元的偏序集来表示上格一样，我们可以用 $\wedge$-半格生成元来表示帧。然后我们有以下定理（见 \citet*{abramsky1993quantales}）。
+\begin{theorem}[覆盖定理]\label{thm:suplattice_coverage}
+ 设 $G$ 是一个 $\wedge$-半格，$R$ 是一组形如 $\bigvee S \le \bigvee T$ 的关系，使得每当 $\bigvee S \le \bigvee T$ 在 $R$ 中时，对每个 $u \in G$，$\bigvee_{s \in S} u \wedge s \le \bigvee_{t \in T} u \wedge t$ 也在 $R$ 中。则有序同构 \[\langle G \textup{ $\wedge$-semilattice} \mid R\rangle_\Frm \cong \langle G \textup{ poset} \mid R\rangle_\Sup.\]
+\end{theorem}
+注意\emph{每个}帧表示都可以通过取生成元的形式有限交并添加适当关系而化为上述形式。
+\begin{proof}
+ 我们首先证明 $\langle G \textup{ poset} \mid R\rangle_\Sup$ 是一个帧。只需证明它是一个海廷代数即可。
+ 我们使用 \cref{prop:explicit_suplattice_presentation} 的构造。回想 $\D G$ 是一个帧，因此是一个海廷代数。
+ 在那里我们有 $g \in D \heyting E \iff {\downarrow} g \cap D \subseteq E$。我们将证明如果 $E$ 满足 \cref{prop:explicit_suplattice_presentation} 的条件，那么 $D \heyting E$ 也满足，因此这也给出了子 inf 格中的海廷蕴含。
+
+ 假设 $\bigvee S \le \bigvee T$ 是一个基本关系。那么由假设，对每个 $d \in G$，我们有一个基本关系 $\bigvee (S \cap {\downarrow} d) \le \bigvee (T \cap {\downarrow} d)$，
+ 因此 $T \cap {\downarrow} d \subseteq E$ 蕴含 $S \cap {\downarrow} d \subseteq E$。对 $d \in D$ 取并并应用海廷蕴含的定义伴随，我们看到 $T \subseteq D \heyting E$ 蕴含 $S \subseteq D \heyting E$，如所要求。
+
+ 我们现在论证从 $G$ 到 $\langle G \textup{ poset} \mid R\rangle_\Sup$ 的典范映射满足 $\langle G \textup{ $\wedge$-semilattice} \mid R\rangle_\Frm$ 所需的泛性质。注意它保持有限交。
+ 现在设 $L$ 是一个帧，$f\colon G \to L$ 是一个 $\wedge$-半格同态，使得对每个基本关系 $\bigvee S \le \bigvee T$，$\bigvee_{s \in S} f(s) \le \bigvee_{t \in T} f(t)$。
+ 由于 $f$ 特别地是单调的，存在唯一的上格同态 $\overline{f}\colon \langle G \textup{ poset} \mid R\rangle_\Sup \to L$，使得 $\overline{f}$ 在生成元上与 $f$ 一致。只需证明 $\overline{f}$ 保持有限交。由于 $f$ 是一个 $\wedge$-半格同态，$\overline{f}$ 在一个基上保持有限交。然后通过取并得出结论。
+\end{proof}
+
+现在我们要定义上格的张量积。回想阿贝尔群的张量积 $A \otimes B$ 由泛双线性映射给出，即从 $A \times B$ 到 $C$ 的双线性映射与从 $A \otimes B$ 到 $C$ 的线性映射（即群同态）之间自然于 $C$ 地一一对应。
+
+\begin{definition}
+ 如果 $L, M$ 和 $N$ 是上格，我们说函数 $f\colon L \times M \to N$ 在 $L$ 和 $M$ 中\emph{双线性}，如果 $f(\bigvee_{s \in S} s, t) = \bigvee_{s\in S} f(s,t)$
+ 且 $f(s, \bigvee_{t \in T} t) = \bigvee_{t\in T} f(s,t)$。
+
+ 张量积 $L \otimes M$ 由以下泛性质定义：存在双线性映射 $\beta\colon L \times M \to L \otimes M$，使得对每个双线性映射 $f\colon L \times M \to N$，存在唯一的上格同态 $\widetilde{f}\colon L \otimes M \to N$，使得 $f = \widetilde{f}\beta$。
+\end{definition}
+
+张量积 $L \otimes M$ 容易看出由生成元 $\ell \otimes m$（$\ell \in L$，$m \in M$）上的自由上格给出，其中受制于使映射 $\beta\colon (\ell,m) \mapsto \ell \otimes m$ 双线性的关系。
+\begin{remark}
+ 我们注意到作为 \cref{prop:explicit_suplattice_presentation} 的推论，$L \otimes M$ 可以表示为 $L \times M$ 的下集 $D$ 的集合，使得每当对所有 $\alpha \in I$ 有 $(\ell_\alpha, m) \in D$ 时，有 $(\bigvee_{\alpha \in I} \ell_\alpha, m) \in D$，并且每当对所有 $\beta \in J$ 有 $(\ell, m_\beta) \in D$ 时，有 $(\ell, \bigvee_{\beta \in J} m_\beta) \in D$。
+\end{remark}
+
+我们现在终于可以证明帧余积可以用上格张量积来表达。
+\begin{proposition}\label{lem:frame_coproduct_as_tensor_product}
+ 如果 $X$ 和 $Y$ 是 locale，那么 $\O X \oplus \O Y$ 与 $\O X \otimes \O Y$ 有序同构。
+\end{proposition}
+\begin{proof}
+ 这是覆盖定理应用于上述表示的直接推论。
+\end{proof}
+
+张量积可以扩展为函子 ${\otimes}\colon \Sup \times \Sup \to \Sup$，通过定义 $f \otimes g\colon \ell \otimes m \mapsto f(\ell) \otimes g(m)$。
+我们还注意到真值格作为张量积的单位元。有一个典范同构 $\lambda\colon \Omega \otimes L \cong L$，由 $\lambda\colon p \otimes \ell \mapsto \bigvee\{\ell \mid p\}$ 定义，逆由 $\ell \mapsto \top \otimes \ell$ 给出。
+
+张量积函子 $\otimes$ 和单位 $\Omega$，连同典范的单位、结合和对称同构，赋予 $\Sup$ 对称幺半范畴的结构。事实上，$L \otimes (-)$ 是函子 $\hom(L, (-))$ 的左伴随，后者将上格 $M$ 发送到从 $L$ 到 $M$ 的上格同态集合 $\Hom(L,M)$，并配备逐点序来自的上格结构。这使得 $\Sup$ 成为一个对称幺半闭范畴。
+
+我们现在得到 \cref{lem:finite_product_of_sets} 的一个非常容易的替代证明：我们有 $\Omega^{X} \otimes \Omega^{Y} \cong (\coprod_{x \in X} \Omega) \otimes (\coprod_{y \in Y} \Omega) \cong (\coprod_{(x,y) \in X \times Y} \Omega) \cong \Omega^{X \times Y}$，因为左伴随 $L \otimes (-)$ 保持余积。
+
+\section{拓扑概念}
+
+我们现在可以讨论标准拓扑概念，如豪斯多夫分离公理和紧性。我们还将看到在构造性环境中最为相关的一些其他拓扑性质。
+
+\subsection{对角条件}
+
+回想经典地，空间 $X$ 是豪斯多夫的，当且仅当 $X \times X$ 的对角线是闭的。我们将类似地定义豪斯多夫 locale，但让我们首先简要考虑具有\emph{开}对角线的对偶条件。
+
+\begin{lemma}\label{cor:open_diagonal_in_discrete}
+ 离散 locale 的对角线是开的。
+\end{lemma}
+\begin{proof}
+ 由 \cref{lem:finite_product_of_sets}，离散 locale 的对角线如 $\Set$ 中计算，因此由子集给出，这当然是离散拓扑中的开集。
+\end{proof}
+
+所以在离散 locale 中，相等是可验证的。这并不完全是离散 locale 的刻画，因为例如，它被任意子 locale 保持。我们将在 \cref{prop:discreteness_characterisation} 中给出精确刻画。
+
+豪斯多夫 locale 具有\emph{可反驳的}相等——即可验证的\emph{不等}。
+\begin{definition}
+ 我们说 locale $X$ 是\emph{豪斯多夫的}，如果 $X \times X$ 的对角线是闭的。
+\end{definition}
+
+注意一个集合作为离散 locale 是豪斯多夫的，当且仅当它具有可判定相等。因此，虽然可判定相等在经典意义上不是我们担心的事情，但它是熟悉拓扑概念的一种表现。
+
+对角线映射 $\Delta\colon X \to X \times X$（通过将积的泛性质应用于 $\id_X$ 和 $\id_X$ 得到）由帧同态 $u \oplus v \mapsto u \wedge v$ 给出。这显然是满射，并且它是闭的意味着 $\Delta^*(a) = \Delta^*(b) \iff a \vee d = b \vee d$，对某个 $d \in \O X \oplus \O X$。当然，这里 $d$ 是对角线的开补。以下技术引理有助于证明豪斯多夫性。
+\begin{lemma}
+  locale $X$ 是豪斯多夫的，当且仅当对所有 $u, v \in \O X$，我们有 $u \oplus v \le (u \wedge v) \oplus (u \wedge v) \vee d$，对某个 $d \in \O X \oplus \O X$ 使得 $\Delta^*(d) = 0$。
+\end{lemma}
+\begin{proof}
+ 假设 $X$ 是豪斯多夫的，并且对角线子 locale 由某个 $d \in \O X \oplus \O X$ 的同余 $\nabla_d$ 表示。
+ 则 $(d, 0) \in \nabla_d$，因此 $\Delta^*(d) = 0$。现在由于 $\Delta^*(u \oplus v) = u \wedge v = (u \wedge v) \wedge (u \wedge v) = \Delta^*((u \wedge v) \oplus (u \wedge v))$，我们知道 $u \oplus v \le u \oplus v \vee d = (u \wedge v) \oplus (u \wedge v) \vee d$，如所要求。
+
+ 另一方面，假设我们有上述不等式。我们必须证明 $\Delta^*(a) = \Delta^*(b) \iff a \vee d = b \vee d$。反向蕴含在应用 $\Delta^*$ 并使用 $\Delta^*(d) = 0$ 后立即可得。对于正向蕴含，观察到如果 $u \wedge v \le \Delta^*(b)$，则 $u \oplus v \le (u \wedge v) \oplus (u \wedge v) \vee d \le \Delta^*(b) \oplus \Delta^*(b) \vee d$。将 $b$ 表示为 $\bigvee_{\alpha \in I} u'_\alpha \oplus v'_\alpha$，我们有 $\Delta^*(b) = \bigvee_{\alpha \in I} u'_\alpha \wedge v'_\alpha$，因此 $\Delta^*(b) \oplus \Delta^*(b) = \bigvee_{\alpha,\beta \in I} (u'_\alpha \wedge v'_\alpha) \oplus (u'_\beta \wedge v'_\beta) \le \bigvee_{\alpha,\beta \in I} (u'_\alpha \wedge v'_\alpha \wedge u'_\beta \wedge v'_\beta) \oplus (u'_\alpha \wedge v'_\alpha \wedge u'_\beta \wedge v'_\beta) \vee d \le b \vee d$，
+ 其中第一个不等式通过将假设应用于每对 $u'_\alpha \wedge v'_\alpha$ 和 $u'_\beta \wedge v'_\beta$ 得到。
+ 所以 $u \oplus v \le b \vee d$。现在对所有 $u \oplus v \le a$ 取并，我们发现每当 $\Delta^*(a) \le \Delta^*(b)$ 时，我们有 $a \le b \vee d$。因此如果 $\Delta^*(a) = \Delta^*(b)$，则 $a \le b \vee d$ 且 $b \le a \vee d$。
+ 因此 $a \vee d = b \vee d$，我们证明了 $X$ 是豪斯多夫的。
+\end{proof}
+\begin{remark}
+ 事实上，只需对 $\O X$ 的某个生成集中的所有 $u,v$ 检查上述条件即可，因为然后通过取有限交和任意并，它对一般元素也成立。
+\end{remark}
+
+实数 locale $\R$ 是一个非常重要的豪斯多夫 locale 的例子。
+\begin{proposition}
+ locale $\R$ 是豪斯多夫的。
+\end{proposition}
+\begin{proof}
+ 回顾 $\O \R$ 有以下表示。
+ \begin{align*}
+  \O \R = \langle &\llround q, \infty \rrround, \llround -\infty, q \rrround,\ q \in \Q \mid {} \\
+                  &\llround p, \infty \rrround = \bigvee_{q > p} \llround q, \infty \rrround,\ \llround -\infty, q \rrround = \bigvee_{p < q} \llround -\infty, p \rrround, \\
+                  & \bigvee_{q \in \Q} \llround q, \infty \rrround = 1,\ \bigvee_{q \in \Q} \llround -\infty, q \rrround = 1, \\
+                  & \llround -\infty, q \rrround \wedge \llround p, \infty \rrround = 0\, \text{ 对 $p \ge q$},\\
+                  & \llround -\infty, q \rrround \vee \llround p, \infty \rrround = 1\, \text{ 对 $p < q$} \rangle
+ \end{align*}
+ 为方便起见，我们定义 $\llround p, q \rrround = \llround p, \infty\rrround \wedge \llround -\infty, q\rrround$。
+
+ 假定的对角线补是 \[d = \bigvee_{r \in \Q} \llround -\infty, r \rrround \oplus \llround r, \infty \rrround \vee \bigvee_{r \in \Q}\, \llround r, \infty \rrround \oplus \llround -\infty, r \rrround.\]
+ 为了证明豪斯多夫性，我们需要证明以下情况：
+ \begin{itemize}
+  \item $\llround p, \infty\rrround \oplus \llround q, \infty\rrround \le \llround \max(p,q), \infty\rrround \oplus \llround \max(p,q), \infty\rrround \vee d$，
+  \item $\llround -\infty, p \rrround \oplus \llround -\infty, p \rrround \le \llround -\infty, \min(p,q) \rrround \oplus \llround -\infty, \min(p,q) \rrround \vee d$，
+  \item $\llround p, \infty\rrround \oplus \llround -\infty, q\rrround \le \llround p, q \rrround \oplus \llround p, q \rrround \vee d$，
+  \item $\llround -\infty, q\rrround \oplus \llround p, \infty\rrround \le \llround p, q \rrround \oplus \llround p, q \rrround \vee d$。
+ \end{itemize}
+ 我们将展示第三个作为代表性例子。其他情况类似。
+ 注意如果 $p \ge q$，则平凡地 $\llround p, \infty\rrround \oplus \llround -\infty, q\rrround \le \llround q, \infty\rrround \oplus \llround -\infty, q\rrround \le d$，因此我们可以假设 $p < q$。
+
+ 以下图示建议我们尝试证明 $\llround p, \infty\rrround \oplus \llround -\infty, q\rrround \le \llround p, q \rrround \oplus \llround p, q \rrround \vee \llround p, \infty \rrround \oplus \llround -\infty, p \rrround \vee \llround q, \infty \rrround \oplus \llround -\infty, q \rrround$。
+ \begin{figure}[H]
+ \begin{tikzpicture}[scale=1.25]
+ \draw[color=cyan!50!black] (0,0) to (4,4);
+
+  \begin{pgfonlayer}{over}
+  \draw[color=red, ->] (1,3) node[left,text=black, scale=0.9] {$(p,q)$} to (1,0);
+  \draw[color=red, ->] (1,3) to (4,3);
+  \end{pgfonlayer}
+  \draw[draw=none,fill=red,opacity=0.5] (1,3) rectangle (3,1);
+  
+  \draw[draw=none,fill=blue,opacity=0.5] (1,1) rectangle (4,0);
+  
+  \draw[draw=none,fill=blue,opacity=0.5] (3,3) rectangle (4,0);
+  
+  \draw[dashed,thick,white] (1,1) to (3,1);
+  \draw[dashed,thick,white] (3,3) to (3,1);
+ \end{tikzpicture}
+ \end{figure}
+ 然而，这不完全正确，因为白色虚线在右侧缺失。
+ 但如果我们把左侧缩小一点以允许重叠，并尝试证明 $\llround p+\epsilon, \infty\rrround \oplus \llround -\infty, q-\epsilon\rrround \le \llround p, q \rrround \oplus \llround p, q \rrround \vee \llround p+\epsilon, \infty \rrround \oplus \llround -\infty, p+\epsilon \rrround \vee \llround q-\epsilon, \infty \rrround \oplus \llround -\infty, q-\epsilon \rrround$，如下所示，我们就可以修复它。
+
+ \begin{figure}[H]
+ \begin{tikzpicture}[scale=1.25]
+  \draw[color=cyan!50!black] (0,0) to (4,4);
+  \begin{pgfonlayer}{over}
+  \draw[color=magenta, ->] (1.2,2.8) to (1.2,0);
+  \draw[color=magenta, ->] (1.2,2.8) to (4,2.8);
+  \end{pgfonlayer}
+  \draw[draw=none,fill=red,opacity=0.5] (1,3) node[left,text=black,text opacity=1,scale=0.9] {$(p,q)$} rectangle (3,1);
+  
+  \tikzstyle{dotted}= [dash pattern=on 2\pgflinewidth off 2\pgflinewidth]
+  \draw[dotted] (1,2) to node[midway,below,scale=0.66] {$\epsilon$} (1.2,2);
+  \draw[dotted] (2,2.8) to node[midway,left,scale=0.66] {$\epsilon$} (2,3);
+  
+  \draw[draw=none,fill=blue,opacity=0.5] (1.2,1.2) rectangle (4,0);
+  \draw[draw=none,fill=blue,opacity=0.5] (2.8,2.8) rectangle (4,0);
+ \end{tikzpicture}
+ \end{figure}
+ 让我们证明这成立。
+ 首先考虑较小的红色方块与其下方的蓝色区域部分的并：
+ \begin{align*}
+   &\phantom{{}={}} \llround p+\epsilon, q \rrround \oplus \llround p, q-\epsilon \rrround \vee \llround p+\epsilon, q \rrround \oplus \llround -\infty, p+\epsilon \rrround \\
+                 &= \llround p+\epsilon, q \rrround \oplus \left[ \llround p, q-\epsilon \rrround \vee \llround -\infty, p+\epsilon \rrround \right] \\
+                 &= \llround p+\epsilon, q \rrround \oplus \left[ \llround p, \infty \rrround \wedge \llround -\infty, q-\epsilon\rrround \vee \llround -\infty, p+\epsilon \rrround \right] \\
+                 &= \llround p+\epsilon, q \rrround \oplus \left[ \left( \llround p, \infty \rrround \vee \llround -\infty, p+\epsilon \rrround \right) \wedge \llround -\infty, q-\epsilon\rrround \right] \\
+                 &= \llround p+\epsilon, q \rrround \oplus \llround -\infty, q-\epsilon\rrround.
+ \end{align*}
+
+ 现在我们将结果区域与其旁边的蓝色区域连接起来：
+ \begin{align*}
+   &\phantom{{}={}} \llround p+\epsilon, q \rrround \oplus \llround -\infty, q-\epsilon\rrround \vee \llround q-\epsilon, \infty \rrround \oplus \llround -\infty, q-\epsilon \rrround \\
+                 &= \left[ \llround p+\epsilon, q \rrround \vee \llround q-\epsilon, \infty \rrround \right] \oplus \llround -\infty, q-\epsilon\rrround \\
+                 &= \left[ \llround p+\epsilon, \infty \rrround \wedge \llround -\infty, q \rrround \vee \llround q-\epsilon, \infty \rrround \right] \oplus \llround -\infty, q-\epsilon\rrround \\
+                 &= \left[ \llround p+\epsilon, \infty \rrround \wedge \left( \llround -\infty, q \rrround \vee \llround q-\epsilon, \infty \rrround \right) \right] \oplus \llround -\infty, q-\epsilon\rrround \\
+                 &= \llround p+\epsilon, \infty \rrround \oplus \llround -\infty, q-\epsilon\rrround.
+ \end{align*}
+
+ 综上所述，我们有并 ${\llround p+\epsilon, q \rrround} \oplus {\llround p, q-\epsilon \rrround} \vee {\llround p+\epsilon, q \rrround} \oplus {\llround -\infty, p+\epsilon \rrround} \vee {\llround q-\epsilon, \infty \rrround} \oplus {\llround -\infty, q-\epsilon \rrround} = \llround p+\epsilon, q \rrround \oplus \llround -\infty, q-\epsilon\rrround \vee \llround q-\epsilon, \infty \rrround \oplus \llround -\infty, q-\epsilon \rrround = \llround p+\epsilon, \infty \rrround \oplus \llround -\infty, q-\epsilon\rrround$。
+ 因此，$\llround p+\epsilon, \infty\rrround \oplus \llround -\infty, q-\epsilon\rrround \le \llround p, q \rrround \oplus \llround p, q \rrround \vee d$。
+
+ 但现在对所有足够小的 $\epsilon > 0$ 取并，我们有
+ \begin{align*}
+  \llround p, q \rrround \oplus \llround p, q \rrround \vee d &\ge \bigvee\nolimits_{\!\epsilon\,} \llround p+\epsilon, \infty\rrround \oplus \llround -\infty, q-\epsilon\rrround \\
+   &\ge \bigvee\nolimits_{\!\epsilon',\epsilon''\,} \llround p+\epsilon', \infty\rrround \oplus \llround -\infty, q-\epsilon''\rrround \\
+   &= \bigvee\nolimits_{\!\epsilon'} \pi_1^*( \llround p+\epsilon', \infty\rrround ) \wedge \bigvee\nolimits_{\!\epsilon''} \pi_2^*( \llround -\infty, q-\epsilon''\rrround ) \\
+   & {} = \llround p, \infty\rrround \oplus \llround -\infty, q\rrround,
+ \end{align*}
+ 这正是我们想要证明的。
+\end{proof}
+
+豪斯多夫 locale 满足所有熟悉的封闭性质。
+\begin{lemma}
+ 豪斯多夫 locale 的子 locale 是豪斯多夫的。
+\end{lemma}
+\begin{proof}
+ 假设 $i\colon S \hookrightarrow X$ 是一个子 locale 包含。
+ 不难证明以下交换方图是一个拉回。
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+   \node (A) {$S$};
+   \node (B) [below of=A] {$X$};
+   \node (C) [right of=A] {$S \times S$};
+   \node (D) [right of=B] {$X \times X$};
+   \draw[right hook->] (A) to node [swap] {$i$} (B);
+   \draw[right hook->] (A) to node {$(\id, \id)$} (C);
+   \draw[right hook->] (B) to node [swap] {$(\id, \id)$} (D);
+   \draw[right hook->] (C) to node {$i \times i$} (D);
+   \begin{scope}[shift=({A})]
+     \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+   \end{scope}
+  \end{tikzpicture}
+ \end{center}
+ 因此，对角线映射 $(\id,\id) \colon S \hookrightarrow S \times S$ 是 $X$ 的对角线沿子 locale 包含 $i \times i$ 的限制，因此当 $X$ 的对角线是闭的时，它也是闭的。
+\end{proof}
+
+\begin{proposition}
+ 豪斯多夫 locale 的积是豪斯多夫的。
+\end{proposition}
+\begin{proof}
+ 设 $(X_\alpha)_{\alpha \in I}$ 是一族豪斯多夫 locale。
+ 对每个 $\beta \in I$，我们可以形成拉回。
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+   \node (A) {$E_\beta$};
+   \node (B) [below of=A] {$X_\beta$};
+   \node (C) [right of=A] {$(\prod_{\alpha \in I} X_\alpha)^2$};
+   \node (D) [below of=C] {$X_\beta \times X_\beta$};
+   \draw[->] (A) to node [swap] {$p_\beta$} (B);
+   \draw[right hook->] (A) to node {$e_\beta$} (C);
+   \draw[right hook->] (B) to node [swap] {$(\id, \id)$} (D);
+   \draw[->] (C) to node {$(\pi_\beta \pi_1, \pi_\beta \pi_2)$} (D);
+   \begin{scope}[shift=({A})]
+     \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+   \end{scope}
+  \end{tikzpicture}
+ \end{center}
+ 这里 $E_\beta$ 直观上是 $(\prod_{\alpha \in I} X_\alpha) \times (\prod_{\alpha \in I} X_\alpha)$ 的闭子 locale，其中两个 $\beta$ 坐标相等。（我们不试图将其表达为 $X_\beta \times \prod_{\alpha \ne \beta} X_\alpha$，因为 $I$ 可能没有可判定相等。）该子 locale 是闭的，因为它是 $X_\beta$ 的对角线给出的闭子 locale 的原像。
+
+ 现在声称对角线 $(\id,\id)\colon \prod_{\alpha \in I} X_\alpha \to (\prod_{\alpha \in I} X_\alpha) \times (\prod_{\alpha \in I} X_\alpha)$ 是所有子 locale $E_\beta$ 的交。从这个对角线映射 $(\id, \id)$ 和投影 $\pi_\beta\colon \prod_{\alpha \in I} X_\alpha \to X_\beta$，我们从拉回的泛性质得到对每个 $\beta \in I$ 的一个映射 $d_\beta\colon \prod_{\alpha \in I} X_\alpha \to E_\beta$。我们想证明这些映射使 $\prod_{\alpha \in I} X_\alpha$ 成为 $e_\beta$ 映射的宽拉回。
+
+ 假设我们有映射 $h_\beta \colon Y \to E_\beta$，使得 $e_\beta h_\beta$ 对每个 $\beta \in I$ 都相同。称这个公共复合为 $(f,g)\colon Y \to (\prod_{\alpha \in I} X_\alpha)^2$。
+ 然后由上述图表的交换性，我们有 $(\pi_\beta \pi_1 f, \pi_\beta \pi_2 g) = (\pi_\beta \pi_1, \pi_\beta p_2) \circ e_\beta h_\beta = (\id,\id) \circ p_\beta h_\beta = (p_\beta h_\beta, p_\beta h_\beta)$。因此 $f$ 和 $g$ 与每个投影的复合相等，因此 $f = g$。
+ 现在从 $(\id, \id) \circ f = (f,f) = (f,g)$ 可知 $f\colon Y \to \prod_{\alpha \in I} X_\alpha$ 是一个使以下图表交换的映射。由于 $(\id,\id)\colon \prod_{\alpha \in I} X_\alpha \to (\prod_{\alpha \in I} X_\alpha)^2$ 是单的，它是唯一的。
+
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+   \node (A) {$\prod_{\alpha \in I} X_\alpha$};
+   \node (B) [below of=A] {$E_{\beta'}$};
+   \node (C) [right of=A] {$E_\beta$};
+   \node (D) [below of=C] {$(\prod_{\alpha \in I} X_\alpha)^2$};
+   \draw[right hook->] (A) to node [swap] {$d_{\beta'}$} (B);
+   \draw[right hook->] (A) to node {$d_\beta$} (C);
+   \draw[right hook->] (B) to node [swap] {$e_{\beta'}$} (D);
+   \draw[right hook->] (C) to node {$e_\beta$} (D);
+   
+   \path (B) -- node[auto=false]{\rotatebox{45}{\large\ldots}} (C);
+   
+   \node (X) [above left=1.2cm and 1.2cm of A.center] {$Y$};
+   \draw[out=-90,->] (X) to node [swap] {$h_{\beta'}$} (B);
+   \draw[out=0,->] (X) to node {$h_\beta$} (C);
+   \draw[->, pos=0.55, dashed] (X) to node {$f$} (A);
+  \end{tikzpicture}
+ \end{center}
+
+ 因此，我们已经证明对角线确实是 $E_\beta$ 子 locale 的交。现在由于 $E_\beta$ 子 locale 是闭的，并且闭子 locale 在任意交下封闭，我们发现 $\prod_{\alpha \in I} X_\alpha$ 的对角线是闭的，如所要求。
+\end{proof}
+
+注意前两个结果从可验证性的角度来看相当直观：如果我们能在更大的空间中反驳相等，我们当然也能在子空间中做到；要验证积中的两个元组不同，我们只需验证它们在某个指标处不同。
+
+\subsection{紧性与 overtness}\label{subsec:compactness_and_overtness}
+
+紧性是经典拓扑学中一个核心重要性的概念，但学生可能需要一些时间才能理解其意义。紧空间“像有限空间”的直觉在某种意义上是好的，但过于模糊。然而，从可验证性的角度来看，这提供了一个非常令人满意的答案：紧空间是那些可验证性质可以对其全称量化的空间。
+
+给定一个在积 $X \times Y$ 上的可验证谓词 $\phi$，什么时候 $\forall x \in X.\ \phi(x,y)$ 给出 $Y$ 上的一个可验证谓词？
+如果 $X$ 是（库拉托夫斯基）有限的，这很容易——依次检查 $\phi(x,y)$ 对 $X$ 的每个元素成立。对于无限集合，这不可能在有限时间内验证，但令人惊讶的是，存在具有无限多个点的 locale，对此这确实是可能的。\footnote{在稍有不同的背景下对这个想法的解释见 \citet*[Section 3.11]{escardo2004synthetic}，它给出了康托尔空间上全称量化的一个算法。}
+
+为了形式化地描述我们所说的全称量化而不涉及点，最好使用超内涵（hyperdoctrines）。\footnote{见 \citet*{pittsLogic} 对范畴逻辑的良好介绍，以及 \citet*{manuell2019thesis} 对拓扑学的一些应用。如果我们使用开子 locale 的超内涵，我们可以将紧性与全称量化正式联系起来；对偶地，如果我们使用闭子 locale 的超内涵，我们可以将其与\emph{存在}量化联系起来。我们注意到在前一种情况下，我们应该假设一个额外的弗罗贝尼乌斯互易条件，这在经典逻辑之外通常被省略。}然而，在这些笔记中，我们希望避免范畴逻辑的装置，因此我们将使用点和经典逻辑的非正式论证来凑合。
+
+假设 $U$ 是 $X \times Y$ 的一个开子集。我们想知道集合 $\{y \in Y \mid \forall x \in X.\ (x,y) \in U\}$ 是否是开的。取补，这等同于集合 $\{y \in Y \mid \exists x \in X.\ (x,y) \notin U\}$ 是闭的。但这正是闭集 $U\comp$ 在投影 $\pi_2\colon X \times Y \to Y$ 下的像。因此，至少在直观上，我们已经论证了 $X$ 上的可验证谓词的全称量化总是可验证的，当且仅当闭子 locale 在 $\pi_2\colon X \times Y \to Y$ 下的像对所有 $Y$ 总是闭的。
+
+我们将在后面看到这确实刻画了 $X$ 何时是紧的。然而，首先让我们考虑对偶概念：哪些 locale 我们可以对其可验证命题进行\emph{存在}量化？类似于紧的情况，我们可以论证这些是 locale $X$，使得投影 $\pi_2\colon X \times Y \to Y$ 总是将开子 locale 发送到开子 locale。我们称这样的 locale 为\emph{overt}。
+
+你可能想知道，如果紧性是一个如此重要的概念，为什么你没有遇到过 overtness 的对偶概念。这是因为经典地\emph{每个} locale 都是 overt 的！然而，构造性地，它是非平凡的，并且确实和紧性一样重要。Overtness 在技术上比紧性稍微容易处理，所以我们将首先看一看它。
+
+\subsubsection{Overtness}
+
+在我们给出 overtness 的正式定义之前，我们必须首先定义开映射的概念。
+\begin{definition}
+  locale 映射 $f\colon X \to Y$ 是\emph{开的}，如果像映射 ${\Sloc f}_!\colon \Sloc X \to \Sloc Y$ 将开子 locale 发送到开子 locale。
+\end{definition}
+
+\begin{remark}
+ 注意一个子 locale 包含是开的，当且仅当它是如 \cref{def:open_sublocales} 中定义的开子 locale。
+\end{remark}
+
+有一个开映射的替代描述将很方便。
+\begin{lemma}\label{lem:open_map_characterisation}
+ locale 映射 $f\colon X \to Y$ 是开的，当且仅当 $f^*\colon \O Y \to \O X$ 有一个左伴随 $f_!\colon \O X \to \O Y$，满足 $f_!(f^*(b) \wedge a) = b \wedge f_!(a)$。
+\end{lemma}
+\begin{proof}
+ 如果 $f$ 是开的，那么由 ${\Sloc f}_!$ 的定义，我们有 $(f^* \times f^*)^{-1}(\Delta_a) = \Delta_{g(a)}$，对某个映射 $g\colon \O X \to \O Y$。
+ 这意味着 $f^*(u) \wedge a = f^*(v) \wedge a \iff u \wedge g(a) = v \wedge g(a)$。
+
+ 现在取 $u = 1$，我们得到 $a \le f^*(v) \iff g(a) \le v$，因此 $g$ 是 $f^*$ 的左伴随。
+ 另一方面，令 $v = w \wedge u$，右边变成 $u \wedge g(a) \le w$，
+ 左边变成 $f^*(u) \wedge a \le f^*(w)$，
+ 这等价于 $f_!(f^*(u) \wedge a) \le w$。
+ 因此，$f_!(f^*(u) \wedge a) = u \wedge g(a) = u \wedge f_!(a)$。
+
+ 反过来，假设对所有 $a \in \O X$ 和 $b \in \O Y$，$f_!(f^*(b) \wedge a) = b \wedge f_!(a)$。则 $f^*(b) \wedge a \le f^*(w) \iff b \wedge f_!(a) \le w$。
+
+ 现在 $f^*(b) \wedge a = f^*(w) \wedge a$ 蕴含 $f^*(b) \wedge a \le f^*(w)$ 和 $f^*(w) \wedge a \le f^*(b)$，由上述推出 $b \wedge f_!(a) \le w$ 和 $w \wedge f_!(a) \le b$。因此，它推出 $b \wedge f_!(a) = w \wedge f_!(a)$。
+ 另一方面，$b \wedge f_!(a) = w \wedge f_!(a)$ 蕴含 $b \wedge f_!(a) \le w$ 和 $w \wedge f_!(a) \le b$，因此 $f^*(b) \wedge a \le f^*(w)$ 和 $f^*(w) \wedge a \le f^*(b)$，给出 $f^*(b) \wedge a = f^*(w) \wedge a$。
+
+ 因此，我们已经证明 $f^*(b) \wedge a = f^*(w) \wedge a \iff b \wedge f_!(a) = w \wedge f_!(a)$，
+ 这正是 $(f^* \times f^*)^{-1}(\Delta_a) = \Delta_{f_!(a)}$ 的意义，因此 $f$ 是开的。
+\end{proof}
+
+我们现在可以定义 overtness。
+
+\begin{definition}\label{def:overt}
+ locale $X$ 被称为\emph{overt}，如果唯一映射 ${!}\colon X \to 1$ 是开的。
+ 
+ 有些人称这些为\emph{开 locale}，但为了避免混淆，我们不这样做。
+\end{definition}
+\begin{remark}
+ 我们在上面论证了一个 locale 应该是 overt 的，当且仅当 $\pi_2\colon X \times Y \to Y$ 对所有 locale $Y$ 都是开的。\cref{def:overt} 只对 $Y = 1$ 断言了这一点，但它实际上对所有 $Y$ 都成立，因为我们将在后面（在 \cref{thm:open_pullback_stable} 中）看到开映射在拉回下稳定。
+\end{remark}
+
+\begin{lemma}
+ locale $X$ 是 overt 的，当且仅当唯一帧映射 ${!}^*\colon \Omega \to \O X$ 有一个左伴随 $\exists\colon \O X \to \Omega$。
+\end{lemma}
+\begin{proof}
+ 如果 $X$ 是 overt 的，那么由 \cref{lem:open_map_characterisation}，${!}^*$ 有一个左伴随。再次由 \cref{lem:open_map_characterisation}，对于另一个方向，我们需要证明 $\exists({!}^*(b) \wedge a) = b \wedge \exists(a)$。
+ 但 ${!}^*(b) \wedge a = \bigvee \{a \mid b = \top\}$，并且这个并被左伴随 $\exists$ 保持。因此结论成立。
+\end{proof}
+
+让我们更仔细地看看映射 $\exists$。
+由于它映射到 $\Omega$，它由它发送到 $\top$ 的内容决定。
+假设 $\exists(u) = \top$。那么如果 $u \le \bigvee S$，我们有 $u \le \bigvee \{s \mid s \in S\} \le \bigvee\{1 \mid s \in S\} = {!}^*(\llbracket \exists s \in S\rrbracket)$，
+因此 $\top = \exists(u) \le \llbracket \exists s \in S\rrbracket$，所以 $S$ 是有居的。我们说这样的元素 $u$ 是\emph{正的}。
+\begin{definition}
+ locale $X$ 中的开集 $u$ 被称为\emph{正的}（写作 $u > 0$），如果 $u \le \bigvee S$ 蕴含 $S$ 是有居的。
+ 如果 $1 \in \O X$ 是正的，我们说 $X$ 是正的。
+\end{definition}
+这是构造性地表述帧元素非零的更有用的方式，而不是简单地说 $u \ne 0$。
+容易看到离散 locale 的开集是正的，当且仅当对应的子集是有居的。更一般地，任何包含一个点的开集是正的，但反过来不成立。
+
+\begin{lemma}
+ locale $X$ 是正的，当且仅当唯一映射 ${!}\colon X \to 1$ 是满的。
+\end{lemma}
+\begin{proof}
+ 假设 $X$ 是正的。我们必须证明 ${!}^*\colon \Omega \to \O X$ 是单的。
+ 假设 $\bigvee\{1 \mid p = \top\} \le \bigvee\{1 \mid q = \top\}$。那么如果 $p = \top$，我们有 $\bigvee\{1 \mid q = \top\} \ge 1 > 0$，因此 $q = \top$。因此 ${!}^*$ 反射序，因此是单的。
+
+ 现在假设 ${!}^*$ 是单的，考虑 $\bigvee S = 1 \in \O X$。我们必须证明 $S$ 是有居的。注意 $1 \le \bigvee\{s \mid s \in S\} \le \{1 \mid s \in S\} = {!}^*(\llbracket \exists s \in S\rrbracket)$。但然后 ${!}^*(\llbracket \exists s \in S\rrbracket) = {!}^*(\top)$，因此由单性 $\llbracket \exists s \in S\rrbracket = \top$。
+\end{proof}
+\begin{corollary}\label{cor:image_and_preimage_of_positive_locales}
+ 如果 $f\colon X \to Y$ 是一个 locale 映射且 $X$ 是正的，那么 $Y$ 也是正的。如果 $f$ 是满的，反过来也成立。
+\end{corollary}
+\begin{proof}
+ 这来自满射复合的简单性质。
+\end{proof}
+
+如上所述，映射 $\exists$ 测量开集的正性。
+\begin{lemma}
+ 在 overt locale 中，$\exists(u) = \llbracket u > 0 \rrbracket$。
+\end{lemma}
+\begin{proof}
+ 我们已经证明 $\exists(u) = \top \implies u > 0$。
+ 反过来，假设 $u > 0$。则 $u \le {!}^*\exists(u) = \bigvee\{1 \mid \exists(u) = \top\}$，因此由正性 $\exists(u) = \top$。
+\end{proof}
+\begin{remark}
+ 注意如果 overt locale $X$ 中的开集 $u$ \emph{不是}正的，那么 $\exists(u) \le \bot$，因此 $u \le {!}^*(\bot) = 0$。
+\end{remark}
+
+我们可以用具有足够多的正元素来刻画 overt locale。出于这个原因，overt locale 有时被称为\emph{局部正} locale。
+\begin{proposition}\label{prop:locally_positive}
+ locale $X$ 是 overt 的，当且仅当 $\O X$ 有一个由正元素组成的基。
+\end{proposition}
+\begin{proof}
+ 假设 $X$ 是 overt 的。我们将证明所有正元素的集合形成一个基。对 $u \in \O X$，我们有 $u \le {!}^*\exists(u) = \bigvee\{1 \mid u > 0\}$。
+ 与 $u$ 相交则给出 $u = \bigvee\{u \mid u > 0\}$，这确实是由正元素组成的并。
+
+ 现在假设 $B$ 是 $\O X$ 的一个由正元素组成的基。我们声称映射 $\exists\colon u \mapsto \llbracket u > 0\rrbracket$ 是 ${!}^*$ 的左伴随。
+ 显然，如果 $\bigvee\{1 \mid p = \top\} > 0$，则 $p = \top$，因此 $\exists \circ {!}^* \le \id_\Omega$。
+ 现在取 $a \in \O X$。我们有 $a = \bigvee\{b \in B \mid b \le a\} \le \bigvee\{1 \mid b \in B,\, b \le a\} = {!}^*(\llbracket \exists b \in B.\ b \le a \rrbracket)$。
+ 但如果 $a \ge b > 0$，则 $a > 0$，因此 $a \le {!}^*(\llbracket \exists b \in B.\ b \le a \rrbracket) \le {!}^*\exists(a)$。因此，$\id_{\O X} \le {!}^*\circ \exists$，且 $\exists$ 是 ${!}^*$ 的左伴随。
+\end{proof}
+\begin{remark}
+ 如果 $X$ 是 overt 的，我们可以将任何并替换为仅由正元素组成的并，因为如上 $\bigvee A = \bigvee\{\bigvee\{a \mid a > 0\} \mid a \in A\} = \bigvee\{a \in A \mid a > 0 \}$。
+\end{remark}
+
+现在很清楚离散 locale 是 overt 的，因为单例形成了正元素的一个基。此外，经典地，非零元素的集合总是形成一个基，因此\emph{每个} locale 都是 overt 的！
+
+\begin{lemma}\label{lem:open_subloc_of_overt}
+ overt locale 的开子 locale 是 overt 的。
+\end{lemma}
+\begin{proof}
+ 注意开映射的复合是开的。因此，如果 ${!}\colon X \to 1$ 是开的且 $U \hookrightarrow X$ 是开的，那么从 $U$ 到 $1$ 的复合映射也是开的。
+\end{proof}
+\begin{remark}
+ 这个结果在某种意义上对偶于更熟悉的结果：紧空间的闭子空间是紧的（见 \cref{lem:closed_subloc_of_compact}）。从可验证性的角度来看，它在直观上也很清楚，因为我们可以通过验证 $\exists x \in X.\ x \in U \land \phi(x)$ 来验证 $\exists x \in U.\ \phi(x)$。
+\end{remark}
+\begin{lemma}\label{lem:image_of_overt_subloc}
+ overt（子）locale 的像是 overt 的。
+\end{lemma}
+\begin{proof}
+ 只需证明 overt 帧的子帧是 overt 的。
+ 设 $e^*\colon \O Y \hookrightarrow \O X$ 是一个子帧包含，假设 ${!}^*\colon \Omega \to \O X$ 有一个左伴随 $\exists\colon \O X \to \Omega$。
+ 我们声称 $\exists \circ e^*$ 是 ${!}^*\colon \O Y \to \Omega$ 的左伴随。
+ 确实，注意 $\exists(e^*(u)) \le p \iff e^*(u) \le {!}^*(p) = e^*({!}^*(p)) \iff u \le {!}^*(p)$，因为 $e^*$ 是序嵌入。
+\end{proof}
+
+以下定理是关于开映射的一个重要结果。
+\begin{theorem}\label{thm:open_pullback_stable}
+ 开映射在拉回下稳定。
+\end{theorem}
+\begin{proof}
+ 考虑 $\Loc$ 中的以下拉回图。
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+    \node (A) {$X\times_Z Y$};
+    \node (B) [below of=A] {$X$};
+    \node (C) [right of=A] {$Y$};
+    \node (D) [right of=B] {$Z$};
+    \draw[->] (A) to node [swap] {$g'$} (B);
+    \draw[->] (A) to node {$f'$} (C);
+    \draw[->] (B) to node [swap] {$f$} (D);
+    \draw[->] (C) to node {$g$} (D);
+    \begin{scope}[shift=({A})]
+        \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+    \end{scope}
+  \end{tikzpicture}
+ \end{center}
+ 帧 $\O (X\times_Z Y)$ 可以作为帧余积 $\O X \oplus \O Y$ 除以由 $\pi_1^* f^*(w) \sim \pi_2^* g^*(w)$（对 $w \in \O Z$）生成的同余的商来找到。
+ 如 \cref{lem:frame_coproduct_as_tensor_product} 中，我们可以证明 $\O (X\times_Z Y)$ 与 $\O X \otimes \O Y$ 除以由 $(u \wedge f^*(w)) \otimes v \sim u \otimes (g^*(w) \wedge v)$ 生成的上格同余的商序同构。
+ 用这个描述，我们有 $g^{\prime *}(u) = [u \oplus 1]$ 和 $f^{\prime *}(v) = [1 \oplus v]$。
+
+ 现在假设 $g$ 是一个开映射，考虑指派 $[u \otimes v] \mapsto u \wedge f^*g_!(v)$。
+ 注意 $(u \wedge f^*(w)) \otimes v \mapsto u \wedge f^*(w \wedge g_!(v))$，而 $u \otimes (g^*(w) \wedge v) \mapsto u \wedge f^*g_!(g^*(w) \wedge v)$，
+ 由开性（和 \cref{lem:open_map_characterisation}）它们重合。因此，使用上述上格表示，这定义了一个上格同态 $g'_!\colon \O (X\times_Z Y) \to \O X$。
+
+ 正如符号所暗示的，$g'_!$ 是 $g^{\prime *}$ 的左伴随。确实，$g'_!g^{\prime *}(u) = u \wedge f^*g_!(1) \le u$，且
+ $g^{\prime *}g'_!([u \otimes v]) = [(u \wedge f^*g_!(v)) \otimes 1] = [u \otimes g^*g_!(v)] \ge [u \otimes v]$。
+ 最后，我们有 $g'_!(g^{\prime *}(u') \wedge [u \otimes v]) = g'_!([(u' \wedge u) \otimes v]) = u' \wedge u \wedge f^*g_!(v) = u' \wedge g'_!([u \otimes v])$，因此 $g'$ 是开的。
+\end{proof}
+
+我们现在终于可以证明我们最初直观地启发的 overt locale 的刻画。
+
+\begin{corollary}
+ locale $X$ 是 overt 的，当且仅当对所有 locale $Y$，积投影 $\pi_2\colon X \times Y \to Y$ 是开的。
+\end{corollary}
+\begin{proof}
+ 如果我们取 $Y = 1$，投影条件给出我们 overtness 的定义。另一方面，如果 $X$ 是 overt 的，我们可以考虑以下拉回图。
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+    \node (A) {$X\times Y$};
+    \node (B) [below of=A] {$X$};
+    \node (C) [right of=A] {$Y$};
+    \node (D) [right of=B] {$1$};
+    \draw[->] (A) to node [swap] {$\pi_1$} (B);
+    \draw[->] (A) to node {$\pi_2$} (C);
+    \draw[->] (B) to node [swap] {${!}$} (D);
+    \draw[->] (C) to node {${!}$} (D);
+    \begin{scope}[shift=({A})]
+        \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+    \end{scope}
+  \end{tikzpicture}
+ \end{center}
+ \cref{thm:open_pullback_stable} 给出 $\pi_2$ 是开的，因为 ${!}\colon X \to 1$ 是开的。
+ 明确地说，$\pi_2^*$ 的左伴随由 $(\pi_2)_!\colon u \otimes v \mapsto {!}^*\exists(u) \wedge v$ 给出。
+\end{proof}
+
+现在很容易看到 overt locale 在毕肖普有限积下封闭。
+\begin{lemma}\label{lem:product_of_overt_locales}
+ 如果 $X$ 和 $Y$ 是 overt 的，那么 $X \times Y$ 也是 overt 的。
+\end{lemma}
+\begin{proof}
+ 映射 ${!}\colon X \times Y \to 1$ 可以表示为 $\pi_2\colon X \times Y \to Y$ 和 ${!}\colon Y \to 1$ 的复合，它们都是开的。因此它也是开的。
+\end{proof}
+这个结果也可以在直观上理解：我们可以通过对每个因子依次进行存在量化来在积上存在量化。
+
+以下结果将有助于给出一个布劳威尔反例，以说明并非所有 locale 都是 overt 的。
+\begin{lemma}\label{lem:overt_subloc_of_discrete}
+ 离散 locale 的每个 overt 子 locale 都是开的。
+\end{lemma}
+\begin{proof}
+ 直观上，如果 $V$ 是离散 locale $X$ 的一个 overt 子 locale，我们可以通过证明 $\exists y \in V.\ x = y$ 来验证 $x \in V$。
+ 更形式地，考虑以下拉回。
+ \begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+   \node (A) {$V$};
+   \node (B) [below of=A] {$X$};
+   \node (C) [right of=A] {$X \times V$};
+   \node (D) [right of=B] {$X \times X$};
+   \draw[right hook->] (A) to node [swap] {$i$} (B);
+   \draw[->] (A) to node {$(i, \id)$} (C);
+   \draw[->] (B) to node [swap] {$(\id, \id)$} (D);
+   \draw[right hook->] (C) to node {$X \times i$} (D);
+   \begin{scope}[shift=({A})]
+     \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+   \end{scope}
+  \end{tikzpicture}
+ \end{center}
+ 由于对角线 $(\id, \id)$ 由 \cref{cor:open_diagonal_in_discrete} 是开的，$(i, \id)$ 也是开的。
+ 由于 $V$ 是 overt 的，$\pi_1\colon X \times V \to X$ 是开的。
+ 因此，复合 $i = \pi_1 (i, \id)$ 是开的。
+\end{proof}
+
+\begin{corollary}
+ 如果 $1$ 的每个闭子 locale 都是 overt 的，那么排中律成立。
+\end{corollary}
+\begin{proof}
+ 由上述，这意味着每个真值的闭补都是开的，因此每个真值都是可判定的。
+\end{proof}
+
+事实上，overtness 是我们刻画离散 locale 所缺少的条件。
+\begin{proposition}\label{prop:discreteness_characterisation}
+ locale $X$ 是离散的，当且仅当它是 overt 的且具有开对角线。
+\end{proposition}
+\begin{proof}
+ 我们已经注意到离散 locale 是 overt 的且具有开对角线，因此我们只需证明反过来。
+ 设 $d$ 是对角线包含 $\Delta\colon X \hookrightarrow X \times X$ 对应的开集。
+ 想法是隔离最终对应于单例的开集。
+ 我们定义 $S$ 为元素 $s \in \O X$ 的集合，使得 $s \oplus s \le d$ 且 $s > 0$。
+
+ 我们声称 $\O X \cong \Omega^S$。我们将通过给出一个双射上格同态 $h\colon \Omega^S \to \O X$ 来证明这一点。
+ 由于 $\Omega^S$ 是 $S$ 上的自由上格，从 $\Omega^S$ 到 $\O X$ 的上格映射对应于从 $S$ 到 $\O X$ 的函数。我们将其取为显然的包含。剩下要证明映射 $h$ 是满的和单的。
+
+ 我们首先观察到，由于 $\Delta$ 是开的，$(u \oplus v) \wedge d = (u' \oplus v') \wedge d \iff \Delta^*(u \oplus v) = \Delta^*(u' \oplus v') \iff u \wedge v = u' \wedge v'$。
+ 因此，如果 $u \oplus v \le d$，则 $u \oplus v = (u \wedge v) \oplus (u \wedge v)$。
+
+ 现在由于形如 $u \oplus v$ 的元素给出 $X \times X$ 的一个基，我们有 $d = \bigvee\{u \oplus v \mid u \oplus v \le d\}$。
+ 由前一个论证，我们知道每个 $u \oplus v = (u \wedge v) \oplus (u \wedge v)$，因此 $d \le \bigvee\{u \oplus u \mid u \oplus u \le d\}$。
+ 我们可以通过应用左伴随 $(\pi_2)_!$ 将其投影到 $X$ 上。注意 $\pi_2 \Delta = \pi_2 (\id, \id) = \id$，因此 $(\Sloc \pi_2)_!(\Delta\colon X \hookrightarrow X \times X) = X$。
+ 因此，我们发现 $1 \le \bigvee\{{!}^*\exists(u) \wedge u \mid u \oplus u \le d\} = \bigvee S$。
+ 与 $v$ 相交并将并限制到正元素（使用 overtness），我们得到 $v \le \bigvee\{s \in S \mid s \le v\}$。因此，$v = h(S \cap {\downarrow} v)$，所以 $h$ 是满的。
+
+ 我们现在证明 $h$ 是单的。首先注意如果 $s, s' \in S$，我们有 $(s \wedge s') \oplus s = (s \wedge s') \oplus (s \wedge s')$，如上。
+ 因此，如果 $s \wedge s' > 0$，投影到第二个因子，我们得到 $s = s \wedge s'$，因此 $s \le s'$。类似地，$s' \le s$，因此 $s = s'$。
+ 现在假设 $s \le h(T)$。这意味着 $s = \bigvee\{s \wedge t \mid t \in T\} = \bigvee\{s \wedge t \mid t \in T,\, s \wedge t > 0\}$，由 overtness。现在 $s \wedge t > 0$ 意味着 $t = s$，因此 $s = \bigvee\{s \mid s \in T\}$（其中 $s$ 是一个固定元素，这表示一个子单例的并，而不是对 $T$ 的所有元素取并）。但由于 $s$ 是正的，这个并是有居的，因此 $s \in T$。由此推出 $s \in T \iff s \le h(T)$。因此，$h(T)$ 决定 $T$，$h$ 是单的。
+\end{proof}
+
+实数 locale 是另一个 overt locale 的重要例子。
+\begin{proposition}
+ locale $\R$ 是 overt 的。
+\end{proposition}
+\begin{proof}
+ 注意开集 $\llround p, q \rrround = \llround p, \infty\rrround \wedge \llround -\infty, q\rrround$ 形成 $\O \R$ 的一个基。
+ 此外，对于 $p \ge q$，我们有 $\llround p, q \rrround = 0$，因此由于 $\Q$ 上的序是可判定的，我们可以将基限制为那些 $p < q$ 的区间。
+ 但容易看出，如果 $p < q$，则 $\frac{p+q}{2}$ 定义了一个位于 $\llround p, q \rrround$ 中的 $\R$ 的点。因此，$\llround p, q \rrround > 0$，且 $\O \R$ 有一个由正元素组成的基。
+\end{proof}
+
+以下结果提供了一种非常一般的方法，从表示中证明一个 locale 是 overt 的。
+\begin{proposition}\label{prop:overtness_from_presentation}
+ 设 $X$ 是一个具有形式为覆盖定理（\cref{thm:suplattice_coverage}）所用的 $\langle G \textup{ $\wedge$-semilattice} \mid R\rangle_\Frm$ 的表示的 locale。
+ 那么 $X$ 是 overt 的，当且仅当存在一个候选正生成元的集合 $P \subseteq G$，使得
+ \begin{enumerate}
+  \item $P$ 是向上封闭的，
+  \item 对每个关系 $\bigvee S \le \bigvee T$，如果 $\exists s \in S \cap P$，则 $\exists t \in T \cap P$，
+  \item 对每个生成元 $g \in G$，在 $\O X$ 中有 $g \le \bigvee\{ 1 \mid g \in P\}$。
+ \end{enumerate}
+\end{proposition}
+\begin{proof}
+ 如果 $X$ 是 overt 的，那么正生成元的集合容易看出满足假设。
+ 为了证明反过来，我们将构造 ${!}^*\colon \Omega \to \O X$ 的一个左伴随。
+
+ 首先定义一个从 $G$ 到 $\Omega$ 的映射 $g \mapsto \llbracket g \in P\rrbracket$。由条件 (i) 这是单调的，由条件 (ii) 它尊重关系。因此，由覆盖定理，它诱导一个上格同态 $\exists\colon \O X \to \Omega$。我们必须证明这确实是 ${!}^*\colon \Omega \to \O X$ 的一个左伴随。
+
+ 注意对 $g \in G$，由条件 (iii) 我们有 ${!}^* \exists (g) = \bigvee\{1 \mid g \in P\} \ge g$，因此 ${!}^*\circ \exists \ge \id_{\O X}$。
+ 另一方面，$\exists {!}^*(p) = \bigvee\{ \llbracket 1 \in P \rrbracket \mid p = \top \} = \llbracket 1 \in P \rrbracket \wedge p \le p$，因此 $\exists \circ {!}^* \le \id_\Omega$。
+ 因此，$\exists$ 是 ${!}^*$ 的左伴随，$X$ 是 overt 的。
+\end{proof}
+
+\subsubsection{紧性}
+
+我们现在回到紧性的性质。事情与之前类似地进行。
+
+\begin{definition}
+ locale 映射 $f\colon X \to Y$ 是\emph{闭的}，如果 ${\Sloc f}_!$ 将闭子 locale 映射到闭子 locale。
+\end{definition}
+
+\begin{remark}
+ 注意一个子 locale 包含是闭的，当且仅当它是如 \cref{def:closed_sublocales} 中定义的闭子 locale。
+\end{remark}
+
+由于帧映射 $f^*$ 保持任意并，它总是有一个右伴随 $f_*$。
+
+\begin{lemma}\label{lem:closed_map_characterisation}
+ locale 映射 $f\colon X \to Y$ 是闭的，当且仅当帧映射 $f^*$ 及其右伴随 $f_*$ 满足 $f_*({f\,}^*(b) \vee a) = b \vee f_*(a)$。
+\end{lemma}
+\begin{proof}
+ 省略。（证明与 \cref{lem:open_map_characterisation} 非常相似。）
+\end{proof}
+
+在这一点上，我们的讨论与 overt 情况有所不同，因为与开映射不同，闭映射在拉回下不稳定。在我们处理这个问题之前，让我们以更熟悉的方式定义紧性。
+\begin{definition}\label{def:compactness}
+ locale $X$ 是\emph{紧的}，如果每当 $\bigvee S = 1$ 在 $\O X$ 中时，存在某个库拉托夫斯基有限子集 $F \subseteq S$，使得 $\bigvee F = 1$。
+\end{definition}
+使用序理论中的以下概念重新表述这个条件将是有用的。
+\begin{definition}
+ 偏序集 $S$ 被称为\emph{有向的}，如果每个库拉托夫斯基有限子集 $F \subseteq S$ 都有一个上界 $b \in S$。
+\end{definition}
+\begin{remark}
+ 可以通过归纳证明，$S$ 是有向的，当且仅当它是有居的，并且对每对元素 $s,t \in S$，存在 $b \in S$ 使得 $s,t \le b$。
+\end{remark}
+\begin{lemma}\label{lem:compactness_via_directed_covers}
+ locale $X$ 是紧的，当且仅当每当 $\bigvee S = 1$ 是一个有向覆盖时，$1 \in S$。
+\end{lemma}
+\begin{proof}
+ 如果 $X$ 是紧的且 $\bigvee S = 1$，则存在一个库拉托夫斯基有限子集 $F \subseteq S$，使得 $\bigvee F = 1$。但如果 $S$ 是有向的，则存在 $b \in S$ 使得 $b \ge \bigvee F = 1$，因此 $b = 1$。
+
+ 另一方面，假设 $\O X$ 的每个有向覆盖都包含 $1$，并考虑 $\O X$ 的任意覆盖 $S$。设 $S' = \{\bigvee F \mid F \in \Pfin(S)\}$。这个集合是有向的，因为 $0 = \bigvee \emptyset \in S'$，并且如果 $\bigvee F_1, \bigvee F_2 \in S'$，则 $\bigvee F_1 \vee \bigvee F_2 = \bigvee (F_1 \cup F_2) \in S'$，因为库拉托夫斯基有限子集在二元并下封闭。
+ 此外，注意 $\bigvee S \le \bigvee S'$，因此 $S'$ 是一个覆盖。因此，由假设 $1 \in S'$，所以对某个 $F \in \Pfin(S)$，$\bigvee F = 1$。因此，$X$ 是紧的。
+\end{proof}
+
+\begin{corollary}\label{cor:compactness_right_adjoint}
+ locale $X$ 是紧的，当且仅当右伴随 ${!}_*\colon \O X \to \Omega$ 保持有向上确界。
+\end{corollary}
+\begin{proof}
+ 由通常的论证，进入 $\Omega$ 的映射由它们发送到 $\top$ 的内容决定，因此只需证明 ${!}_*$ 保持有向覆盖。
+ 注意 $1 = {!}^*(\top) \le u \iff \top \le {!}_*(u)$，因此 ${!}_*(u) = \top \iff u = 1$。
+ 因此，${!}^*$ 保持有向并，当且仅当对于有向的 $S$，$\bigvee S = 1$ 蕴含 $\exists s \in S.\ s = 1$，这正是 \cref{lem:compactness_via_directed_covers} 中紧性的刻画。
+\end{proof}
+
+这促使我们对闭性进行以下加强，它将表现得更类似于开性。
+\begin{definition}
+ locale 映射 $f\colon X \to Y$ 是\emph{ proper（紧适）} 的，如果它是闭的，并且 $f_*$ 保持有向上确界。
+\end{definition}
+
+\begin{proposition}
+ locale $X$ 是紧的，当且仅当唯一映射 ${!}\colon X \to 1$ 是 proper 的。
+\end{proposition}
+\begin{proof}
+ 由 \cref{cor:compactness_right_adjoint}，只需证明如果 $X$ 是紧的，那么 ${!}\colon X \to 1$ 是闭的。
+
+ 我们必须证明 ${!}_*({!}^*(p) \vee a) \le p \vee {!}_*(a)$。（反向不等式总是成立。）
+ 假设 ${!}_*({!}^*(p) \vee a) = \top$。则 ${!}^*(p) \vee a = 1$。注意 ${!}^*(p) \vee a = \bigvee\{1 \mid p = \top\} \vee a = \bigvee(\{a\} \cup \{1 \mid p\})$。这个并是有向的，因此由紧性，要么 $a = 1$，要么 $p = \top$。但这意味着 $p \vee {!}_*(a) = \top$，如所要求。
+\end{proof}
+
+\begin{remark}
+ 闭子 locale 的包含是 proper 映射的另一个例子。事实上，在这种情况下，右伴随（形如 $u \mapsto u \vee a$）保持所有有居的上确界。
+\end{remark}
+
+就像开映射一样，proper 映射在拉回下稳定。事实上，我们有如下刻画，其证明不幸超出了这些笔记的范围。见 \citet*{vermeulen1994proper} 的细节。
+\begin{theorem}\label{thm:pullback_stable_closed_maps}
+ Proper 映射正是拉回稳定的闭映射。
+\end{theorem}
+\begin{remark}
+ proper 映射在拉回下稳定的证明类似于开映射的证明，但使用了“预帧”而不是上格。\emph{预帧} 是一个具有有限交和有向并的偏序集，其中有限交在有向并上分配。示意图上，我们有 帧 = 上格 + 有限交 = 预帧 + 有限并。
+\end{remark}
+
+我们现在可以给出我们以全称量化的方式启发的紧性刻画。
+\begin{corollary}
+ locale $X$ 是紧的，当且仅当对所有 locale $Y$，积投影 $\pi_2\colon X \times Y \to Y$ 是闭的。
+\end{corollary}
+\begin{proof}
+ 这只是 \cref{thm:pullback_stable_closed_maps} 应用于 ${!}\colon X \to 1$。
+\end{proof}
+
+现在可以给出与 overtness 类似的保持结果。它们基本上以相同的方式证明（并且从可验证性的角度有类似的直观解释）。
+
+\begin{lemma}\label{lem:closed_subloc_of_compact}
+ 紧 locale 的闭子 locale 是紧的。
+\end{lemma}
+\begin{lemma}
+ 紧（子）locale 的像是紧的。
+\end{lemma}
+\begin{lemma}
+ 紧 locale 的毕肖普有限积是紧的。
+\end{lemma}
+
+我们也有 \cref{lem:overt_subloc_of_discrete} 的类比（其证明实际上没有使用父 locale 的 overtness）。
+\begin{lemma}
+ 豪斯多夫 locale 的每个紧子 locale 都是闭的。
+\end{lemma}
+
+让我们考虑一些紧 locale 的例子。
+\begin{proposition}
+ 一个集合 $X$ 作为 locale 是紧的，当且仅当它是库拉托夫斯基有限的。
+\end{proposition}
+\begin{proof}
+ 假设 $X$ 是紧的。我们有 $X = \bigcup_{x \in X} \{x\}$，因此由紧性，$X$ 是单例的库拉托夫斯基有限并。因此，$X$ 是库拉托夫斯基有限的。
+
+ 现在假设 $X$ 是库拉托夫斯基有限的。则 $X$ 是某个形如 $[n] = \{m \in \N \mid m < n\}$ 的集合的像。因此，只需证明 $[n]$ 是紧的。
+
+ 我们进行归纳。
+ 当然，$[0]$ 是紧的。
+ 假设 $[n]$ 是紧的，考虑一个并 $\bigcup \mathscr{S} = [n] \cup \{n\}$。
+ 则 $[n] \subseteq \bigcup \mathscr{S}$，因此存在一个库拉托夫斯基有限子集 $\mathscr{F} \subseteq \mathscr{S}$，使得 $[n] \subseteq \mathscr{F}$。
+ 此外，对某个 $S \in \mathscr{S}$，$n \in S$。因此，$\mathscr{F} \cup \{S\} \subseteq \mathscr{S}$ 是一个库拉托夫斯基有限子覆盖。所以 $[n+1]$ 是紧的。
+\end{proof}
+\begin{corollary}
+ 一个集合 $X$ 是紧豪斯多夫的，当且仅当它是毕肖普有限的。
+\end{corollary}
+\begin{proof}
+ 回想一个集合是毕肖普有限的，当且仅当它是库拉托夫斯基有限的且具有可判定相等。
+\end{proof}
+
+在这里，我们看到我们的不同有限性概念再次具有熟悉的拓扑推广。
+\begin{remark}
+ 从这个角度来看，库拉托夫斯基有限集合的子集可能不是库拉托夫斯基有限的，这也许就不那么令人惊讶了。毕竟，我们熟悉紧 locale 的开子 locale 不必是紧的这一概念。
+\end{remark}
+
+我们现在可以讨论一个稍微复杂一点的例子。回想康托尔空间 $2^\N$ 有表示 \[\O(2^\N) \cong \langle z_n, u_n,\ n \in \N \mid z_n \wedge u_n = 0, z_n \vee u_n = 1\rangle.\]
+如果 $\bigvee S = 1$ 在 $\O(2^\N)$ 中，这应该由某些关系强制，并且由于每个关系只涉及有限并，我们直观地感觉我们应该能够找到 $S$ 的一个有限子集，它已经并给出 1。这个直觉可以精确化。
+\begin{proposition}
+ 如果帧表示中的每个并都是有限的，那么得到的 locale 是紧的。
+\end{proposition}
+\begin{proof}
+ 由于表示只涉及有限并和有限交，它也可以看作一个分配格 $L$ 的表示。所呈现的帧然后是这个分配格 $L$ 上的自由帧。（这个帧也是在 \cref{ex:stone_spectrum} 中得到的帧。）
+ 不难证明这个自由帧由 $L$ 上的格理想帧 $\Idl L$ 明确给出——也就是说，$L$ 上在有限并下封闭的下集。$\Idl L$ 中的有向并只是由并给出，因此如果 $\bigvee_\alpha J_\alpha = {\downarrow} 1$ 是一个有向并，那么我们必须有 $1 \in J_\alpha$ 对某个 $\alpha$。因此，$\Idl L$ 是紧的。
+\end{proof}
+\begin{remark}
+ 事实上，类似于 \cref{prop:overtness_from_presentation}，有一个更一般的结果可以从表示中证明一个 locale 是紧的。见 \citet*{vickers2006compactness} 的定理 10。
+\end{remark}
+
+我们现在可以用 $2^\N$ 的紧性来推出闭实数区间 $[0,1]$ 也是紧的，通过构造一个满射 $f\colon 2^\N \to [0,1]$，它直观地将 $2^\N$ 的点解释为实数的二进制展开。我们省略细节。
+
+\begin{remark}\label{rem:spatial_interval_noncompact}
+ 你可能听说过构造主义者声称康托尔空间或闭实数区间在构造性意义上可能不是紧的。这如何与上述结果调和？
+ 关键点是那些构造主义者指的不是 $2^\N$ 或 $[0,1]$ 的真正局部版本，而是它们的点空间。这些空间不紧，仅仅是这些 locale 不是空间性的。这是局部方法在构造性环境中比点集方法表现好得多的一个例子。$2^\N$ 和 $[0,1]$ 非空间性的一个拓扑斯是有效拓扑斯。见 \citet*{bauer2006konig} 的细节。
+\end{remark}
+
+\section{应用}
+
+现在我们已经看到了构造性点式拓扑背后的基本思想，我们将看一下采用更拓扑的方法来处理构造性数学的一些优势。我们还将看到一个例子，说明即使你只关心证明经典定理，构造性拓扑学也是如何有用的。
+
+\subsection{对 locale 总是成立的表面上的经典定理}
+
+许多拓扑学结果以非构造性著称，人们可能担心这可能使得在没有它们的情况下做拓扑学或分析变得困难。然而，我们通常发现这些结果的一些形式化确实对 locale 成立。事实上，点式结果关于究竟采用哪些基础公理具有显著的稳健性。
+
+\subsubsection{吉洪诺夫定理}
+
+也许拓扑学中最著名的非构造性定理的例子是吉洪诺夫定理，即紧空间的任意积是紧的。这已知等价于选择公理。然而，它的局部变体在构造性意义上有效。（差异通过观察到即使所有因子都是空间性的，积也可能不是空间性的来解决。）
+
+\begin{theorem}
+ 紧 locale 的任意积是紧的。
+\end{theorem}
+
+证明在这里有些过于复杂，但见 \citet*{vickers2005tychonoff} 的细节。\citet*{johnstone1991preframe} 中也给出了一个简单的经典证明，如果我们限制到具有可判定相等的索引集，它可以构造性地工作。
+
+\subsubsection{选择公理}
+
+不仅是显式拓扑结果在点式方法下变得构造性有效。甚至经典的集合论定理在将集合替换为 locale 时通常也能变为构造性的。选择公理本身提供了这样一个例子。
+
+回想选择公理可以表述为有居集合的积是有居的。构造性地，我们仍然有来自 \citet*{henry2016corrected} 的以下结果。
+\begin{theorem}
+ 由具有可判定相等的集合索引的正 overt locale 的积是正的且 overt 的。
+\end{theorem}
+\begin{proof}
+ 设 $(X_\alpha)_{\alpha \in I}$ 是一族正 overt locale。
+ 回想 $\O (\prod_{\alpha \in I} X_\alpha)$ 有一个表示，对每个 $\alpha \in I$ 和 $u \in \O X_\alpha$ 有一个生成元 $\iota_\alpha(u)$，以及强制执行每个 $\O X_\alpha$ 中关系的关系。我们可以通过取这些生成元的（库拉托夫斯基）有限交来获得积的一组基本开集。明确地说，基本开集形如 $\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)$，其中 $F \in \Pfin(I)$。
+
+ 如果索引集 $I$ 具有可判定相等，那么每个库拉托夫斯基有限子集 $F \subseteq I$ 也具有可判定相等，因此这样的子集是\emph{毕肖普}有限的。
+ 换句话说，每个这样的有限交涉及来自\emph{不同}因子的开集。
+
+ 我们现在声称 $\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)$ 是正的，当且仅当对每个 $\alpha \in F$，$u_\alpha$ 是正的。
+ （注意每个 $u_\alpha$ 来自不同的 $X_\alpha$ 是很重要的，因为如果 $a$ 和 $b$ 位于同一个因子中，即使它们都是正的，它们的交也可能不是正的。）
+ 我们将证明映射 $\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha) \mapsto \bigwedge_{\alpha \in F} \llbracket u_\alpha > 0\rrbracket$ 定义了一个上格同态，它是 ${!}^*\colon \Omega \to \O (\prod_{\alpha \in I} X_\alpha)$ 的左伴随，如 \cref{prop:overtness_from_presentation} 中。
+
+ 我们想应用覆盖定理，因此我们必须找到 $\O (\prod_{\alpha \in I} X_\alpha)$ 的一个适当形式的表示。
+ $\wedge$-半格生成元将由形式有限交 $\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)$（$F \in \Pfin(I)$）组成。交操作是 \[\bigwedge_{\alpha \in F_1} \iota_\alpha(u_\alpha) \wedge \bigwedge_{\alpha \in F_2} \iota_\alpha(v_\alpha) = \bigwedge_{\alpha \in F_1 \cup F_2} \iota_\alpha( \bigwedge (\{ u_\alpha \mid \alpha \in F_1 \} \cup \{ v_\alpha \mid \alpha \in F_2 \})).\]
+ 我们应该取一个商，使得对每个 $\beta \in I$，$\iota_\beta(1) = 1$。也就是说，对所有 $F \in \Pfin(I)$，我们有 $\iota_\beta(1) \wedge \bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha) = \bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)$。
+ 然后帧表示中的关系由不等式 \[\bigvee_{u \in U} \bigwedge_{\alpha \in F} \iota_\alpha(a_\alpha) \wedge \iota_\beta(u) \le \bigvee_{v \in V} \bigwedge_{\alpha \in F} \iota_\alpha(a_\alpha) \wedge \iota_\beta(v)\] 组成，每当 $\bigvee U \le \bigvee V$ 对 $U,V \subseteq \O X_\beta$ 成立时。
+ 不难证明这确实是积 locale 的一个表示。
+
+ 注意为了使指派 $\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha) \mapsto \bigwedge_{\alpha \in F} \exists_{X_\alpha}(u_\alpha)$ 在生成元上良定义，我们需要对每个 $\beta \in I$，$\iota_\beta(1) = 1$，但由于每个 $X_\beta$ 由假设是正的，这是成立的。另外注意这个映射是单调的。现在由覆盖定理，只要它满足必要的关系（这容易看出成立），它就诱导一个上格同态 $\exists\colon \O (\prod_{\alpha \in I} X_\alpha) \to \Omega$。
+
+ 最后，我们证明 $\exists$ 是 ${!}^*\colon \Omega \to \O (\prod_{\alpha \in I} X_\alpha)$ 的左伴随。
+ 我们有
+ \begin{align*}
+  {!}^*\exists (\bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)) &= \bigwedge_{\alpha \in F} {!}^* \exists_{X_\alpha}(u_\alpha) \\
+                                                                 &= \bigwedge_{\alpha \in F} \iota_\alpha {!}_{X_\alpha}^* \exists_{X_\alpha}(u_\alpha) \\
+                                                                 &\ge \bigwedge_{\alpha \in F} \iota_\alpha(u_\alpha)
+ \end{align*}
+ 因此 ${!}^* \circ \exists \ge \id$。另一方面，$\exists {!}^*(p) = \bigvee \{ \exists(1) \mid p \} = {\bigvee \{\top \mid p\}} = p$，因此 $\exists \circ {!}^* = \id$。因此，$\exists$ 是 ${!}^*$ 的左伴随回缩，因此 $\prod_{\alpha \in I} X_\alpha$ 是 overt 的且正的，如所要求。
+\end{proof}
+
+回想集合总是 overt 的，一个集合是正的当且仅当它是有居的。此外，在排中律的假设下，每个集合都具有可判定相等。
+因此，在这种情况下，$\Loc$ 中有居集合的积总是一个正的 locale。集合论选择公理然后等价于声称每个这样的积 locale 不仅是正的，而且有一个\emph{点}。
+
+\subsubsection{排中律}
+
+最后，从局部角度来看，排中律本身在某种意义上成立。当然，一个真值 $p \in \Omega$ 并不保证有一个真正的格论补，因此最接近这样的补 $\neg p$ 不需要满足 $p \vee \neg p = \top$ 或 $\neg\neg p = p$。另一方面，我们已经看到对应于开集 $p \in \Omega = \O(1)$ 的开子 locale $P$ 在 $1$ 的所有子 locale 的格中总有一个闭补 $P\comp \hookrightarrow 1$。
+
+并不是闭子 locale $P\comp$ 在构造性意义上不存在，而是 $P\comp$ 不一定是 $1$ 的开子 locale（即子集）。确实，locale $P\comp$ 根本不能被证明是离散的。由 $p$ 的直觉主义否定给出的开子 locale 是闭子 locale $P\comp$ 的\emph{内部}，构造性否定的“不良行为”仅仅反映了我们将这些 locale 强制为集合的事实。
+
+关于同一现象的一个稍微不同的视角在 \citet*{vickers2022} 中给出。在 $\Set$ 中，涉及子单例的指数由真值的蕴含给出。特别地，$\emptyset^{\{ {*} \mid p = \top \}}$ 同构于 $\{ {*} \mid \neg p = \top \}$。在 $\Loc$ 中，另一方面，指数对象 $0^P = \prod_p 0$ 同构于紧豪斯多夫 locale $P\comp$。然后可以证明 $0^{0^P} \cong P$。这是双重否定消去对 locale 构造性成立的另一个意义。
+
+\subsection{一个扩展的例子：极值定理}
+
+让我们用一个用构造性点式方法证明的分析学结果来结束本章。然后我们将看到它如何被应用来推导纤维拓扑学中的一个经典定理。
+
+我们将证明极值定理的一个构造性版本。经典地，它表述为如果 $X$ 是一个紧拓扑空间，那么连续函数 $f\colon X \to \R$ 达到最大值。我们的方法基于 \citet*{taylor2010analysis} 中给出的方法。
+
+\subsubsection{单侧实数}
+
+我们需要理解实数的上确界。经典地，所有有居、有界的实数集合都有上确界和下确界，但构造性地并非如此。假设集合 $\{0\} \cup \{1 \mid p = \top\}$ 有一个上确界 $s$。由戴德金实数（见 \cref{sec:classifying_locales} 开头）的有位置性质，我们有 $s > 0 \lor s < 1$，但在第一种情况下 $p = \top$，在第二种情况下 $p \ne \top$，因此排中律成立。
+
+为了讨论上确界和下确界，我们必须使用具有不同构造性性质的实数的略微不同变体。在有居上确界下完备化 $\Q$ 将给出\emph{下实数}。
+这些由仅包含下界集合 $L$ 的\emph{单侧}戴德金分割给出，而不是对 $(L,U)$。
+类似地，在有居下确界下完备化 $\Q$ 给出\emph{上实数}，它们由上界集合 $U$ 构造。
+因此，下实数从下方近似，上实数从上方近似。
+
+下实数 $\lowerReals$ 的形式公理化涉及每个 $q \in \Q$ 的一个基本命题 $\ell_q$，以及仅涉及 $\ell_q$ 的三族戴德金分割公理——
+即以下。
+\begin{displaymath}
+\begin{array}{l@{\qquad\quad}r@{\hspace{1.5ex}}c@{\hspace{1.5ex}}l@{\quad}@{}l@{\qquad\quad}r@{}}
+ (1) & \ell_q &\vdash& \ell_p & \text{ 对 $p \le q$} & \text{（$L$ 向下封闭）} \\
+ (2) & \ell_p &\vdash& \bigvee_{q > p} \ell_q & \text{ 对 $p \in \Q$} & \text{（$L$ 圆形）} \\
+ (3) & \top &\vdash& \bigvee_{q \in \Q} \ell_q && \text{（$L$ 有居）}
+\end{array}
+\end{displaymath}
+这给出表示
+\begin{align*}
+ \O \lowerReals = \langle \ell_q,\ q \in \Q \mid {} & \ell_p = \bigvee_{q > p} \ell_q, \bigvee_{q \in \Q} \ell_q = 1 \rangle.
+\end{align*}
+类似地，对上实数 $\upperReals$，我们有
+\begin{align*}
+ \O \upperReals = \langle u_q,\ q \in \Q \mid {} & u_q = \bigvee_{p < q} u_p, \bigvee_{q \in \Q} u_q = 1 \rangle.
+\end{align*}
+经典地，$\lowerReals$ 是具有底层集合 $\R \sqcup \{\infty\}$ 和下连续拓扑的空间。这有一个由形如 $\{(q, \infty]\}$（$q \in \Q$）的开集组成的基。
+类似地，$\upperReals$ 是 $\R \sqcup \{-\infty\}$ 带上连续拓扑。
+
+当然，locale $\lowerReals$ 和 $\upperReals$ 实际上是同构的（通过取反），但区分它们将很方便。熟悉的实数 locale $\R$（在这个上下文中也称为\emph{双侧}或\emph{戴德金}实数）是 $\lowerReals \times \upperReals$ 的一个子 locale。
+
+由于显式使用有理数集合很麻烦，在下文中，我们将简单地使用字母 $r$ 表示下、上或双侧实数，并通过说出对有理数 $q$ 何时 $q < r$ 或 $r < q$ 来隐式定义集合 $L$ 或 $U$（视情况而定）。
+
+\subsubsection{子 locale 上的上确界}
+
+注意经典地，集合 $X \subseteq \R$ 的上确界 $r$ 的特征是 $r \le u$ 当且仅当 $u \in \R$ 是 $X$ 的一个上界（即 $\forall x \in X.\ x \le u$）。
+为了将上确界定义为下实数，我们必须指定对哪些 $q \in \Q$ 有 $q < \sup X$。然后我们有 $q < \sup X \iff \neg(\sup X \le q) \iff \neg(\forall x \in X.\ x \le q) \iff \exists x \in X.\ q < x$。
+
+由于我们可以对 overt locale 进行存在量化，这提示我们可以将 overt 子 locale $V$ 的 $\R$ 中的上确界定义为下实数 $r$，由
+\[q < r \iff \exists x \in V.\ q < x.\]
+给出。存在量词通过将开集 $\llround q, \infty\rrround$ 限制到 $V$（使用包含的底层帧同态），然后应用 $\exists\colon \O V \to \Omega$ 来解释。如果这给出 $\top$，我们写 $V \between \llround q, \infty\rrround$，这理解为 $V$ 与 $\llround q, \infty\rrround$ 相交。
+\begin{lemma}
+ 如果 $V$ 是 $\R$ 的一个正 overt 子 locale，那么
+ $q < r \iff V \between \llround q, \infty\rrround$ 确实定义了一个下实数 $r$。
+\end{lemma}
+\begin{proof}
+ 在 $\O\R$ 中，我们有 $\llround p, \infty\rrround = \bigvee_{q > p} \llround q, \infty\rrround$。应用保持并的映射 $V \between (-)$，我们得到 $V \between \llround p, \infty\rrround \iff \exists q > p.\ V \between \llround q, \infty\rrround$，因此我们发现 $p < r \iff \exists q > p.\ q < r$。因此，公理 (1) 和 (2) 成立。
+
+ 类似地，$\bigvee_{q \in \Q} \llround q, \infty\rrround = 1$ 在 $\O\R$ 中给出 $\exists q \in \Q.\ q < r \iff V \between 1$。但 $V \between 1$ 正是声称 $V$ 是正的，因此公理 (3) 成立，$r$ 是一个下实数。
+\end{proof}
+\begin{remark}
+ 检查证明，我们只使用了 $\R$ 中涉及 $\ell_q$ 形式生成元的公理，因此类似的结果对 $\lowerReals$ 的正 overt 子 locale 也成立。
+\end{remark}
+
+紧 locale 的上确界也可以定义，但这次我们得到一个\emph{上}实数。我们将紧子 locale $K$ 的 $\R$ 中的上确界 $r$ 定义为
+\[r < q \iff \forall x \in K.\ x < q.\]
+注意这类似于我们上面的非正式讨论中的定义，除了我们将 $q$ 限制为有理数并将 $\le$ 替换为严格不等式。
+
+\begin{lemma}
+ 如果 $K$ 是 $\R$ 的一个紧子 locale，那么
+ $r < q \iff K \le \llround -\infty, q\rrround$ 确实定义了一个上实数 $r$。
+\end{lemma}
+\begin{proof}
+ 与之前类似，在 $\O\R$ 中有 $\llround -\infty, q\rrround = \bigvee_{p < q} \llround -\infty, p\rrround$。
+ 因此，$K \le \llround -\infty, q\rrround \iff K \le \bigvee_{p < q} \llround -\infty, p\rrround$。
+ 现在注意这个并是有向的，因此 $K \le \bigvee_{p < q} \llround -\infty, p\rrround$ 当且仅当对某个 $p < q$，$K \le \llround -\infty, p\rrround$。
+ 因此，我们可以推出 $r < q \iff \exists p < q.\ r < p$，因此上实数的向上封闭和圆形公理得到满足。
+
+ 现在考虑 $\bigvee_{q \in \Q} \llround -\infty, q \rrround = 1$ 在 $\O\R$ 中。我们总有 $K \le 1$，因此由紧性，对某个 $q \in \Q$，$K \le \llround -\infty, q \rrround$。因此，对某个 $q \in \Q$，$r < q$，有居公理成立。
+\end{proof}
+
+\subsubsection{极值定理}
+
+如果 $K$ 是 $\R$ 的一个正的、overt 的且紧的子 locale，那么上述定义将上确界既定义为下实数又定义为上实数。正如我们所料，这些给出单个戴德金分割的两侧。
+
+要证明这使上确界 $r$ 成为戴德金实数，还需要证明不相交和有位置公理。不相交意味着如果 $p < r$ 且 $r < q$，则 $p < q$。由 $r$ 的定义，假设 $p < r$ 意味着 $K \between \llround p, \infty\rrround$，$r < q$ 意味着 $K \le \llround -\infty, q\rrround$。因此，$\llround -\infty, q\rrround \between \llround p, \infty\rrround$，或等价地，$\llround -\infty, q\rrround \wedge \llround p, \infty\rrround > 0$。但由 $\O \R$ 的不相交公理，这蕴含 $p < q$，如所要求。
+
+有位置意味着如果 $p < q$，那么要么 $p < r$，要么 $r < q$。假设 $p < q$。我们必须证明 $K \between \llround p, \infty\rrround$ 或 $K \le \llround -\infty, q\rrround$。
+由 $\O \R$ 中的有位置公理，我们知道 $\llround p, \infty\rrround \vee \llround -\infty, q\rrround = 1$。因此，所需结果由以下引理得出。
+
+\begin{lemma}
+ 设 $K$ 是一个紧 overt locale，假设在 $\O K$ 中有 $u \vee v = 1$。
+ 那么要么 $u > 0$，要么 $v = 1$。
+\end{lemma}
+\begin{proof}
+ 由 overtness，我们有 $u = \bigvee\{u \mid u > 0\}$。然后由紧性，$1 = u \vee v = \bigvee\{u \mid u > 0\} \vee v$ 有一个库拉托夫斯基有限子覆盖。
+ 因此，我们有 $c_1 \vee c_2 \vee \dots \vee c_n = 1$，其中对每个 $i$，要么 $c_i = v$，要么 $c_i = u > 0$。
+ 由于这些是有限的，我们可以推出要么对所有 $i$，$c_i = v$，要么 $u > 0$。
+ 在前一种情况下 $v = 1$，在后一种情况下 $u > 0$，如所要求。
+\end{proof}
+
+最后，我们注意到 $r$ 位于子 locale $K$ 中，因此是一个\emph{最大值}。
+这是因为根据定义，$r$ 是否位于一个子基本开集中完全由该开集在 $K$ 上的限制决定，
+因此映射 $r^*\colon \O \R \to \Omega$ 通过帧商 $\O \R \twoheadrightarrow \O K$ 分解。
+
+因此，取像后，我们证明了以下结果。
+
+\begin{theorem}[极值定理]\label{thm:extreme_value_theorem}
+ 如果 $X$ 是任意正的紧 overt locale，$f\colon X \to \R$，那么 $f$ 有一个由戴德金实数 $r$ 给出的上确界，定义为
+ $q < r \iff f^* \llround q, \infty\rrround > 0$ 且 $r < q \iff f^*\llround -\infty, q\rrround = 1$。
+ 此外，这个上确界是一个最大值，其意义是 ${\Sloc f}^*(\{r\})$ 是（紧且）正的。
+\end{theorem}
+\begin{proof}
+ 只需取 $K = {\Sloc f}_!(X)$。正紧 overt 子 locale 的像是正的、紧的和 overt 的。$r$ 的定义成立，因为由伴随性 ${\Sloc f}_!(X) \le u \iff X \le f^*(u)$，并且由 \cref{cor:image_and_preimage_of_positive_locales} 的简单推广，${\Sloc f}_!(X) \between u \iff X \between f^*(u)$。
+
+ 最后，我们证明 ${\Sloc f}^*(\{r\})$ 是正的。由于 $\R$，因此 $K$，是豪斯多夫的，包含 $\{r\} \hookrightarrow K$ 是闭的。
+ 现在注意映射 $f$ 到其像是满的，并考虑以下拉回图。
+ \begin{center}
+ \begin{tikzpicture}[node distance=2.5cm, auto]
+  \node (A) {${\Sloc f}^*(\{r\})$};
+  \node (B) [below of=A] {$X$};
+  \node (C) [right of=A] {$\{r\}$};
+  \node (D) [right of=B] {$K$};
+  \node (E) [right of=C] {$\{r\}$};
+  \node (F) [right of=D] {$\R$};
+  \draw[right hook->] (A) to node [swap] {} (B);
+  \draw[->>] (A) to node {} (C);
+  \draw[->>] (B) to node [swap] {} (D);
+  \draw[->, bend right=20] (B) to node [swap] {$f$} (F);
+  \draw[right hook->] (C) to node {} (D);
+  \draw[double equal sign distance] (C) to node {} (E);
+  \draw[right hook->] (E) to node {} (F);
+  \draw[right hook->] (D) to node {} (F);
+  \begin{scope}[shift=({A})]
+   \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+  \end{scope}
+  \begin{scope}[shift=({C})]
+   \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+  \end{scope}
+ \end{tikzpicture}
+ \end{center}
+ 不难证明 locale 的满射沿闭包含的拉回是稳定的，因此映射 ${\Sloc f}^*(\{r\}) \to \{r\}$ 是满的。
+ 由此推出 ${\Sloc f}^*(\{r\})$ 是正的。
+ （它是紧的，因为它是 $X$ 的一个闭子 locale。）
+\end{proof}
+
+\begin{remark}\label{rem:no_pointset_EVT}
+ 正如我们可能已经预料到的，极值定理\emph{不是}构造性\emph{点集}拓扑学的一个定理。特别地，正 locale ${\Sloc f}^*(\{r\})$ 可能没有点。
+ 关于某些实数集合的上确界和下确界的存在性，仍有一些构造性点集结果（见 \citet*[Section 6.1]{troelstra1988book}），但这些可以作为我们的点式定理的推论得到。
+\end{remark}
+
+\begin{remark}
+ 考虑正紧 overt 子 locale 的 $\R$ 中的上确界如何随子 locale 变化也是有趣的。我们可以通过使用 Vietoris 超空间构造的局部版本来理解这一点（见 \citet*{johnstone1985vietoris}）。（正）Vietoris 超 locale $V_{+}(X)$ 的点是 $X$ 的正紧 overt 子 locale（见 \citet*{vickers1997powerlocale}），并且上确界成为从 $V_{+}(\R)$ 到 $\R$ 的一个 locale 态射（通过我们上面给出的基本相同论证）。
+\end{remark}
+
+\subsubsection{纤维拓扑学中的应用}\label{sec:fibrewise_application}
+
+现在我们可以讨论从构造性地证明 \cref{thm:extreme_value_theorem} 中获得回报的一个例子。正如我们在 \cref{sec:why_work_constructively} 中提到的，构造性结果可以在任何拓扑斯中解释。特别地，如果 $B$ 是一个 locale，我们可以在 $B$ 上的层拓扑斯 $\Sh(B)$ 中解释极值定理。让我们看看这给我们带来了什么。
+
+如何将直觉主义逻辑解释到 $\Sh(B)$ 中的深入讨论超出了这些笔记的范围。见 \citet*[Part C]{elephant2} 的细节。
+相反，我们提供以下词典来在内部构造性概念及其外部化之间进行翻译。
+特别地，我们将使用内部于 $\Sh(B)$ 的 locale 与切片范畴 $\Loc/B$ 之间的范畴等价。
+
+\begin{table}[H] %
+\begin{tabular}{>{\raggedright\arraybackslash}m{7.5cm}>{\raggedright\arraybackslash}m{6.5cm}}
+  \toprule
+  \textbf{构造性概念} & \textbf{在 $\Sh(B)$ 中的解释} \\
+  \midrule
+  locale $X$ & locale 映射 $\chi\colon X \to B$  \\
+  \rowcolor{gray!20}
+  locale $\R$ & 投影 $\pi_1\colon B \times \R \to B$ \\
+  locale 态射 & $\Loc/B$ 中的态射 \\
+  \rowcolor{gray!20}
+  $X$ 的点 & $\chi$ 的一个截面 \\
+  $X$ 是 overt 的 & $\chi$ 是开的 \\
+  \rowcolor{gray!20}
+  $X$ overt 时的映射 $\exists\colon \O X \to \Omega$ & 左伴随 $\chi_!\colon \O X \to \O B$ \\
+  $X$ 是 overt 的且正的 & $\chi$ 是开的且满的 \\
+  \rowcolor{gray!20}
+  $X$ 是紧的 & $\chi$ 是 proper 的 \\
+  $X$ 紧时的映射 ${!}_*\colon \O X \to \Omega$ & 右伴随 $\chi_*\colon \O X \to \O B$ \\
+  \rowcolor{gray!20}
+  $X$ 是紧的且正的 & $\chi$ 是 proper 的且满的 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+使用这个，我们现在可以看到在 $\Sh(B)$ 中解释 \cref{thm:extreme_value_theorem} 立即给出以下结果。
+\begin{theorem}\label{cor:fibrewise_localic_extreme_value}
+设 $\chi\colon X \to B$ 是一个满的、proper 的且开的 locale 映射，$f\colon X \to \R$ 是任意 locale 映射。
+则存在一个 locale 映射 $\rho\colon B \to \R$，定义为
+\begin{align*}
+ \rho^*\llround q, \infty\rrround &= \chi_!f^* \llround q, \infty\rrround \\
+ \rho^*\llround -\infty, q\rrround &= \chi_*f^*\llround -\infty, q\rrround
+\end{align*}
+取 $f$ 的纤维上确界\footnote{上述 $\rho$ 的规范是通过与我们在上面定义实数上确界时相同的论证得到的\emph{定义}。另见 \cref{cor:fibrewise_topological_extreme_value} 的证明。}。
+\begin{center}
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+    \node (X) {$X$};
+    \node (R) [right of=X] {$B \times \R$};
+    \node (B) [below of=R] {$B$};
+    \draw[->>] (X) to node [swap] {$\chi$} (B);
+    \draw[->] (X) to node {$(\chi, f)$} (R);
+    \draw[->] (R) to node [swap] {$\pi_1$} (B);
+    \draw[->,dashed,bend right] (B) to node [swap] {$(\id_B,\rho)$} (R);
+  \end{tikzpicture}
+\end{center}
+此外，这是一个纤维上\emph{最大值}，其意义是 $X$ 中达到最大值的子 locale $M$ 到 $B$ 的典范态射是一个（proper 的）满射。
+\begin{center}
+ \begin{tikzpicture}[node distance=2.5cm, auto]
+  \node (A) {$M$};
+  \node (B) [below of=A] {$X$};
+  \node (C) [right of=A] {$B$};
+  \node (D) [right of=B] {$B \times \R$};
+  \draw[right hook->] (A) to node [swap] {} (B);
+  \draw[->>] (A) to node {} (C);
+  \draw[->] (B) to node [swap] {$(\chi,f)$} (D);
+  \draw[right hook->] (C) to node {$(\id_B,\rho)$} (D);
+  \begin{scope}[shift=({A})]
+   \draw +(0.3,-0.6) -- +(0.6,-0.6) -- +(0.6,-0.3);
+  \end{scope}
+ \end{tikzpicture}
+\end{center}
+\end{theorem}
+所以我们免费得到了一个“纤维”极值定理！
+
+\begin{remark}
+ 假设与 \cref{rem:no_pointset_EVT} 相反，构造性极值定理证明了存在一个\emph{点}达到最大值。
+ 那么在 \cref{cor:fibrewise_localic_extreme_value} 的上下文中，我们会发现映射 $\chi$ 总是有一族连续的局部截面，它们在每个纤维中选出达到最大值的点。
+ 但注意如果 $X = B = \C$，$\chi(x) = x^2$，$f(x) = \left\vert x \right\vert$，那么在 0 的邻域不存在这样的截面，因为没有平方根的连续选择。
+\end{remark}
+
+虽然免费获得结果很好，但怀疑者可能会指出 \cref{cor:fibrewise_localic_extreme_value} 仍然是构造性点式拓扑的一个结果，那么它对经典数学家有什么用呢？当然，每个构造性结果也是一个经典结果。此外，点集拓扑中的结果通常可以从它们的点式对应物推出。在这种情况下，我们有以下推论（假设经典逻辑）。
+
+\begin{corollary}\label{cor:fibrewise_topological_extreme_value}
+ 设 $\chi\colon X \to B$ 是拓扑空间的一个 proper 开商映射，$f\colon X \to \R$ 是一个连续函数。
+ 那么由 $\rho(b) = \max_{x \in \chi^{-1}(b)} f(x)$ 定义的函数 $\rho\colon B \to \R$ 是连续的。
+\end{corollary}
+\begin{proof}
+ 可以证明，如果拓扑空间之间的连续函数是 proper 或开的，那么对应的 locale 映射也是。
+ 因此，\cref{cor:fibrewise_localic_extreme_value} 适用，我们得到一个从与 $B$ 相关的 locale 到 $\R$ 的映射，这反过来诱导一个连续映射 $s\colon B \to \R$。
+
+ 这个映射 $s$ 根据构造等于 $\rho$，但让我们写出形式细节。
+ 在空间性术语中，映射 $\chi_!$ 只是 $\chi$ 限制到开集的像。
+ 因此，我们有 $s^{-1}( (q, \infty) ) = \chi(f^{-1} (q,\infty) )$，因此 $s(b) > q \iff b \in \chi(f^{-1} (q,\infty) ) \iff \exists x \in \chi^{-1}(b).\ f(x) > q \iff \sup_{x \in \chi^{-1}(b)} f(x) > q$。
+ 因此，$s(b) = \sup_{x \in \chi^{-1}(b)} f(x)$，如所要求。（注意这个上确界确实是最大值，由极值定理，并且因为 $\chi$ 是 proper 的，$\chi^{-1}(\{b\})$ 是紧的。）
+\end{proof}
+
+\begin{remark}
+ 这个结果可以理解为 Berge 最大值定理的一个变体（见 \citet*[Section 17.5]{charalambos2006analysis}），其中紧值对应由 proper 开连续映射的原像给出。
+\end{remark}
+
+因此，构造性方法产生了一个即使对公认的经典数学家也应该有趣的结果。相反，如果不做额外工作，我们无法从经典极值定理得到 \cref{cor:fibrewise_topological_extreme_value}。
+
+\section{进一步阅读}
+
+在这些笔记中，我试图给出构造性点式拓扑的一些味道，以及它相对于经典拓扑学和非拓扑构造性数学方法的一些优势。当然，有很多我无法涵盖的内容。如果你有兴趣了解更多，我鼓励你查看以下资源。
+
+\begin{itemize}
+
+\item \citet*{picado2012book} 是对经典点式拓扑理论的一个很好的介绍。它相当全面，可以作为一个很好的参考。在我推荐的资源中，这对读者要求最低。不幸的是，给出的证明通常是非构造性的，但一旦你对构造性推理更加熟悉，通常不难根据需要将它们构造化。
+
+\item \citet*{manuell2019thesis} 是我的博士论文。背景章节将最有趣。它有一些与这些笔记重叠的地方，但更详细地涵盖了一些主题，如上格。它还包含一个范畴逻辑的速成课程（不过更多细节见 \citet*{pittsLogic}），并给出了一些如何应用于点式拓扑研究的例子。
+
+\item \citet*{henry2016} 提供了局部 Gelfand 对偶的构造性证明，不过最相关的可能是有用的背景材料。它可能比之前的资源更难，但 Henry 通篇构造性地工作，并且讨论的一些内容无法在其他地方找到。
+
+\item \citet*{elephant2} 是一本关于拓扑斯理论的巨大参考书，但 C 部分广泛涉及构造性点式拓扑。它是所有参考中最难的，但它包含大量非常有用的信息。
+\end{itemize}
+
+关于几何逻辑的更多信息，见 \citet*{vickers2014continuity,vickers1997powerlocale}。
+关于构造性点式拓扑的不同但相关的方法，见 \citet*{bauer2009ASD} 和 \citet*{taylor2010analysis} 关于抽象斯通对偶性。
+
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abramsky and Vickers(1993)]{abramsky1993quantales}
+S.~Abramsky and S.~Vickers.
+\newblock Quantales, observational logic and process semantics.
+\newblock \emph{Math. Structures Comput. Sci.}, 3\penalty0 (2):\penalty0
+  161--227, 1993.
+
+\bibitem[Aliprantis and Border(2006)]{charalambos2006analysis}
+C.~D. Aliprantis and K.~C. Border.
+\newblock \emph{Infinite Dimensional Analysis: A Hitchhiker's Guide}.
+\newblock Springer, Heidelberg, 2006.
+
+\bibitem[Bauer(2006)]{bauer2006konig}
+A.~Bauer.
+\newblock K{\"o}nig's lemma and {K}leene tree, 2006.
+\newblock Unpublished notes,
+  \url{http://math.andrej.com/wp-content/uploads/2006/05/kleene-tree.pdf}.
+
+\bibitem[Bauer(2013)]{bauer2013intuitionistic}
+A.~Bauer.
+\newblock Intuitionistic mathematics and realizability in the physical world.
+\newblock In H.~Zenil, editor, \emph{A Computable Universe: Understanding and
+  Exploring Nature as Computation}, pages 143--157. World Scientific, 2013.
+
+\bibitem[Bauer(2017)]{bauer2017stages}
+A.~Bauer.
+\newblock Five stages of accepting constructive mathematics.
+\newblock \emph{Bull. Amer. Math. Soc.}, 54\penalty0 (3):\penalty0 481--498,
+  2017.
+
+\bibitem[Bauer and Taylor(2009)]{bauer2009ASD}
+A.~Bauer and P.~Taylor.
+\newblock The {D}edekind reals in abstract {S}tone duality.
+\newblock \emph{Math. Structures Comput. Sci.}, 19\penalty0 (4):\penalty0
+  757--838, 2009.
+
+\bibitem[Bell et~al.(2001)Bell, DeVidi, and Solomon]{bell2001logical}
+J.~L. Bell, D.~DeVidi, and G.~Solomon.
+\newblock \emph{Logical options: An Introduction to Classical and Alternative
+  Logics}.
+\newblock Broadview Press, Peterborough, 2001.
+
+\bibitem[Escard{\'o}(2004)]{escardo2004synthetic}
+M.~Escard{\'o}.
+\newblock Synthetic topology of data types and classical spaces.
+\newblock \emph{Electron. Notes Theor. Comput. Sci.}, 87:\penalty0 21--156,
+  2004.
+
+\bibitem[Gabbay and Rodrigues(2016)]{gabbay2016elementary}
+D.~M. Gabbay and O.~T. Rodrigues.
+\newblock \emph{Elementary Logic with Applications: A Procedural Perspective
+  for Computer Scientists}.
+\newblock Studies in Logic. College Publications, Milton Keynes, 2016.
+
+\bibitem[Henry(2016)]{henry2016}
+S.~Henry.
+\newblock Localic metric spaces and the localic {G}elfand duality.
+\newblock \emph{Adv. Math.}, 294:\penalty0 634--688, 2016.
+
+\bibitem[Henry(2023)]{henry2016corrected}
+S.~Henry.
+\newblock Localic metric spaces and the localic {G}elfand duality.
+\newblock arXiv version,
+  \href{https://arxiv.org/abs/1411.0898v2}{arXiv:1411.0898v2}, 2023.
+
+\bibitem[Johnstone and Vickers(1991)]{johnstone1991preframe}
+P.~Johnstone and S.~Vickers.
+\newblock Preframe presentations present.
+\newblock In A.~Carboni, M.~C. Pedicchio, and G.~Rosolini, editors,
+  \emph{Category theory: Proceedings of the International Conference held in
+  Como}, volume 1488 of \emph{Lecture Notes in Mathematics}, pages 193--212,
+  Berlin, 1991. Springer.
+
+\bibitem[Johnstone(1985)]{johnstone1985vietoris}
+P.~T. Johnstone.
+\newblock Vietoris locales and localic semilattices.
+\newblock In R.-E. Hoffmann and K.~H. Hofmann, editors, \emph{Continuous
+  lattices and their applications}, volume 101 of \emph{Lecture Notes in Pure
+  and Applied Mathematics}, pages 155--180. Marcel Decker, 1985.
+
+\bibitem[Johnstone(2002)]{elephant2}
+P.~T. Johnstone.
+\newblock \emph{Sketches of an Elephant: A Topos Theory Compendium}, volume~2.
+\newblock Oxford University Press, Oxford, 2002.
+
+\bibitem[Joyal and Tierney(1984)]{galoisTheoryGrothendieck}
+A.~Joyal and M.~Tierney.
+\newblock An extension of the {G}alois theory of {G}rothendieck.
+\newblock \emph{Mem. Amer. Math. Soc.}, 51\penalty0 (309), 1984.
+
+\bibitem[Manuell(2019)]{manuell2019thesis}
+G.~Manuell.
+\newblock \emph{Quantalic spectra of semirings}.
+\newblock PhD thesis, University of Edinburgh, 2019.
+
+\bibitem[Moerdijk(1988)]{moerdijk1988classifying}
+I.~Moerdijk.
+\newblock The classifying topos of a continuous groupoid {I}.
+\newblock \emph{Trans. Amer. Math. Soc.}, 310\penalty0 (2):\penalty0 629--668,
+  1988.
+
+\bibitem[Picado and Pultr(2012)]{picado2012book}
+J.~Picado and A.~Pultr.
+\newblock \emph{Frames and Locales: Topology without Points}.
+\newblock Frontiers in Mathematics. Springer, Basel, 2012.
+
+\bibitem[Pitts(1991)]{pittsLogic}
+A.~M. Pitts.
+\newblock Notes on categorical logic, 1991.
+\newblock Unpublished lecture notes,
+  \url{https://www.cl.cam.ac.uk/~amp12/papers/notcl/notcl.pdf}.
+
+\bibitem[Riehl(2017)]{riehl2017category}
+E.~Riehl.
+\newblock \emph{Category theory in context}.
+\newblock Dover Publications, Mineola, New York, 2017.
+
+\bibitem[Taylor(2010)]{taylor2010analysis}
+P.~Taylor.
+\newblock A lambda calculus for real analysis.
+\newblock \emph{J. Log. Anal.}, 2\penalty0 (5):\penalty0 1--115, 2010.
+
+\bibitem[Troelstra and van Dalen(1988)]{troelstra1988book}
+A.~S. Troelstra and D.~van Dalen.
+\newblock \emph{Constructivism in Mathematics: An Introduction}, volume~1.
+\newblock Elsevier, Amsterdam, 1988.
+
+\bibitem[van Dalen(2001)]{vanDalen2001intuitionistic}
+D.~van Dalen.
+\newblock Intuitionistic logic.
+\newblock In L.~Goble, editor, \emph{The Blackwell Guide to Philosophical
+  Logic}. Blackwell, Oxford, 2001.
+
+\bibitem[Vermeulen(1994)]{vermeulen1994proper}
+J.~J. Vermeulen.
+\newblock Proper maps of locales.
+\newblock \emph{J. Pure Appl. Algebra}, 92\penalty0 (1):\penalty0 79--107,
+  1994.
+
+\bibitem[Vickers(1989)]{vickers1989book}
+S.~Vickers.
+\newblock \emph{Topology via logic}.
+\newblock Cambridge University Press, Cambridge, 1989.
+
+\bibitem[Vickers(1997)]{vickers1997powerlocale}
+S.~Vickers.
+\newblock Constructive points of powerlocales.
+\newblock \emph{Math. Proc. Cambridge Philos. Soc.}, 122\penalty0 (2):\penalty0
+  207--222, 1997.
+
+\bibitem[Vickers(2005)]{vickers2005tychonoff}
+S.~Vickers.
+\newblock Some constructive roads to {T}ychonoff.
+\newblock In L.~Crosilla and P.~Schuster, editors, \emph{From Sets and Types to
+  Topology and Analysis: Towards practicable foundations for constructive
+  mathematics}. Oxford University Press, 2005.
+
+\bibitem[Vickers(2006)]{vickers2006compactness}
+S.~Vickers.
+\newblock Compactness in locales and in formal topology.
+\newblock \emph{Ann. Pure Appl. Logic}, 137\penalty0 (1-3):\penalty0 413--438,
+  2006.
+
+\bibitem[Vickers(2014)]{vickers2014continuity}
+S.~Vickers.
+\newblock Continuity and geometric logic.
+\newblock \emph{J. Appl. Log.}, 12\penalty0 (1):\penalty0 14--27, 2014.
+
+\bibitem[Vickers(2022)]{vickers2022}
+S.~Vickers.
+\newblock Generalized point-free spaces, pointwise.
+\newblock \href{https://arxiv.org/abs/2206.01113}{arXiv:2206.01113}, 2022.
+
+\end{thebibliography}
+
+\end{document}

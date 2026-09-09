@@ -1,0 +1,2149 @@
+\documentclass[12pt,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb, amsthm, amscd, mathtools}
+\usepackage[left = 1cm, right = 1cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+
+\usepackage{fullpage}
+\usepackage{array}
+
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+
+\usepackage{graphicx} % Allows including images
+\graphicspath{{./images/}}
+
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+
+\newlist{descrenum}{enumerate}{1}
+\setlist[descrenum]{
+    label=\textcolor{red}{\arabic*.},  % 标号 1. 2. 变为红色
+    font=\bfseries,
+    align=left,
+    labelsep=*,
+    leftmargin=*,
+    itemindent=0pt,
+    listparindent=0pt,
+}
+
+% 条目标题红色，强制换行
+\newcommand{\descterm}[1]{\mbox{\textcolor{red}{#1}}\\}
+
+\begin{document}
+\begin{descrenum}
+\item\descterm{定义}
+有两种等价的定义: 是的。你这份讲义采用的是一种相当标准、但\textbf{特别强调“单输入位置 substitution + interchange”} 的 multicategory 定义。它和很多教材中写成“一次性把 \(g_1,\ldots,g_n\) 同时代入 \(f\)”的定义是等价的，但表面形式确实不同。
+
+你要找的应该是\textbf{和讲义定义几乎同构（single-input composition）的参考资料}。我查了一下，下面几份尤其合适。
+
+\begin{enumerate}
+    \item \textbf{最推荐：Dominic Verity, \emph{Enriched categories, internal categories and change of base}}
+
+    它先把 multicategory 定义成一个 multigraph，然后：
+    \begin{itemize}
+        \item 每个对象 \(A\) 有 identity；
+        \item 对两个形如
+        \[
+        \vec C\to B
+        \qquad
+        \vec B_0,B,\vec B_1\to A
+        \]
+        的 multimorphism，定义一个 composite，即\textbf{把 \(g\) 插入 \(f\) 的某一个指定输入位置}；
+        \item 明确列出：
+        \begin{itemize}
+            \item identity laws；
+            \item associativity；
+            \item \textbf{interchange law}。
+        \end{itemize}
+    \end{itemize}
+    例如它明确把 substitution 理解为：
+    \begin{quote}
+        “This might think of this as the process of substituting the map \(g\) into the map \(f\).”
+    \end{quote}
+
+    \item \textbf{Levy, \emph{What is a Monoid?}}
+
+    这份更现代，而且它明确说：
+    \begin{quote}
+        “We formulate these notions using composition at a single input; some authors prefer an alternative formulation using simultaneous composition.”
+    \end{quote}
+    然后 Definition 4 直接定义：
+    \[
+    f:\vec c\to x
+    \]
+    和
+    \[
+    g:\vec b,x,\vec d\to y
+    \]
+    可以组合成
+    \[
+    g\circ_x f:\vec b,\vec c,\vec d\to y.
+    \]
+    而且它\textbf{明确列出了你讲义里的四个 axioms}：
+    \begin{itemize}
+        \item Associativity
+        \item Interchange
+        \item Left identity
+        \item Right identity
+    \end{itemize}
+    所以如果你想找“\textbf{为什么讲义会有 interchange，而有些书没有单独写 interchange}”的解释，这份特别有用。([ResearchGate][3])
+  \end{enumerate}
+
+\item\descterm{multigraph}
+你给的链接是 Dominic Verity 的博士论文 \textit{Enriched categories, internal categories and change of base}；TAC 的资料页也确认这篇论文后来作为 \textit{Reprints in Theory and Applications of Categories} 第 20 号重印。(\href{https://doi.org/10.48308/cgasa.2023.104139}{DOI})
+
+如果你问的是\textbf{这篇论文里所使用的 multigraph 的严格定义}，需要先区分一个很重要的点：
+
+\begin{quote}
+这里的 \textbf{multigraph 不是通常图论里的“允许多重边的 graph”}，而是 multicategory 的 underlying “many-input graph”。
+\end{quote}
+
+不过由于你指定的是这篇文献，我建议以它自己的定义和记号为准，而不要用讲义中的定义反推。
+
+\paragraph{严格的形式}
+
+一个 \textbf{multigraph} \(G\) 由以下数据组成：
+
+\begin{enumerate}
+\item 一个对象集合
+\[
+\operatorname{Ob}(G).
+\]
+
+\item 对每一个有限的\textbf{有序对象序列}
+\[
+(A_1,\ldots,A_n)
+\]
+和一个对象 \(B\)，给出一个集合
+\[
+G(A_1,\ldots,A_n;B).
+\]
+\end{enumerate}
+
+元素
+\[
+f\in G(A_1,\ldots,A_n;B)
+\]
+可以写成
+\[
+f:A_1,\ldots,A_n\longrightarrow B.
+\]
+
+\textbf{除此之外没有任何 composition、identity 或 associativity 数据。}
+
+因此可以把它理解成：
+
+\[
+\boxed{
+\text{multigraph}
+=
+\text{objects}
++
+\text{multi-input arrows}
+}
+\]
+
+而
+
+\[
+\boxed{
+\text{multicategory}
+=
+\text{multigraph}
++
+\text{identity}
++
+\text{composition}
++
+\text{axioms}.
+}
+\]
+
+这和你之前那份讲义的第 4 页其实是完全一致的：讲义明确说 “A multigraph comprises” 一个 object set，以及每个 \(A_1,\ldots,A_n,A\) 对应的集合 \(M(A_1,\ldots,A_n;A)\)；随后才加入 units 和 composition 得到 multicategory。
+
+\paragraph{一个容易忽略的细节：\(n=0\)}
+
+这里的 \(n\) 可以是 \(0\)。因此 multigraph 还允许
+\[
+G(;B)
+\]
+这种 \textbf{nullary arrows / operations}。
+
+也就是说，一个 multigraph 中的 arrow 不一定有输入：
+\[
+\varnothing\to B.
+\]
+这点在 multicategory 中也保留下来；例如你之前文档中的
+\[
+f\in M(;A)
+\]
+就是这种情况。
+
+\paragraph{与普通 graph 的关系}
+
+普通 graph 可以粗略写成
+\[
+G(A;B),
+\]
+即每条 arrow 只有\textbf{一个} source。
+
+multigraph 则推广为
+\[
+G(A_1,\ldots,A_n;B).
+\]
+因此 source 不再是一个 object，而是一个\textbf{有序 finite list of objects}。
+
+所以最简洁的严格记法是：
+\[
+\boxed{
+G:
+(A_1,\ldots,A_n;B)
+\longmapsto
+G(A_1,\ldots,A_n;B)
+}
+\]
+其中 \(G(A_1,\ldots,A_n;B)\) 是从输入列表 \((A_1,\ldots,A_n)\) 到输出 \(B\) 的 arrows 的集合。
+
+\item \descterm{morphism of multicategory}
+\begin{figure}[htbp]
+\centering
+%\includegraphics[width=0.75\textwidth]{comp_fill}
+\includegraphics[width=\textwidth]{morphism_multicat}
+\end{figure}
+
+\item \descterm{symmetric multicategory}
+参考: A gentle introduction to Algebraic Operads - Felicia Ferraioli
+
+Introduction to multicategories in logic and computer science - Matt Earnshaw
+
+\textbf{symmetric multicategory（对称多范畴）}可以理解成：
+
+\begin{quote}
+\textbf{multicategory + 每个多态射的输入可以任意置换，而且这个置换必须与复合相容。}
+\end{quote}
+
+讲义的正式定义是 Definition 3.57。
+
+\paragraph{1. 基础数据}
+
+首先有一个 multicategory \(\mathcal C\)，即：
+
+\begin{enumerate}
+\item 对象集合 \(\operatorname{Ob}(\mathcal C)\)；
+\item 对任意对象
+\[
+a_1,\dots,a_n,a
+\]
+有一个 Hom-set
+\[
+\operatorname{Hom}(a_1,\dots,a_n;a),
+\]
+其中元素可以看成一个 \(n\)-输入、1-输出的 operation；
+\item 有多元复合
+\[
+\theta\circ(\theta_1,\dots,\theta_n);
+\]
+\item 每个对象 \(a\) 有单位
+\[
+1_a\in\operatorname{Hom}(a;a).
+\]
+\end{enumerate}
+
+复合满足\textbf{结合律和单位律}。
+
+\paragraph{2. symmetric 的额外结构：\(S_n\)-作用}
+
+对于
+\[
+\theta\in\operatorname{Hom}(a_1,\dots,a_n;a)
+\]
+和任意 permutation \(\sigma\in S_n\)，必须有一个 operation
+\[
+\theta\cdot\sigma
+\in
+\operatorname{Hom}
+(a_{\sigma(1)},\dots,a_{\sigma(n)};a).
+\]
+
+也就是说，\textbf{置换输入的顺序，同时得到一个相应的 operation}。
+
+这里采用的是 \textbf{right action}，所以满足
+\[
+(\theta\cdot\sigma)\cdot\tau
+=
+\theta\cdot(\sigma\circ\tau),
+\qquad
+\theta\cdot\operatorname{id}=\theta.
+\]
+
+因此可以把它记成
+\[
+S_n\curvearrowright
+\operatorname{Hom}(a_1,\dots,a_n;a),
+\]
+不过严格说，由于输入对象也被置换，它实际上是一族
+\[
+\operatorname{Hom}(a_1,\dots,a_n;a)
+\longrightarrow
+\operatorname{Hom}(a_{\sigma(1)},\dots,a_{\sigma(n)};a)
+\]
+的双射。其逆映射由 \(\sigma^{-1}\) 给出。
+
+\paragraph{3. 最关键的 axiom：equivariance}
+
+这是 symmetric multicategory 相比普通 multicategory 真正增加的核心条件。
+
+设
+\[
+\theta:a_1,\dots,a_n\to a
+\]
+以及
+\[
+\theta_i:a_{i1},\dots,a_{ik_i}\to a_i.
+\]
+
+现在：
+
+\begin{itemize}
+\item 对顶层 operation \(\theta\) 做 \(\sigma\in S_n\)；
+\item 对每个内部 operation \(\theta_i\) 做
+  \(\pi_i\in S_{k_i}\)。
+\end{itemize}
+
+那么必须满足：
+\[
+\boxed{
+(\theta\cdot\sigma)
+\circ
+\bigl(
+\theta_{\sigma(1)}\cdot\pi_{\sigma(1)},
+\dots,
+\theta_{\sigma(n)}\cdot\pi_{\sigma(n)}
+\bigr)
+=
+\bigl(\theta\circ(\theta_1,\dots,\theta_n)\bigr)
+\cdot
+\bigl(\sigma\circ(\pi_1,\dots,\pi_n)\bigr)
+}
+\]
+
+右边的
+\[
+\sigma\circ(\pi_1,\dots,\pi_n)
+\in S_{k_1+\cdots+k_n}
+\]
+就是把\textbf{外层 permutation \(\sigma\)} 和每个 block 内的 \textbf{\(\pi_i\)} 合起来得到的总 permutation。讲义把它称为对称群中的 permutation composition。
+
+直观上就是：
+
+\begin{quote}
+\textbf{先交换树的分支、再交换每个分支内部的输入，和最后把整个复合结果的所有输入按照对应的总 permutation 来交换，是同一件事。}
+\end{quote}
+
+\paragraph{4. unit 也要与 symmetry 相容}
+
+因为
+\[
+1_a\in\operatorname{Hom}(a;a)
+\]
+只有一个输入，而 \(S_1\) 是平凡群，所以要求
+\[
+1_a\cdot\operatorname{id}=1_a.
+\]
+
+\paragraph{一句话的严格总结}
+
+因此，可以把 Definition 3.57 压缩成：
+\[
+\boxed{
+\text{symmetric multicategory}
+=
+\text{multicategory}
++
+\text{input permutations}
++
+\text{group-action axioms}
++
+\text{composition equivariance}.
+}
+\]
+
+其中最重要的数据结构是
+\[
+\operatorname{Hom}(a_1,\ldots,a_n;a)
+\]
+以及
+\[
+\theta\mapsto\theta\cdot\sigma,
+\]
+而最重要的新公理就是上面的 \textbf{equivariance law}。
+
+最后，讲义中特别强调：
+\[
+\boxed{\text{symmetric operad}
+=
+\text{symmetric multicategory with exactly one object}.}
+\]
+
+如果只有一个对象 \(a\)，那么
+\[
+P(n)=\operatorname{Hom}(
+\underbrace{a,\dots,a}_{n};a),
+\]
+于是就得到通常的 symmetric operad。
+
+先把书里的 equivariance 公式完整写出来，然后\textbf{逐个符号拆开}。书中 Definition 3.57 给出的公式是：
+
+\[
+(\theta\cdot\sigma)
+\circ
+\bigl(
+\theta_{\sigma(1)}\cdot\pi_{\sigma(1)},
+\dots,
+\theta_{\sigma(n)}\cdot\pi_{\sigma(n)}
+\bigr)
+=
+\bigl(\theta\circ(\theta_1,\dots,\theta_n)\bigr)
+\cdot
+\bigl(\sigma\circ(\pi_1,\dots,\pi_n)\bigr).
+\]
+
+\paragraph{1. 先把所有对象摆出来}
+
+设
+\[
+\theta\in\operatorname{Hom}(a_1,\dots,a_n;a)
+\]
+也就是说，\(\theta\) 是一个 \textbf{\(n\)-输入 operation}：
+\[
+\boxed{
+a_1,\dots,a_n
+\xrightarrow{\theta}
+a
+}
+\]
+然后每个输入 \(a_i\) 本身又由一个 operation \(\theta_i\) 产生：
+\[
+\theta_i\in
+\operatorname{Hom}(a_{i1},\dots,a_{ik_i};a_i).
+\]
+
+画成树就是：
+
+\begin{verbatim}
+              θ
+        /  /  |  \  \
+      θ₁ θ₂  θ₃ ... θₙ
+\end{verbatim}
+
+其中
+\[
+\theta_i:
+a_{i1},\dots,a_{ik_i}\longrightarrow a_i.
+\]
+所以先 compose：
+\[
+\theta\circ(\theta_1,\dots,\theta_n)
+\]
+得到一个总 operation：
+\[
+a_{11},\dots,a_{1k_1},
+a_{21},\dots,a_{2k_2},
+\dots,
+a_{n1},\dots,a_{nk_n}
+\longrightarrow a.
+\]
+
+\paragraph{2. \(\sigma\) 是“外层输入”的 permutation}
+
+取
+\[
+\sigma\in S_n.
+\]
+它只负责重新排列 \(\theta\) 的 \textbf{\(n\) 个输入位置}。
+
+原来：
+\[
+\theta:
+(a_1,a_2,\dots,a_n)\to a.
+\]
+作用 \(\sigma\) 后：
+\[
+\theta\cdot\sigma:
+(a_{\sigma(1)},a_{\sigma(2)},\dots,a_{\sigma(n)})\to a.
+\]
+所以：
+\[
+\boxed{
+\theta
+\overset{\sigma}{\longrightarrow}
+\theta\cdot\sigma
+}
+\]
+直观上就是：
+\begin{quote}
+\textbf{把外层 \(\theta\) 的几个“子树”换位置。}
+\end{quote}
+注意书里采用的是 \textbf{right action}：
+\[
+(\theta\cdot\sigma)\cdot\tau
+=
+\theta\cdot(\sigma\circ\tau).
+\]
+
+\paragraph{3. \(\pi_i\) 是“每个内部 operation 自己的 permutation”}
+
+对于每个
+\[
+\theta_i:
+(a_{i1},\dots,a_{ik_i})\to a_i
+\]
+我们还可以取
+\[
+\pi_i\in S_{k_i}.
+\]
+于是
+\[
+\theta_i\cdot\pi_i
+\]
+就是把 \textbf{\(\theta_i\) 自己的输入}重新排列：
+\[
+(a_{i1},\dots,a_{ik_i})
+\longmapsto
+(a_{i,\pi_i(1)},\dots,a_{i,\pi_i(k_i)}).
+\]
+
+因此这里其实有两层 permutation：
+\[
+\boxed{\sigma\in S_n}
+\]
+控制\textbf{外层}的 \(n\) 个 slot；
+而
+\[
+\boxed{\pi_i\in S_{k_i}}
+\]
+控制第 \(i\) 个子 operation 内部的 \(k_i\) 个 slot。
+
+\paragraph{4. 看公式左边}
+
+公式左边：
+\[
+(\theta\cdot\sigma)
+\circ
+\bigl(
+\theta_{\sigma(1)}\cdot\pi_{\sigma(1)},
+\dots,
+\theta_{\sigma(n)}\cdot\pi_{\sigma(n)}
+\bigr).
+\]
+
+我们一步一步看。
+
+\begin{enumerate}
+\item 先把 \(\theta\) 的输入 permute：
+\[
+\theta
+\quad\longrightarrow\quad
+\theta\cdot\sigma.
+\]
+所以外层现在期待的是：
+\[
+a_{\sigma(1)},a_{\sigma(2)},\dots,a_{\sigma(n)}.
+\]
+
+\item 因此子 operation 也必须跟着换位置。原来是
+\[
+(\theta_1,\theta_2,\dots,\theta_n).
+\]
+现在必须变成：
+\[
+(\theta_{\sigma(1)},\theta_{\sigma(2)},\dots,\theta_{\sigma(n)}).
+\]
+否则类型根本对不上。
+
+\item 每个子 operation 自己还可以 permute，所以实际代进去的是
+\[
+\theta_{\sigma(1)}\cdot\pi_{\sigma(1)},
+\dots,
+\theta_{\sigma(n)}\cdot\pi_{\sigma(n)}.
+\]
+\end{enumerate}
+
+于是左边就是：
+\[
+\boxed{
+\text{先 permute 外层，再 permute 每个子树，然后 compose}
+}
+\]
+
+\paragraph{5. 右边在干什么？}
+
+右边：
+\[
+\bigl(\theta\circ(\theta_1,\dots,\theta_n)\bigr)
+\cdot
+\bigl(\sigma\circ(\pi_1,\dots,\pi_n)\bigr).
+\]
+
+这里先做：
+\[
+\theta\circ(\theta_1,\dots,\theta_n).
+\]
+也就是：
+\begin{verbatim}
+              θ
+        /  /  |  \  \
+      θ₁ θ₂  θ₃ ... θₙ
+\end{verbatim}
+得到一个大 operation：
+\[
+\Theta:
+(a_{11},\dots,a_{1k_1},
+a_{21},\dots,a_{2k_2},
+\dots,
+a_{n1},\dots,a_{nk_n})
+\to a.
+\]
+然后右边对这个\textbf{整体 operation}施加一个 permutation：
+\[
+\sigma\circ(\pi_1,\dots,\pi_n).
+\]
+
+所以右边的意思是：
+\[
+\boxed{
+\text{先 compose 整棵树，再对所有 leaves 做一次整体 permutation}
+}
+\]
+
+\paragraph{6. 最关键：\(\sigma\circ(\pi_1,\dots,\pi_n)\) 到底是什么？}
+
+这是整个公式最容易卡住的地方。
+
+它不是普通意义上的
+\[
+\sigma\circ\pi_i.
+\]
+而是一个作用在
+\[
+k_1+\cdots+k_n
+\]
+个 leaves 上的 \textbf{block permutation}。
+
+例如假设：
+\[
+n=3,
+\qquad
+k_1=2,\quad k_2=3,\quad k_3=2.
+\]
+那么 leaves 原来排列成三个 block：
+\[
+\underbrace{11,12}_{\theta_1}
+\quad
+\underbrace{21,22,23}_{\theta_2}
+\quad
+\underbrace{31,32}_{\theta_3}.
+\]
+也就是：
+\[
+[11,12\mid21,22,23\mid31,32].
+\]
+
+\paragraph{7. \(\sigma\) 做什么？}
+
+假设
+\[
+\sigma=(1\ 2\ 3)\text{ 的某种排列}
+\]
+比如把 block 顺序变成
+\[
+[3,1,2].
+\]
+那么三个 block 变成：
+\[
+[31,32
+\mid
+11,12
+\mid
+21,22,23].
+\]
+注意：
+\begin{quote}
+\(\sigma\) \textbf{移动的是整个 block}，不是单独移动 leaf。
+\end{quote}
+
+\paragraph{8. \(\pi_i\) 又做什么？}
+
+假设：
+\[
+\pi_1\in S_2,\qquad
+\pi_2\in S_3,\qquad
+\pi_3\in S_2.
+\]
+那么它们分别在自己的 block 内部操作：
+\[
+\theta_1:
+[11,12]\mapsto[12,11],
+\]
+\[
+\theta_2:
+[21,22,23]\mapsto[23,21,22],
+\]
+\[
+\theta_3:
+[31,32]\mapsto[32,31].
+\]
+
+因此整体效果是：
+\[
+[11,12
+\mid
+21,22,23
+\mid
+31,32]
+\]
+先 block permutation：
+\[
+[31,32
+\mid
+11,12
+\mid
+21,22,23]
+\]
+再各 block 内 permutation：
+\[
+[32,31
+\mid
+12,11
+\mid
+23,21,22].
+\]
+
+这整个 permutation 就是
+\[
+\boxed{\sigma\circ(\pi_1,\pi_2,\pi_3)}.
+\]
+书中把它称为 induced/block permutation。
+
+\paragraph{9. 所以 equivariance 真正表达的东西}
+
+现在可以把公式压缩成一句话：
+\[
+\boxed{
+\begin{array}{c}
+\text{先交换/排列树的内部节点}\\
+\text{再把树 compose}
+\end{array}
+=
+\begin{array}{c}
+\text{先 compose 成一棵大树}\\
+\text{再统一排列所有 leaves}
+\end{array}
+}
+\]
+即：
+\[
+\boxed{
+\text{permutation commutes with composition}
+}
+\]
+但要特别注意：不是说 permutation 和 composition \textbf{完全普通地交换}，而是右边的 permutation 必须变成那个 induced block permutation：
+\[
+\sigma,\pi_1,\ldots,\pi_n
+\quad\leadsto\quad
+\sigma\circ(\pi_1,\ldots,\pi_n).
+\]
+
+\paragraph{10. 一张图记住它}
+
+左边：
+\begin{verbatim}
+                θ·σ
+             /    |    \
+          θσ(1)  θσ(2) ... θσ(n)
+            ↕       ↕          ↕
+          πσ(1)   πσ(2)      πσ(n)
+
+                 ↓ compose
+
+              一个大 operation
+\end{verbatim}
+
+右边：
+\begin{verbatim}
+                θ
+             /  |  \
+           θ₁  θ₂ ... θₙ
+
+                 ↓ compose
+
+          一个大的 operation
+
+                 ↓
+       σ ∘ (π₁,...,πₙ)
+
+        = permutation of ALL leaves
+\end{verbatim}
+
+而 equivariance 说：
+\[
+\boxed{\text{左边得到的 operation = 右边得到的 operation}.}
+\]
+
+这正是 Definition 3.57 的 composition equivariance 条件。
+
+\item 标准意义下，cartesian multicategory 一定是 symmetric multicategory；cartesian 结构是在 symmetric multicategory 之上进一步加入变量重复和删除的能力
+
+\begin{enumerate}
+
+    \item \textbf{Cartesian 的核心：任意函数都可以重排输入}
+    
+    nLab 的关键定义是：
+    
+    对于每一个函数
+    \[
+    \boxed{
+    \sigma:\{1,\ldots,m\}\longrightarrow\{1,\ldots,n\},
+    }
+    \]
+    以及对象
+    \[
+    A_1,\ldots,A_n,B,
+    \]
+    给出一个 operation
+    \[
+    \boxed{
+    -\cdot\sigma:
+    M(A_{\sigma(1)},\ldots,A_{\sigma(m)};B)
+    \longrightarrow
+    M(A_1,\ldots,A_n;B).
+    }
+    \tag{C}
+    \]
+    
+    注意这里和 symmetric multicategory 有一个非常重要的区别：
+    
+    \[
+    \sigma:m\to n
+    \]
+    
+    \textbf{不要求是双射。}
+    
+    因此它可以：
+    \begin{itemize}
+        \item 是 permutation：交换输入；
+        \item 不是 injective：复制输入；
+        \item 不是 surjective：引入一个没有被使用的输入，即 weakening；
+        \item 任意函数：同时允许交换、复制、删除。
+    \end{itemize}
+    这正是 nLab 所说的 ``action of the faithful cartesian club of functions''。
+    
+    \item \textbf{为什么这个方向可以产生 contraction 和 weakening？}
+    
+    例如取
+    \[
+    \sigma:\{1\}\to\{1,2\},
+    \qquad
+    \sigma(1)=1.
+    \]
+    那么
+    \[
+    -\cdot\sigma:
+    M(A_1;B)
+    \to
+    M(A_1,A_2;B).
+    \]
+    这就是 \textbf{weakening}：
+    \[
+    f:A\to B
+    \quad\leadsto\quad
+    f:A,C\to B.
+    \]
+    也就是说，增加一个没有被使用的变量。
+    
+    另一方面，取
+    \[
+    \sigma:\{1,2\}\to\{1\},
+    \qquad
+    \sigma(1)=\sigma(2)=1.
+    \]
+    则
+    \[
+    -\cdot\sigma:
+    M(A;B)
+    \to
+    M(A,A;B).
+    \]
+    这就是 \textbf{contraction / duplication}：
+    \[
+    f:A\to B
+    \quad\leadsto\quad
+    f:A,A\to B.
+    \]
+    因此：
+    \[
+    \boxed{
+    \text{任意函数作用}
+    =
+    \text{exchange + weakening + contraction}.
+    }
+    \]
+    nLab 的“explicit”定义正是先把 duplication 和 deletion 单独描述出来：它给出 contraction
+    \[
+    M(\ldots,c,c,\ldots;d)
+    \to
+    M(\ldots,c,\ldots;d)
+    \]
+    以及 weakening
+    \[
+    M(\ldots,\widehat c,\ldots;d)
+    \to
+    M(\ldots,c,\widehat{\phantom c},\ldots;d),
+    \]
+    并要求满足相应的 evident axioms。
+    
+    不过，如果追求\textbf{严格而不遗漏 axioms}，使用下面的“任意函数作用”版本更方便。
+    
+    \item \textbf{第一组 axiom：identity}
+    
+    对任意
+    \[
+    f\in M(A_1,\ldots,A_n;B),
+    \]
+    令
+    \[
+    \mathrm{id}_{[n]}:\{1,\ldots,n\}\to\{1,\ldots,n\}
+    \]
+    为恒等函数。
+    
+    要求
+    \[
+    \boxed{
+    f\cdot\mathrm{id}_{[n]}=f.
+    }
+    \tag{C1}
+    \]
+    这就是 nLab 明确列出的第一条 axiom。
+    
+    \item \textbf{第二组 axiom：函数作用的 associativity}
+    
+    设
+    \[
+    \sigma:\{1,\ldots,m\}\to\{1,\ldots,n\},
+    \]
+    以及
+    \[
+    \tau:\{1,\ldots,\ell\}\to\{1,\ldots,m\}.
+    \]
+    如果
+    \[
+    f\in
+    M(A_{\sigma(1)},\ldots,A_{\sigma(m)};B),
+    \]
+    那么先作用 \(\sigma\)，再作用 \(\tau\)，应该等于直接作用复合函数：
+    \[
+    \boxed{
+    f\cdot(\sigma\circ\tau)
+    =
+    (f\cdot\sigma)\cdot\tau.
+    }
+    \tag{C2}
+    \]
+    注意方向：
+    \[
+    \ell\xrightarrow{\tau}m\xrightarrow{\sigma}n,
+    \]
+    所以
+    \[
+    \sigma\circ\tau:\ell\to n.
+    \]
+    这与 nLab 的公式完全一致：
+    \[
+    f\cdot(\sigma\circ\tau)
+    =
+    (f\cdot\sigma)\cdot\tau.
+    \]
+    因此实际上每个
+    \[
+    M(-;B)
+    \]
+    都是关于有限集合函数的一个\textbf{反变式/右作用结构}（具体说法取决于你把有限集合的函数范畴记作哪一个方向）。
+    
+    \item \textbf{第三组 axiom：inner composition / substitution compatibility}
+    
+    这是最重要的一条。
+    
+    设
+    \[
+    g\in M(A_1,\ldots,A_n;B)
+    \]
+    以及
+    \[
+    f_i\in
+    M(A_{i,\sigma_i(1)},\ldots,A_{i,\sigma_i(k_i)};A_i),
+    \]
+    其中
+    \[
+    \sigma_i:\{1,\ldots,k_i\}\to\{1,\ldots,n_i\}.
+    \]
+    为了避免符号过载，我们先令
+    \[
+    \Gamma_i=(C_{i1},\ldots,C_{in_i}),
+    \]
+    并且
+    \[
+    f_i\in
+    M(C_{i,\sigma_i(1)},\ldots,C_{i,\sigma_i(k_i)};A_i).
+    \]
+    那么每一个 \(f_i\) 都可以通过 \(\sigma_i\) 扩充为
+    \[
+    f_i\cdot\sigma_i
+    \in
+    M(C_{i1},\ldots,C_{in_i};A_i).
+    \]
+    nLab 的 composition–function-action compatibility 要求：
+    \[
+    \boxed{
+    g\circ
+    (f_1\cdot\sigma_1,\ldots,f_n\cdot\sigma_n)
+    =
+    \bigl(g\circ(f_1,\ldots,f_n)\bigr)
+    \cdot
+    (\sigma_1+\cdots+\sigma_n).
+    }
+    \tag{C3}
+    \]
+    这就是 nLab explicit definition 中的第三条公式。
+    
+    这里
+    \[
+    \sigma_1+\cdots+\sigma_n
+    \]
+    是这些函数的 \textbf{block sum}。
+    
+    \item \textbf{什么是 \(\sigma_1+\cdots+\sigma_n\)？}
+    
+    假设
+    \[
+    \sigma_i:
+    \{1,\ldots,k_i\}
+    \to
+    \{1,\ldots,n_i\}.
+    \]
+    那么
+    \[
+    \sigma_1+\cdots+\sigma_n
+    \]
+    是
+    \[
+    \{1,\ldots,k_1+\cdots+k_n\}
+    \to
+    \{1,\ldots,n_1+\cdots+n_n\}
+    \]
+    定义为在第 \(i\) 个 block 上执行 \(\sigma_i\)。
+    
+    更明确地：
+    \[
+    \boxed{
+    (\sigma_1+\cdots+\sigma_n)
+    \bigl(
+    (k_1+\cdots+k_{i-1})+j
+    \bigr)
+    =
+    (n_1+\cdots+n_{i-1})
+    +
+    \sigma_i(j).
+    }
+    \]
+    
+    因此交换图是
+    \[
+    \begin{CD}
+    \displaystyle
+    M(A_1,\ldots,A_n;B)
+    \times
+    \prod_{i=1}^n
+    M(\Gamma_i^{\sigma_i};A_i)
+    \\
+    @V{
+    \mathrm{id}\times
+    \prod_i(-\cdot\sigma_i)
+    }VV
+    \\
+    \displaystyle
+    M(A_1,\ldots,A_n;B)
+    \times
+    \prod_{i=1}^n
+    M(\Gamma_i;A_i)
+    @>{\circ}>>
+    M(\Gamma_1,\ldots,\Gamma_n;B)
+    \\
+    @. @A{-\cdot(\sigma_1+\cdots+\sigma_n)}AA
+    \\
+    @. M(\Gamma_1^{\sigma_1},\ldots,\Gamma_n^{\sigma_n};B).
+    \end{CD}
+    \]
+    
+    换句话说：
+    \[
+    \boxed{
+    \text{先在每个 subterm 内做 contraction/weakening}
+    \quad=\quad
+    \text{composition 后在整体 context 上做相应的函数作用}.
+    }
+    \]
+    
+    \item \textbf{第四组 axiom：outer composition compatibility}
+    
+    这是另一个容易漏掉的 axiom。
+    
+    设
+    \[
+    g\in
+    M(A_1,\ldots,A_n;B)
+    \]
+    而
+    \[
+    \sigma:\{1,\ldots,m\}\to\{1,\ldots,n\}.
+    \]
+    因此
+    \[
+    g\cdot\sigma
+    \in
+    M(A_{\sigma(1)},\ldots,A_{\sigma(m)};B).
+    \]
+    现在对每个 \(i=1,\ldots,n\)，设
+    \[
+    f_i\in M(\Gamma_i;A_i),
+    \]
+    其中
+    \[
+    k_i:=|\Gamma_i|.
+    \]
+    于是左边可以形成
+    \[
+    (g\cdot\sigma)
+    \circ
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)}).
+    \]
+    另一方面，
+    \[
+    g\circ(f_1,\ldots,f_n)
+    \]
+    先得到一个 operation，然后再对总输入进行一个特殊的 block function。
+    
+    nLab 给出的 axiom 是
+    \[
+    \boxed{
+    (g\cdot\sigma)
+    \circ
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)})
+    =
+    \bigl(
+    g\circ(f_1,\ldots,f_n)
+    \bigr)
+    \cdot
+    \bigl(
+    \sigma\wr(k_1,\ldots,k_n)
+    \bigr).
+    }
+    \tag{C4}
+    \]
+    这就是 Cartesian multicategory 中最关键、也最容易被遗漏的第二个 composition–symmetry compatibility。
+    
+    \item \textbf{block function \(\sigma\wr(k_1,\ldots,k_n)\)}
+    
+    这里
+    \[
+    \sigma:
+    \{1,\ldots,m\}\to\{1,\ldots,n\}.
+    \]
+    因此
+    \[
+    \sigma\wr(k_1,\ldots,k_n)
+    :
+    \{1,\ldots,
+    k_{\sigma(1)}+\cdots+k_{\sigma(m)}
+    \}
+    \to
+    \{1,\ldots,k_1+\cdots+k_n\}.
+    \]
+    它把
+    \[
+    k_{\sigma(1)},\ldots,k_{\sigma(m)}
+    \]
+    这些 blocks 放回原来的
+    \[
+    k_1,\ldots,k_n
+    \]
+    位置。
+    
+    nLab 把它定义为复合
+    \[
+    \begin{aligned}
+    &
+    \{1,\ldots,k_{\sigma(1)}+\cdots+k_{\sigma(m)}\}
+    \\
+    &\cong
+    \{1,\ldots,k_{\sigma(1)}\}
+    +\cdots+
+    \{1,\ldots,k_{\sigma(m)}\}
+    \\
+    &\xrightarrow{\widehat{\sigma}}
+    \{1,\ldots,k_1\}
+    +\cdots+
+    \{1,\ldots,k_n\}
+    \\
+    &\cong
+    \{1,\ldots,k_1+\cdots+k_n\}.
+    \end{aligned}
+    \]
+    其中 \(\widehat{\sigma}\) 把第 \(j\) 个 component 中的 \(r\) 映到第 \(\sigma(j)\) 个 component 中的 \(r\)。
+    
+    这实际上就是一个 \textbf{variable-level substitution of contexts}。
+    
+    \item \textbf{C4 的交换图}
+    
+    可以把第四条写成下面这个严格交换图：
+    
+    \[
+    \begin{CD}
+    M(A_1,\ldots,A_n;B)
+    \times
+    \displaystyle\prod_{i=1}^{n}M(\Gamma_i;A_i)
+    \\
+    @V{
+    (-\cdot\sigma)\times
+    (f_1,\ldots,f_n)\mapsto
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)})
+    }VV
+    \\
+    M(A_{\sigma(1)},\ldots,A_{\sigma(m)};B)
+    \times
+    \displaystyle\prod_{j=1}^{m}M(\Gamma_{\sigma(j)};A_{\sigma(j)})
+    \\
+    @V{\circ}VV
+    \\
+    M(\Gamma_{\sigma(1)},\ldots,\Gamma_{\sigma(m)};B)
+    \\
+    @A{-\cdot(\sigma\wr(k_1,\ldots,k_n))}AA
+    \\
+    M(\Gamma_1,\ldots,\Gamma_n;B).
+    \end{CD}
+    \]
+    
+    等价地说：
+    \[
+    \boxed{
+    \begin{aligned}
+    &
+    (g\cdot\sigma)
+    \circ
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)})
+    \\
+    &\qquad=
+    \bigl(g\circ(f_1,\ldots,f_n)\bigr)
+    \cdot
+    \bigl(\sigma\wr(k_1,\ldots,k_n)\bigr).
+    \end{aligned}
+    }
+    \]
+    
+    \item \textbf{因此，nLab 意义下的严格定义}
+    
+    综合起来：
+    
+    \begin{quote}
+    \textbf{Cartesian multicategory} 是一个 multicategory \(M\)，配备对于每一个有限集合函数
+    \[
+    \sigma:\{1,\ldots,m\}\to\{1,\ldots,n\}
+    \]
+    的 reindexing operation
+    \[
+    -\cdot\sigma:
+    M(A_{\sigma(1)},\ldots,A_{\sigma(m)};B)
+    \to
+    M(A_1,\ldots,A_n;B),
+    \]
+    满足 identity、composition of functions，以及上述两条与 multicategory composition 相容的 equivariance laws。
+    \end{quote}
+    
+    即完整地：
+    
+    \[
+    \boxed{
+    \begin{array}{ll}
+    \mathrm{(C1)}
+    &
+    f\cdot\mathrm{id}=f,
+    \\[4pt]
+    \mathrm{(C2)}
+    &
+    f\cdot(\sigma\circ\tau)
+    =
+    (f\cdot\sigma)\cdot\tau,
+    \\[4pt]
+    \mathrm{(C3)}
+    &
+    g\circ(f_1\cdot\sigma_1,\ldots,f_n\cdot\sigma_n)
+    =
+    (g\circ(f_1,\ldots,f_n))
+    \cdot
+    (\sigma_1+\cdots+\sigma_n),
+    \\[4pt]
+    \mathrm{(C4)}
+    &
+    (g\cdot\sigma)
+    \circ
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)})
+    =
+    (g\circ(f_1,\ldots,f_n))
+    \cdot
+    (\sigma\wr(k_1,\ldots,k_n)).
+    \end{array}
+    }
+    \]
+    
+    这四条就是 nLab 给出的 \textbf{cartesian multicategory 的“club of functions”版本的完整 axiomatics}。
+    
+    \item \textbf{与 symmetric multicategory 的关系}
+    
+    这个定义可以非常漂亮地理解成：
+    
+    \[
+    \boxed{
+    \text{symmetric multicategory}
+    +
+    \text{arbitrary reindexing}
+    }
+    \]
+    
+    因为当
+    \[
+    \sigma:\{1,\ldots,n\}\overset{\cong}{\longrightarrow}\{1,\ldots,n\}
+    \]
+    是 bijection 时，\(-\cdot\sigma\) 就只是 permutation/exchange。
+    
+    而允许所有函数以后，就自动获得：
+    
+    \[
+    \boxed{
+    \text{exchange}
+    +
+    \text{weakening}
+    +
+    \text{contraction}.
+    }
+    \]
+    
+    所以在逻辑语言里：
+    
+    \[
+    \begin{array}{ccl}
+    \text{symmetric multicategory}
+    &\leftrightarrow&
+    \text{exchange}
+    \\[2mm]
+    \text{cartesian multicategory}
+    &\leftrightarrow&
+    \text{exchange + weakening + contraction}.
+    \end{array}
+    \]
+    
+    这也正好对应你上传的讲义最后的总结：planar multicategories 对应 substructural/context-sensitive 情形，symmetric multicategories 捕捉 exchange，而 \textbf{cartesian multicategories capture usual logic / algebraic theories}。
+    
+    \item \textbf{一个非常重要的概念区别}
+    
+    nLab 还给出了另一种等价 presentation：不把 symmetry、contraction、weakening 作为额外数据，而是直接给每个 context
+    \[
+    c_1,\ldots,c_n
+    \]
+    projection
+    \[
+    \pi_i\in
+    M(c_1,\ldots,c_n;c_i)
+    \]
+    以及 substitution
+    \[
+    \circ:
+    M(d_1,\ldots,d_n;e)
+    \times
+    \prod_i M(c_1,\ldots,c_m;d_i)
+    \to
+    M(c_1,\ldots,c_m;e),
+    \]
+    满足
+    \[
+    f\circ(\pi_i)_i=f
+    \]
+    和
+    \[
+    \pi_i\circ(f_1,\ldots,f_n)=f_i,
+    \]
+    以及 associativity。nLab 称这与上面的 cartesian-multicategory presentation \textbf{equivalent}，并指出这就是 abstract clone 风格的定义。
+    
+    这一区别很重要：\textbf{“任意有限函数作用”版本更适合你现在讨论的 symmetric multicategory → cartesian multicategory 的关系；“projection + substitution”版本更适合逻辑/clone 的语义。}
+    
+    如果你愿意继续，我建议下一步直接做这两个方向之一：
+    \begin{itemize}
+        \item 把 C1--C4 全部改写成你上一问的 \(\#_Y\) 单槽 composition notation，并画出每一个严格交换图。
+        \item 证明“任意函数作用”版本 ⇔ “symmetric + contraction + weakening”版本，逐条构造所有 axioms。
+    \end{itemize}
+\end{enumerate}
+
+\begin{enumerate}
+    \item 可以把这两个概念理解成：
+    \begin{itemize}
+        \item \textbf{block sum}：把几个函数分别放在几个“区块”里，形成一个大函数。
+        \item \textbf{block function}（这里指 \(\sigma\wr(k_1,\ldots,k_n)\)）：把“区块本身”重新排列，同时把区块里面的元素原封不动地带过去。
+    \end{itemize}
+    这两个概念看起来很像，但作用完全不同。
+    
+    \item \textbf{Block sum：把几个函数“并排放起来”}
+    
+    先看最简单的例子。
+    
+    设
+    \[
+    \sigma_1:\{1,2\}\to\{1,2,3\},
+    \]
+    定义
+    \[
+    \sigma_1(1)=1,\qquad \sigma_1(2)=3.
+    \]
+    再设
+    \[
+    \sigma_2:\{1,2,3\}\to\{1,2\},
+    \]
+    定义
+    \[
+    \sigma_2(1)=2,\qquad
+    \sigma_2(2)=1,\qquad
+    \sigma_2(3)=2.
+    \]
+    我们想把这两个函数合并成一个函数：
+    \[
+    \sigma_1+\sigma_2.
+    \]
+    domain 是
+    \[
+    \{1,2\}+\{1,2,3\},
+    \]
+    也就是把它看成一个有两个 block 的集合：
+    \[
+    \underbrace{1,2}_{\text{第1 block}}
+    \quad
+    \underbrace{3,4,5}_{\text{第2 block}}.
+    \]
+    codomain 是
+    \[
+    \{1,2,3\}+\{1,2\},
+    \]
+    也就是
+    \[
+    \underbrace{1,2,3}_{\text{第1 block}}
+    \quad
+    \underbrace{4,5}_{\text{第2 block}}.
+    \]
+    那么
+    \[
+    \sigma_1+\sigma_2:
+    \{1,\ldots,5\}\to\{1,\ldots,5\}
+    \]
+    就是
+    \[
+    \begin{array}{c|ccccc}
+    x&1&2&3&4&5\\
+    \hline
+    (\sigma_1+\sigma_2)(x)&1&3&5&4&5
+    \end{array}
+    \]
+    为什么？
+    
+    第一 block 中：
+    \[
+    1\mapsto1,\qquad2\mapsto3.
+    \]
+    第二 block 中，我们先按照 \(\sigma_2\)：
+    \[
+    1\mapsto2,\quad
+    2\mapsto1,\quad
+    3\mapsto2,
+    \]
+    然后加上第一 block 的 offset \(3\)：
+    \[
+    \begin{aligned}
+    3&\mapsto 3+2=5,\\
+    4&\mapsto 3+1=4,\\
+    5&\mapsto 3+2=5.
+    \end{aligned}
+    \]
+    所以
+    \[
+    \boxed{
+    \sigma_1+\sigma_2
+    =
+    (1\mapsto1,\,
+    2\mapsto3,\,
+    3\mapsto5,\,
+    4\mapsto4,\,
+    5\mapsto5).
+    }
+    \]
+    
+    \item \textbf{在 Cartesian multicategory 里面为什么需要 block sum？}
+    
+    假设有
+    \[
+    g\in M(A,B;C),
+    \]
+    以及
+    \[
+    f_1\in M(X_1,X_2;A),
+    \]
+    \[
+    f_2\in M(Y_1,Y_2,Y_3;B).
+    \]
+    于是 substitution 给出
+    \[
+    g(f_1,f_2)
+    \in
+    M(X_1,X_2,Y_1,Y_2,Y_3;C).
+    \]
+    现在假设我们对 \(f_1\) 的 inputs 做一个函数
+    \[
+    \sigma_1:\{1,2\}\to\{1,2,3\},
+    \]
+    同时对 \(f_2\) 的 inputs 做
+    \[
+    \sigma_2:\{1,2,3\}\to\{1,2\}.
+    \]
+    那么
+    \[
+    g(f_1\cdot\sigma_1,f_2\cdot\sigma_2)
+    \]
+    当然会改变最终的整个 input context。
+    
+    问题是：
+    
+    \begin{quote}
+    最终这个改变，在整个 context
+    \[
+    X_1,X_2,Y_1,Y_2,Y_3
+    \]
+    上是什么函数？
+    \end{quote}
+    
+    答案就是
+    \[
+    \boxed{\sigma_1+\sigma_2.}
+    \]
+    因此 compatibility 写成
+    \[
+    \boxed{
+    g(f_1\cdot\sigma_1,f_2\cdot\sigma_2)
+    =
+    g(f_1,f_2)\cdot(\sigma_1+\sigma_2).
+    }
+    \]
+    所以 \textbf{block sum 的本质就是：}
+    \[
+    \boxed{
+    \text{局部 context 的 reindexing}
+    \quad\longrightarrow\quad
+    \text{整个 context 的 reindexing}.
+    }
+    \]
+    
+    \item \textbf{Block function：它不是“并排”，而是“移动 blocks”}
+    
+    现在来看第二个东西：
+    \[
+    \sigma\wr(k_1,\ldots,k_n).
+    \]
+    它和 block sum 最大的区别是：
+    
+    \begin{quote}
+    \textbf{block sum 是在每一个 block 内分别作用；block function 是把整个 block 按照 \(\sigma\) 移动。}
+    \end{quote}
+    
+    \item \textbf{一个最简单的 block function 例子}
+    
+    假设
+    \[
+    \sigma:\{1,2,3\}\to\{1,2,3\}
+    \]
+    是 permutation
+    \[
+    \sigma(1)=3,\qquad
+    \sigma(2)=1,\qquad
+    \sigma(3)=2.
+    \]
+    也就是
+    \[
+    (1,2,3)\mapsto(3,1,2).
+    \]
+    现在三个 block 的大小分别是
+    \[
+    k_1=2,\qquad
+    k_2=1,\qquad
+    k_3=3.
+    \]
+    所以我们有
+    \[
+    \boxed{
+    \underbrace{a_1,a_2}_{B_1}
+    \quad
+    \underbrace{b_1}_{B_2}
+    \quad
+    \underbrace{c_1,c_2,c_3}_{B_3}
+    }
+    \]
+    总共有
+    \[
+    2+1+3=6
+    \]
+    个元素。
+    
+    \item \textbf{应用 \(\sigma\)}
+    
+    因为
+    \[
+    \sigma=(1\mapsto3,\;2\mapsto1,\;3\mapsto2),
+    \]
+    所以 block 的位置发生：
+    \[
+    B_1\to B_3,
+    \]
+    \[
+    B_2\to B_1,
+    \]
+    \[
+    B_3\to B_2.
+    \]
+    因此新的 block 顺序是
+    \[
+    \boxed{
+    B_2,\ B_3,\ B_1.
+    }
+    \]
+    于是
+    \[
+    \boxed{
+    b_1
+    \quad
+    c_1,c_2,c_3
+    \quad
+    a_1,a_2.
+    }
+    \]
+    也就是说
+    \[
+    (a_1,a_2\mid b_1\mid c_1,c_2,c_3)
+    \]
+    变成
+    \[
+    (b_1\mid c_1,c_2,c_3\mid a_1,a_2).
+    \]
+    \textbf{注意：block 内部完全没有改变。}
+    
+    \[
+    a_1,a_2
+    \]
+    仍然是
+    \[
+    a_1,a_2,
+    \]
+    而不是
+    \[
+    a_2,a_1.
+    \]
+    同样，
+    \[
+    c_1,c_2,c_3
+    \]
+    仍然保持这个顺序。
+    
+    \item \textbf{写成一个具体的函数}
+    
+    原来的位置：
+    \[
+    \begin{array}{c|cccccc}
+    \text{位置}&1&2&3&4&5&6\\
+    \hline
+    \text{元素}&a_1&a_2&b_1&c_1&c_2&c_3
+    \end{array}
+    \]
+    重新排列后：
+    \[
+    \begin{array}{c|cccccc}
+    \text{新位置}&1&2&3&4&5&6\\
+    \hline
+    \text{元素}&b_1&c_1&c_2&c_3&a_1&a_2
+    \end{array}
+    \]
+    所以对应的 block function 是
+    \[
+    \boxed{
+    \sigma\wr(2,1,3):
+    \{1,\ldots,6\}\to\{1,\ldots,6\}
+    }
+    \]
+    给出
+    \[
+    \begin{aligned}
+    1&\mapsto5,\\
+    2&\mapsto6,\\
+    3&\mapsto1,\\
+    4&\mapsto2,\\
+    5&\mapsto3,\\
+    6&\mapsto4.
+    \end{aligned}
+    \]
+    如果用 cycle notation：
+    \[
+    \boxed{
+    \sigma\wr(2,1,3)
+    =
+    (1\,5\,3)(2\,6\,4)
+    }
+    \]
+    （具体 cycle 写法取决于你采用“旧位置 \(\to\) 新位置”还是反方向 convention；最不容易混淆的是上面的逐点定义。）
+    
+    \item \textbf{为什么它出现在 Cartesian multicategory 的 outer equivariance？}
+    
+    现在回到
+    \[
+    g\in M(A_1,A_2,A_3;B)
+    \]
+    以及
+    \[
+    f_1:\Gamma_1\to A_1,
+    \qquad
+    f_2:\Gamma_2\to A_2,
+    \qquad
+    f_3:\Gamma_3\to A_3.
+    \]
+    假设
+    \[
+    |\Gamma_1|=2,\qquad
+    |\Gamma_2|=1,\qquad
+    |\Gamma_3|=3.
+    \]
+    那么
+    \[
+    g(f_1,f_2,f_3)
+    \]
+    的输入 context 是
+    \[
+    \boxed{
+    \Gamma_1\mid\Gamma_2\mid\Gamma_3.
+    }
+    \]
+    现在对 \(g\) 做
+    \[
+    \sigma=(1\mapsto3,\;2\mapsto1,\;3\mapsto2).
+    \]
+    于是
+    \[
+    g\cdot\sigma
+    \]
+    把三个 input \textbf{slots} 改成：
+    \[
+    A_3,A_1,A_2.
+    \]
+    为了能够继续 composition，我们必须相应地使用
+    \[
+    f_3,f_1,f_2.
+    \]
+    所以
+    \[
+    (g\cdot\sigma)(f_3,f_1,f_2)
+    \]
+    的输入 context 是
+    \[
+    \boxed{
+    \Gamma_3\mid\Gamma_1\mid\Gamma_2.
+    }
+    \]
+    而原来是
+    \[
+    \Gamma_1\mid\Gamma_2\mid\Gamma_3.
+    \]
+    所以我们需要一个 permutation/function：
+    \[
+    \Gamma_1\mid\Gamma_2\mid\Gamma_3
+    \longrightarrow
+    \Gamma_3\mid\Gamma_1\mid\Gamma_2.
+    \]
+    这正是
+    \[
+    \boxed{
+    \sigma\wr(2,1,3).
+    }
+    \]
+    因此：
+    \[
+    \boxed{
+    (g\cdot\sigma)(f_3,f_1,f_2)
+    =
+    g(f_1,f_2,f_3)
+    \cdot
+    \bigl(\sigma\wr(2,1,3)\bigr).
+    }
+    \]
+    
+    \item \textbf{一句话区分两个概念}
+    
+    这是最值得记住的：
+    
+    \textbf{Block sum}
+    
+    假设
+    \[
+    \sigma_1,\sigma_2,\sigma_3
+    \]
+    分别作用于三个 block：
+    \[
+    \boxed{
+    \sigma_1+\sigma_2+\sigma_3
+    }
+    \]
+    意思是：
+    
+    \begin{quote}
+    \textbf{每个 block 自己重新排列/复制/删除，但 block 的位置不动。}
+    \end{quote}
+    
+    图像：
+    \[
+    \boxed{
+    A\mid B\mid C
+    \quad\longrightarrow\quad
+    A'\mid B'\mid C'
+    }
+    \]
+    
+    \textbf{Block function}
+    
+    假设
+    \[
+    \sigma:\{1,2,3\}\to\{1,2,3\}
+    \]
+    作用于三个 block：
+    \[
+    \boxed{
+    \sigma\wr(k_1,k_2,k_3)
+    }
+    \]
+    意思是：
+    
+    \begin{quote}
+    \textbf{block 本身移动位置，但每个 block 内部保持原来的结构。}
+    \end{quote}
+    
+    图像：
+    \[
+    \boxed{
+    A\mid B\mid C
+    \quad\longrightarrow\quad
+    C\mid A\mid B.
+    }
+    \]
+    
+    \item \textbf{两者放在一起看就非常清楚}
+    
+    假设
+    \[
+    \Gamma_1
+    =
+    (x_1,x_2),
+    \qquad
+    \Gamma_2=(y),
+    \qquad
+    \Gamma_3=(z_1,z_2,z_3).
+    \]
+    
+    \textbf{block sum：}
+    
+    对每个 block 内部做操作：
+    \[
+    \Gamma_1\to\Gamma_1',
+    \qquad
+    \Gamma_2\to\Gamma_2',
+    \qquad
+    \Gamma_3\to\Gamma_3'.
+    \]
+    整体就是
+    \[
+    \boxed{
+    \sigma_1+\sigma_2+\sigma_3.
+    }
+    \]
+    
+    \textbf{block function：}
+    
+    不改变每个 block：
+    \[
+    (x_1,x_2)\mid(y)\mid(z_1,z_2,z_3)
+    \]
+    而只移动 block：
+    \[
+    \boxed{
+    (y)\mid(z_1,z_2,z_3)\mid(x_1,x_2).
+    }
+    \]
+    整体就是
+    \[
+    \boxed{
+    \sigma\wr(2,1,3).
+    }
+    \]
+    
+    所以在 Cartesian multicategory 的 composition 中：
+    
+    \[
+    \boxed{
+    \begin{array}{c}
+    \text{inner reindexing}\\
+    \Downarrow\\
+    \sigma_1+\cdots+\sigma_n
+    \end{array}
+    }
+    \qquad\text{vs.}\qquad
+    \boxed{
+    \begin{array}{c}
+    \text{outer reindexing}\\
+    \Downarrow\\
+    \sigma\wr(k_1,\ldots,k_n).
+    \end{array}
+    }
+    \]
+    
+    \textbf{前者管“block 内部怎么变”，后者管“block 之间怎么移动”。}
+    
+    这也是为什么在刚才的两个 compatibility equations 中，它们分别自然地出现：
+    
+    \[
+    g(f_1\cdot\sigma_1,\ldots,f_n\cdot\sigma_n)
+    =
+    g(f_1,\ldots,f_n)\cdot
+    (\sigma_1+\cdots+\sigma_n),
+    \]
+    
+    而
+    
+    \[
+    (g\cdot\sigma)
+    (f_{\sigma(1)},\ldots,f_{\sigma(m)})
+    =
+    g(f_1,\ldots,f_n)\cdot
+    (\sigma\wr(k_1,\ldots,k_n)).
+    \]
+    
+    前一个是\textbf{局部操作合并成整体操作}，后一个是\textbf{外层 operation 的重排传递到整个 input context}。
+\end{enumerate}
+
+\begin{enumerate}
+    \item 对，\textbf{严格来说有两个 offset}，因为 `block function` 是在两个不同的“拼接后的有限序数”之间定义的：
+    
+    \[
+    \sigma\wr(k_1,\ldots,k_n):
+    \{1,\ldots,\underbrace{k_{\sigma(1)}+\cdots+k_{\sigma(m)}}_{\text{domain总长度}}\}
+    \longrightarrow
+    \{1,\ldots,\underbrace{k_1+\cdots+k_n}_{\text{codomain总长度}}\}.
+    \]
+    
+    所以确实要分别考虑：
+    \begin{enumerate}
+        \item \textbf{domain offset}：决定元素在源端的第几个 block 中；
+        \item \textbf{codomain offset}：决定这个 block 被送到目标端的第几个位置。
+    \end{enumerate}
+    
+    \item \textbf{用刚才的例子看}
+    
+    取
+    \[
+    \sigma(1)=3,\qquad \sigma(2)=1,\qquad \sigma(3)=2
+    \]
+    以及
+    \[
+    (k_1,k_2,k_3)=(2,1,3).
+    \]
+    
+    那么 domain 的 block 顺序是
+    \[
+    B_{\sigma(1)}\mid B_{\sigma(2)}\mid B_{\sigma(3)}
+    =
+    B_3\mid B_1\mid B_2.
+    \]
+    
+    所以 domain 是
+    \[
+    \underbrace{c_1,c_2,c_3}_{B_3}
+    \mid
+    \underbrace{a_1,a_2}_{B_1}
+    \mid
+    \underbrace{b_1}_{B_2}.
+    \]
+    
+    因此 \textbf{domain offset} 是
+    \[
+    S_1=0,\qquad S_2=k_{\sigma(1)}=3,\qquad
+    S_3=k_{\sigma(1)}+k_{\sigma(2)}=5.
+    \]
+    
+    另一方面，codomain 的 block 顺序是
+    \[
+    B_1\mid B_2\mid B_3,
+    \]
+    
+    所以 \textbf{codomain offset} 是
+    \[
+    T_1=0,\qquad T_2=k_1=2,\qquad T_3=k_1+k_2=3.
+    \]
+    
+    于是，对于 domain 中第 \(j\) 个 block 内的第 \(r\) 个元素：
+    \[
+    \boxed{
+    S_j+r\longmapsto T_{\sigma(j)}+r
+    }
+    \]
+    这里 \(r\) 从 \(1\) 开始。
+    
+    例如 \(j=1\)：
+    \[
+    \sigma(1)=3.
+    \]
+    
+    domain 中 \(B_3\) 从 offset \(S_1=0\) 开始，而 codomain 中 \(B_3\) 从 offset \(T_3=3\) 开始。因此
+    \[
+    1\mapsto4,\qquad
+    2\mapsto5,\qquad
+    3\mapsto6.
+    \]
+    
+    对于 \(B_1\)：
+    \[
+    S_2=3,\qquad T_{\sigma(2)}=T_1=0,
+    \]
+    
+    所以
+    \[
+    4\mapsto1,\qquad5\mapsto2.
+    \]
+    
+    对于 \(B_2\)：
+    \[
+    S_3=5,\qquad T_{\sigma(3)}=T_2=2,
+    \]
+    
+    所以
+    \[
+    6\mapsto3.
+    \]
+    
+    因此整体就是
+    \[
+    \boxed{
+    1\mapsto4,\quad
+    2\mapsto5,\quad
+    3\mapsto6,\quad
+    4\mapsto1,\quad
+    5\mapsto2,\quad
+    6\mapsto3
+    }
+    \]
+    
+    \item \textbf{一个重要的细节}
+    
+    所以我上一个回答里如果只说“加一个 offset”，其实是不够精确的。
+    
+    更准确地说，`block function` 的核心公式是：
+    
+    \[
+    \boxed{
+    \text{domain position}
+    =
+    \text{domain offset}
+    +
+    \text{within-block position}
+    }
+    \]
+    
+    映到
+    
+    \[
+    \boxed{
+    \text{codomain offset}
+    +
+    \text{同一个 within-block position}.
+    }
+    \]
+    
+    也就是：
+    
+    \[
+    \boxed{
+    S_j+r\mapsto T_{\sigma(j)}+r.
+    }
+    \]
+    
+    这也正好体现了 \textbf{block function 只移动 block，不改变 block 内部的顺序}。
+    
+    如果你愿意，我们下一步可以把 \textbf{block sum 和 block function 都写成完全统一的“offset公式”}，这样 nLab 的两个 equivariance axiom 会非常清楚。
+\end{enumerate}
+
+\item \descterm{ Cartesian multicategories define the class of algebraic theories.}
+
+\item \descterm{representable multicategory}
+\begin{enumerate}
+    \item \textbf{Idea}
+    
+    A multicategory is \textbf{representable} when it admits tensor products of objects that represent its multimorphisms so that, for instance:
+    \[
+    M(A_1, \ldots, X \otimes Y, \ldots A_n; B) 
+    \,\cong\, 
+    M(A_1, \ldots, X, Y, \ldots, A_n; B)
+    \,
+    \]
+    We may construct from every representable multicategory a monoidal category. Conversely, every monoidal category \(C\) gives rise to a representable multicategory \(Rep(C)\), by defining
+    \[
+    Rep(C)_n(c_1, \cdots, c_n;c)
+    \,\coloneqq\, 
+    Hom_C(c_1\otimes \cdots \otimes c_n, c)
+    \,
+    \]
+    
+    \item \textbf{Definition}
+    
+    There is one flavor of representable multicategory for every flavor of generalized multicategory. Here we focus on the two best-known: one for ordinary monoidal categories, giving an ordinary multicategory, and one for symmetric monoidal categories, giving a symmetric multicategory. Mostly the discussion of both cases proceeds in parallel.
+    
+    We first give the simple pedestrian definition in terms of explicit components, and then a more abstract definition, which is useful for studying general properties.
+    
+    \item \textbf{In terms of components}
+    
+    For \((C,\otimes, I)\) a (symmetric) monoidal category, the \textbf{representable multicategory} \(Rep(C)\) is the (symmetric) multicategory whose objects are the objects of \(C\), and whose objects of \(n\)-ary operations are the hom objects
+    \[
+    Rep(C)(c_1, \cdots, c_n ; c) := 
+    C(c_1 \otimes \cdots \otimes c_n,\; c)
+    \,
+    \]
+    This comes with the obvious composition operation induced from the composition in \(C\). Moreover, in the symmetric case there is a canonical action of the symmetric group induced.
+    
+    The full sub-multicategory of \(Rep(C)\) on an object \(c\in C\), being a one-object multicategory, is a (symmetric) operad, called the endomorphism operad of \(c\in C\). Note that some authors use the term ``endomorphism (colored) operad'' for the whole multicategory \(Rep(C)\).
+\end{enumerate}
+
+\item \descterm{More multicategories and beyond}
+\begin{figure}[htbp]
+\centering
+%\includegraphics[width=0.75\textwidth]{comp_fill}
+\includegraphics[width=\textwidth]{more_multicat}
+\end{figure}
+\end{descrenum}
+\end{document}

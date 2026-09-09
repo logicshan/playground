@@ -1,0 +1,608 @@
+\documentclass[12pt,a4paper,UTF8]{ctexart}
+
+\usepackage{amsmath,amssymb, amsthm}
+\usepackage[a4paper, left = 1cm, right = 1cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+
+\newtheorem{definition}{定义}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cn}{\mathbf{Cn}}
+\newcommand{\Prf}{\mathbf{Pr}}
+
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+
+\newlist{descrenum}{enumerate}{1}
+\setlist[descrenum]{
+    label=\textcolor{red}{\arabic*.},  % 标号 1. 2. 变为红色
+    font=\bfseries,
+    align=left,
+    labelsep=*,
+    leftmargin=*,
+    itemindent=0pt,
+    listparindent=0pt,
+}
+
+% 条目标题红色，强制换行
+\newcommand{\descterm}[1]{\mbox{\textcolor{red}{#1}}\\}
+
+\begin{document}
+\begin{descrenum}
+  \item \descterm{原始递归函数（Primitive Recursive Functions, PRF）}
+\textbf{原始递归函数（Primitive Recursive Functions, PRF）} 是一类定义在自然数集 $\mathbb{N}^k \to \mathbb{N}$ 上的可计算全函数，它是包含基础初始函数，并在复合（Composition）与原始递归（Primitive Recursion）两种闭包运算下生成的极小函数族。
+
+\begin{enumerate}
+    \item \textbf{初始函数（Base Functions）}
+    \begin{itemize}
+        \item \textbf{零函数（Zero Function）} $Z: \mathbb{N} \to \mathbb{N}$：
+        \[
+        Z(x) = 0
+        \]
+        
+        \item \textbf{后继函数（Successor Function）} $S: \mathbb{N} \to \mathbb{N}$：
+        \[
+        S(x) = x + 1
+        \]
+        
+        \item \textbf{投影函数（Projection Functions）} $P_i^k: \mathbb{N}^k \to \mathbb{N}$（对任意 $k \ge 1$ 且 $1 \le i \le k$）：
+        \[
+        P_i^k(x_1, x_2, \dots, x_k) = x_i
+        \]
+    \end{itemize}
+    
+    \item \textbf{构造规则（Closure Operators）}
+    \begin{itemize}
+        \item \textbf{复合（Composition）}：
+        若 $g: \mathbb{N}^m \to \mathbb{N}$ 是 $m$ 元 PRF，且 $h_1, \dots, h_m: \mathbb{N}^k \to \mathbb{N}$ 均为 $k$ 元 PRF，则通过复合生成的 $k$ 元函数 $f = \mathbf{Cn}[g, h_1, \dots, h_m]: \mathbb{N}^k \to \mathbb{N}$ 也是 PRF：
+        \[
+        f(x_1, \dots, x_k) = g\big(h_1(x_1, \dots, x_k), \dots, h_m(x_1, \dots, x_k)\big)
+        \]
+        
+        \item \textbf{原始递归（Primitive Recursion）}：
+        若 $g: \mathbb{N}^k \to \mathbb{N}$ 是 $k$ 元 PRF，且 $h: \mathbb{N}^{k+2} \to \mathbb{N}$ 是 $(k+2)$ 元 PRF，则通过原始递归生成的 $(k+1)$ 元函数 $f = \mathbf{Pr}[g, h]: \mathbb{N}^{k+1} \to \mathbb{N}$ 也是 PRF：
+        \[
+        \begin{aligned}
+            f(0, x_1, \dots, x_k) &= g(x_1, \dots, x_k) \\
+            f(y + 1, x_1, \dots, x_k) &= h\big(y, f(y, x_1, \dots, x_k), x_1, \dots, x_k\big)
+        \end{aligned}
+        \]
+        (当 $k = 0$ 时，$g$ 为常数 $c \in \mathbb{N}$，边界条件化简为 $f(0) = c$ 与 $f(y+1) = h(y, f(y))$。)
+    \end{itemize}
+    
+    \item \textbf{归纳导出性（Inductive Definition）}
+    函数 $f: \mathbb{N}^k \to \mathbb{N}$ 属于 PRF 集合，当且仅当存在一个有限函数序列 $f_1, f_2, \dots, f_n = f$，使得对任意 $1 \le j \le n$，$f_j$ 满足以下条件之一：
+    \begin{enumerate}
+        \item 是初始函数（$Z, S, P_i^k$）；
+        \item 由序列中排在 $f_j$ 前面的函数经由复合构造得到；
+        \item 由序列中排在 $f_j$ 前面的函数经由原始递归构造得到。
+    \end{enumerate}
+\end{enumerate}
+
+\textbf{核心性质与局限}
+\begin{itemize}
+    \item \textbf{全可计算性（Totality）}：所有 PRF 都是全函数（Total Function），并且计算过程必然在有限步内终止，不存在无限循环。
+    \item \textbf{表达能力边界}：PRF 的集合严格小于图灵可计算全函数集。例如，阿克曼函数（Ackermann Function）是全函数且图灵可计算，但由于其增长速度超越了任何 PRF，因此不属于原始递归函数。若进一步引入无界搜索算子（$\mu$-operator），才能扩展至全偏可计算的 $\mu$-递归函数（等价于图灵机可计算）。
+\end{itemize}
+\item \descterm{一阶算术语言（Language of Peano Arithmetic）}
+\textbf{一阶算术语言}（Language of Peano Arithmetic，常记为 \(\mathcal{L}_{\mathrm{PA}}\)、\(\mathcal{L}_A\) 或 \(\mathcal{L}_{\mathrm{AR}}\)）是一阶谓词逻辑中用于表述皮亚诺算术（Peano Arithmetic, PA）的形式语言。其严格定义如下。
+
+\begin{enumerate}
+    \item \textbf{字母表（Alphabet）}
+    
+    \(\mathcal{L}_{\mathrm{PA}}\) 的符号分为\textbf{逻辑符号}与\textbf{非逻辑符号}。
+    
+    \textbf{逻辑符号}（与一般一阶逻辑相同）：
+    \begin{itemize}
+        \item 可数无穷多个变元：\(x, y, z, \dots\) 或 \(v_0, v_1, v_2, \dots\)
+        \item 逻辑联结词：\(\neg\)（否定）、\(\land\)（合取）、\(\lor\)（析取）、\(\to\)（蕴涵）、\(\leftrightarrow\)（等价）\\ 
+        （有时可只取 \(\neg, \to\) 或 \(\neg, \land\) 作为原始联结词，其余由定义引入）
+        \item 量词：\(\forall\)（全称）、\(\exists\)（存在）\\ 
+        （有时可只取 \(\forall\) 作为原始量词）
+        \item 等号：\(=\)（通常作为逻辑符号处理，并配有等号公理）
+        \item 辅助符号：括号 \((\,)\,\)、逗号等
+    \end{itemize}
+    
+    \textbf{非逻辑符号}（算术专用）：
+    \begin{itemize}
+        \item 一个常元符号：\(0\)（表示零）
+        \item 一个一元函数符号：\(S\)（或 \('\)、\(s\)，表示后继函数）
+        \item 两个二元函数符号：\(+\)（加法）、\(\cdot\)（或 \(\times\)、\(*\)，乘法）
+    \end{itemize}
+    
+    有时会额外加入二元关系符号 \(<\)（或 \(\leq\)），但这不是必需的，因为在 PA 中可用 \(+\) 与 \(\cdot\) 定义：
+    \[
+    x < y \;\equiv\; \exists z\,(z \neq 0 \land x + z = y).
+    \]
+    标准最小语言通常只包含 \(\{0, S, +, \cdot\}\)。
+    
+    \item \textbf{项（Terms）的归纳定义}
+    
+    \(\mathcal{L}_{\mathrm{PA}}\) 的项集 \(T\) 是满足以下条件的最小集合：
+    \begin{enumerate}
+        \item 每个变元是项；
+        \item 常元 \(0\) 是项；
+        \item 若 \(t\) 是项，则 \(S(t)\) 是项；
+        \item 若 \(t_1, t_2\) 是项，则 \(+(t_1, t_2)\)（常写成 \(t_1 + t_2\)）与 \(\cdot(t_1, t_2)\)（常写成 \(t_1 \cdot t_2\)）是项。
+    \end{enumerate}
+    
+    直观上，项表示自然数上的多项式表达式（如 \(S(S(0)) + x \cdot y\)）。
+    
+    \item \textbf{公式（Formulas）的归纳定义}
+    
+    \(\mathcal{L}_{\mathrm{PA}}\) 的公式集 \(F\) 是满足以下条件的最小集合：
+    \begin{enumerate}
+        \item \textbf{原子公式}：若 \(t_1, t_2\) 是项，则 \(t_1 = t_2\) 是原子公式（若引入 \(<\)，则 \(t_1 < t_2\) 也是）；
+        \item 若 \(\varphi, \psi\) 是公式，则 \(\neg\varphi\)、\((\varphi \land \psi)\)、\((\varphi \lor \psi)\)、\((\varphi \to \psi)\)、\((\varphi \leftrightarrow \psi)\) 是公式；
+        \item 若 \(\varphi\) 是公式，\(x\) 是变元，则 \(\forall x\,\varphi\)、\(\exists x\,\varphi\) 是公式。
+    \end{enumerate}
+    
+    自由变元、约束变元、闭公式（句子）、开公式等按标准一阶逻辑方式定义。
+\end{enumerate}
+
+\textbf{说明与常见变体}
+\begin{itemize}
+    \item 该语言是\textbf{一阶}的：量词只作用于个体（自然数），不能量化集合或谓词。
+    \item 等号 \(=\) 通常作为逻辑符号，并满足等号的自反、对称、传递及替换公理。
+    \item 不同文献的符号选择略有差异（后继记为 \(S\)、\(s\) 或 \('\)；乘法记为 \(\cdot\)、\(\times\) 或 \(*\)），但本质等价。
+    \item 有些表述会把 \(<\) 纳入原始符号，并增加相应的公理；也有人把 \(1\) 作为常元（\(1 = S(0)\)）。
+    \item 该语言上的标准结构是自然数结构 \(\mathfrak{N} = (\mathbb{N}, 0, S, +, \cdot)\)（或加上 \(<\)），称为\textbf{标准模型}。
+\end{itemize}
+
+这一定义是皮亚诺算术（PA）、罗宾逊算术（Q）等一阶算术理论的共同基础。PA 的非逻辑公理正是在此语言上陈述的（后继公理、加法与乘法的递归定义公理，以及一阶归纳公理模式）。
+
+\item \descterm{受限量词（Bounded Quantifier）}
+\textbf{受限量词}（Bounded Quantifier，也常称为\textbf{有界量词}）是一阶算术语言（以及更一般的带序关系的一阶语言）中一种特殊形式的量词，其量化范围被限制在某个项所界定的“有界区间”内。
+
+\subsection*{直观解释}
+
+在普通一阶逻辑中，量词 \(\forall x\,\varphi(x)\) 或 \(\exists x\,\varphi(x)\) 的量化范围是整个论域（在算术中即所有自然数）。\\
+受限量词则把范围限制在某个已知上界之内，例如：
+\begin{itemize}
+    \item \(\forall x \leq t\,\varphi(x)\) 的意思是“对所有小于等于 \(t\) 的 \(x\)，\(\varphi(x)\) 成立”；
+    \item \(\exists x \leq t\,\varphi(x)\) 的意思是“存在某个小于等于 \(t\) 的 \(x\)，使得 \(\varphi(x)\) 成立”。
+\end{itemize}
+
+这里的 \(t\) 是一个\textbf{不包含自由变元 \(x\)} 的项。这种限制使得公式的复杂度可以被精细分层（例如 \(\Delta_0\)、\(\Sigma_n\)、\(\Pi_n\) 公式），在证明论、可计算性理论与弱算术系统（如 \(\mathrm{I}\Sigma_1\)、\(\mathrm{B}\Sigma_1\)、EFA 等）中极为重要。
+
+\subsection*{严格定义（在一阶算术语言 \(\mathcal{L}_{\mathrm{PA}}\) 中）}
+
+设 \(\mathcal{L}_{\mathrm{PA}}\) 是标准的一阶算术语言（含常元 \(0\)、后继 \(S\)、加法 \(+\)、乘法 \(\cdot\)，以及等号 \(=\)；序关系 \(<\) 或 \(\leq\) 可由 \(+\) 定义，或作为原始符号加入）。
+
+\begin{enumerate}
+    \item \textbf{定义（受限量词 / Bounded Quantifier）}
+    
+    设 \(t\) 是一个项，\(x\) 是一个变元，且 \(x\) \textbf{不在} \(t\) 中自由出现。设 \(\varphi\) 是任意公式。则：
+    \[
+    \begin{aligned}
+        \forall x \leq t\,\varphi &\quad\text{是公式}\quad \forall x\,(x \leq t \to \varphi),\\
+        \exists x \leq t\,\varphi &\quad\text{是公式}\quad \exists x\,(x \leq t \land \varphi).
+    \end{aligned}
+    \]
+    （若语言中使用严格小于号 \(<\)，则常定义为 \(\forall x < t\,\varphi \equiv \forall x\,(x < t \to \varphi)\)，\(\exists x < t\,\varphi \equiv \exists x\,(x < t \land \varphi)\)。）
+    
+    这两种形式的量词统称为\textbf{受限量词}（或有界量词）。\\
+    相应地，\(\forall x \leq t\) 与 \(\exists x \leq t\) 分别称为\textbf{受限全称量词}与\textbf{受限存在量词}。
+\end{enumerate}
+
+\subsection*{相关概念：\(\Delta_0\) 公式（有界公式）}
+
+一个公式称为\textbf{有界公式}（或 \(\Delta_0\) 公式、bounded formula），如果它的所有量词都是受限量词（即不含无界量词 \(\forall x\) 或 \(\exists x\)）。\\
+\(\Delta_0\) 公式类在归纳公理的分层中处于最底层，对应的理论 \(\mathrm{I}\Delta_0\) 是皮亚诺算术的一个重要弱子系统。
+
+\subsection*{补充说明}
+
+\begin{itemize}
+    \item 受限量词可以嵌套，例如 \(\forall x \leq t\,\exists y \leq s\,\varphi(x,y)\) 仍然是有界公式。
+    \item 在标准模型 \(\mathbb{N}\) 中，受限量词的语义就是字面意思上的“在 \(0,\dots,t\) 范围内量化”。
+    \item 许多算术真命题可以用受限量词表达（例如“\(x\) 是素数”可写成 \(\forall y \leq x\,(\dots)\)），这在可定义性与复杂性分析中非常有用。
+\end{itemize}
+
+这一定义是标准的，广泛出现于证明论、算术分层与弱算术系统的文献中。
+
+\item \descterm{前缀范式（Prenex Normal Form）}
+\textbf{前缀范式}（Prenex Normal Form，简称 PNF，也常称为\textbf{前束范式}或\textbf{前束范式}）是一阶逻辑中公式的一种标准形式，其特点是所有量词都集中在公式的最前面，后面跟着一个完全不含量词的``矩阵''（matrix）。
+
+\subsection*{直观解释}
+
+普通一阶公式中，量词可以出现在公式的任意位置（例如嵌套在联结词内部）。前缀范式要求把所有量词``提到最前面''，形成一个统一的量词前缀，后面只剩下布尔组合（不含量词）的公式。\\
+这种形式便于分析公式的量词复杂度（如 \(\Sigma_n\)、\(\Pi_n\) 分层）、进行 Skolem 化、研究可满足性与证明论等。
+
+在经典一阶逻辑中，\textbf{每一个公式都逻辑等价于某个前缀范式公式}（通过一系列等价变换即可得到）。
+
+\subsection*{严格定义}
+
+设 \(\mathcal{L}\) 是任意一阶语言（例如前面讨论的算术语言 \(\mathcal{L}_{\mathrm{PA}}\)）。
+
+\begin{enumerate}
+    \item \textbf{定义（前缀范式 / Prenex Normal Form）}
+    
+    一个公式 \(\varphi\) 称为处于\textbf{前缀范式}，如果它具有以下形式：
+    \[
+    \varphi \;=\; Q_1 x_1\, Q_2 x_2\, \dots\, Q_n x_n\, \psi
+    \]
+    其中：
+    \begin{itemize}
+        \item \(n \geq 0\)（当 \(n=0\) 时即 \(\varphi\) 本身就是无量词公式）；
+        \item 每个 \(Q_i\)（\(i=1,\dots,n\)）是量词符号 \(\forall\) 或 \(\exists\)；
+        \item \(x_1,\dots,x_n\) 是两两不同的变元；
+        \item \(\psi\) 是\textbf{无量词公式}（quantifier-free formula），即 \(\psi\) 中不出现任何量词，只由原子公式通过 \(\neg,\land,\lor,\to,\leftrightarrow\) 等联结词组合而成。
+    \end{itemize}
+    
+    此时称 \(Q_1 x_1 \dots Q_n x_n\) 为\textbf{前缀}（prefix 或 quantifier prefix），\(\psi\) 为\textbf{矩阵}（matrix）。
+\end{enumerate}
+
+\subsection*{例子}
+
+\begin{enumerate}
+    \item \(\forall x\,\exists y\,(x + y = S(x) \land y \neq 0)\)\\
+    —— 已是前缀范式。
+    
+    \item \(\exists x\,\forall y\,\forall z\,(x \cdot y = z \to y = 0 \lor z = 0)\)\\
+    —— 已是前缀范式。
+    
+    \item \(\forall x\,(P(x) \to \exists y\,Q(x,y))\)\\
+    —— \textbf{不是}前缀范式（量词 \(\exists y\) 出现在蕴涵内部）。\\
+    它逻辑等价于前缀范式
+    \(\forall x\,\exists y\,(P(x) \to Q(x,y))\)。
+    
+    \item \(\neg \exists x\,\forall y\,R(x,y)\)\\
+    —— 不是前缀范式，但等价于 \(\forall x\,\exists y\,\neg R(x,y)\)。
+\end{enumerate}
+
+\subsection*{补充说明}
+
+\begin{itemize}
+    \item \textbf{量词前缀的类型}常用来对公式进行分层：
+    \begin{itemize}
+        \item 若前缀全是 \(\exists\)，则为 \(\Sigma_1\) 公式；
+        \item 若前缀全是 \(\forall\)，则为 \(\Pi_1\) 公式；
+        \item 交替出现 \(n\) 次则得到 \(\Sigma_n\) 或 \(\Pi_n\) 公式（在算术中还常结合受限量词得到 \(\Sigma_n^0\)、\(\Pi_n^0\) 等）。
+    \end{itemize}
+    \item 在带等号的语言中，等号本身不影响前缀范式的定义。
+    \item 从任意公式转换到前缀范式的标准步骤包括：
+    \begin{enumerate}
+        \item 消去 \(\to,\leftrightarrow\)（用 \(\neg,\lor,\land\) 替换）；
+        \item 把否定深入到原子公式（De Morgan 律与量词否定规则）；
+        \item 必要时重新命名约束变元以避免冲突；
+        \item 把量词依次外移（利用分配律与量词交换规则）。
+    \end{enumerate}
+\end{itemize}
+
+前缀范式是一阶逻辑中最常用的标准形之一，在模型论、证明论、可计算性理论以及算术公式分层中都起着基础作用。
+
+在 \(\Sigma_n/\Pi_n\) 分层中，\textbf{连续相同类型的量词算作同一个“量词块”（block）}，真正决定层级 \(n\) 的是\textbf{不同量词块之间的交替次数}，而不是单个量词的个数。
+
+\paragraph*{标准定义（前缀范式下）}
+一个处于前缀范式的公式按以下方式归类（矩阵 \(\psi\) 为无量词公式，或在算术中为有界公式）：
+
+\begin{itemize}
+    \item \(\Sigma_0 = \Pi_0\)：无量词公式（或有界公式）。
+    \item \(\Sigma_{n+1}\)：形如 \(\exists x_1\dots\exists x_k\,\varphi\)，其中 \(\varphi\) 是 \(\Pi_n\) 公式（\(k\ge 1\)）。
+    \item \(\Pi_{n+1}\)：形如 \(\forall x_1\dots\forall x_k\,\varphi\)，其中 \(\varphi\) 是 \(\Sigma_n\) 公式（\(k\ge 1\)）。
+\end{itemize}
+
+等价地说：
+\begin{itemize}
+    \item 以\textbf{存在量词块}开头，且一共有 \(n\) 个量词块 \(\rightarrow \Sigma_n\)
+    \item 以\textbf{全称量词块}开头，且一共有 \(n\) 个量词块 \(\rightarrow \Pi_n\)
+\end{itemize}
+
+连续的同类型量词可以合并成一个块，不增加交替次数。
+
+\paragraph*{具体例子}
+\begin{enumerate}
+    \item \(\exists x\,\exists y\,\forall z\,\forall w\,(x+y = z\cdot w)\)\\
+    量词块：\(\exists\exists\) + \(\forall\forall\)\\
+    \(\rightarrow\) 2 个块，以 \(\exists\) 开头 \(\rightarrow\) \textbf{\(\Sigma_2\)}
+    
+    \item \(\forall x\,\forall y\,\exists z\,\exists w\,\exists v\,(x\cdot y + z = w\cdot v)\)\\
+    量词块：\(\forall\forall\) + \(\exists\exists\exists\)\\
+    \(\rightarrow\) 2 个块，以 \(\forall\) 开头 \(\rightarrow\) \textbf{\(\Pi_2\)}
+    
+    \item \(\exists x\,\forall y\,\exists z\,\forall w\,(x + y = z\cdot w)\)\\
+    量词块：\(\exists\) + \(\forall\) + \(\exists\) + \(\forall\)\\
+    \(\rightarrow\) 4 个块，以 \(\exists\) 开头 \(\rightarrow\) \textbf{\(\Sigma_4\)}
+    
+    \item \(\forall x\,\exists y\,\forall z\,\exists w\,\exists v\,(P(x,y,z,w,v))\)\\
+    量词块：\(\forall\) + \(\exists\) + \(\forall\) + \(\exists\exists\)\\
+    \(\rightarrow\) 4 个块，以 \(\forall\) 开头 \(\rightarrow\) \textbf{\(\Pi_4\)}
+\end{enumerate}
+
+\paragraph*{你问的序列}
+连着两个 \(\forall\)，接着三个 \(\exists\)，接着两个 \(\forall\)，接着两个 \(\exists\) \(\dots\)
+
+即：
+\[
+\forall\forall\;\exists\exists\exists\;\forall\forall\;\exists\exists\;\dots
+\]
+
+这正好是若干个量词块的交替：
+\begin{itemize}
+    \item 第 1 块：\(\forall\forall\)（全称块）
+    \item 第 2 块：\(\exists\exists\exists\)（存在块）
+    \item 第 3 块：\(\forall\forall\)（全称块）
+    \item 第 4 块：\(\exists\exists\)（存在块）
+    \item \(\dots\)
+\end{itemize}
+
+假设总共有 \(k\) 个这样的块，并且以 \(\forall\) 开头，那么它属于 \textbf{\(\Pi_k\)}。
+
+\textbf{例子}：
+\begin{itemize}
+    \item \(\forall x\forall y\,\exists z\exists w\exists v\,\forall a\forall b\,\exists c\exists d\,\psi\)\\
+    共 4 个块，以 \(\forall\) 开头 \(\rightarrow\) \textbf{\(\Pi_4\)}
+    
+    \item 如果最前面再加一个存在块，变成 \(\exists\dots\forall\forall\exists\exists\exists\forall\forall\exists\exists\dots\)，就变成 \textbf{\(\Sigma_5\)}（5 个块，以 \(\exists\) 开头）。
+\end{itemize}
+
+\paragraph*{总结规则}
+\[
+\begin{array}{c|c}
+    \text{前缀结构（量词块）} & \text{所属类} \\
+    \hline
+    \exists^*\psi & \Sigma_1 \\
+    \forall^*\psi & \Pi_1 \\
+    \exists^*\forall^*\psi & \Sigma_2 \\
+    \forall^*\exists^*\psi & \Pi_2 \\
+    \exists^*\forall^*\exists^*\psi & \Sigma_3 \\
+    \forall^*\exists^*\forall^*\psi & \Pi_3 \\
+    \dots（n\ \text{个块}） & \Sigma_n\ \text{或}\ \Pi_n
+\end{array}
+\]
+
+只要矩阵是无量词（或有界）的，连续相同量词可以任意多，不影响层级；真正计数的是\textbf{块的交替次数}。
+
+\item \descterm{算术阶层（Arithmetic Hierarchy）}
+\textbf{算术阶层（Arithmetic Hierarchy，记作 $\Sigma_n^0, \Pi_n^0, \Delta_n^0$）}是数理逻辑与可计算性理论中对一阶算术中的子集、关系或公式，根据其\textbf{无界量词交替出现的次数与类型}进行复杂度分类的层级体系。
+
+\paragraph*{算术阶层的严格定义}
+
+算术阶层可以通过\textbf{公式语法分类}或\textbf{集合/关系结构}进行归纳定义。
+
+\begin{enumerate}
+    \item \textbf{公式层面的定义（Syntactic Definition）}
+    
+    对任意一阶算术公式 $\phi$，定义其在算术阶层中的分类：
+    \begin{enumerate}
+        \item \textbf{基础层（$n = 0$）}：
+        \[
+        \Sigma_0^0 = \Pi_0^0 = \Delta_0^0 = \{ \phi \mid \phi \text{ 为受限公式} \}
+        \]
+        
+        \item \textbf{归纳步（$n \ge 1$）}：
+        \begin{itemize}
+            \item \textbf{$\Sigma_n^0$ 公式}：形如 $\exists y_1 \exists y_2 \dots \exists y_k \, \psi$ 的公式，其中 $\psi$ 为 $\Pi_{n-1}^0$ 公式。
+            \item \textbf{$\Pi_n^0$ 公式}：形如 $\forall y_1 \forall y_2 \dots \forall y_k \, \psi$ 的公式，其中 $\psi$ 为 $\Sigma_{n-1}^0$ 公式。
+        \end{itemize}
+    \end{enumerate}
+    
+    \item \textbf{集合与关系的定义（Semantic Definition）}
+    
+    设 $A \subseteq \mathbb{N}^k$ 是自然数的元组集合（或关系）：
+    \begin{enumerate}
+        \item \textbf{$\Sigma_0^0$ / $\Pi_0^0$ / $\Delta_0^0$ 集合}：
+        $A \in \Delta_0^0 \iff A$ 的特征函数是可计算的（可判定集合）。
+        
+        \item \textbf{$\Sigma_n^0$ 集合（$n \ge 1$）}：
+        存在一个 $\Pi_{n-1}^0$ 关系 $R \subseteq \mathbb{N}^{k+1}$，使得：
+        \[
+        A = \{ \vec{x} \in \mathbb{N}^k \mid \exists y \, R(y, \vec{x}) \}
+        \]
+        （展开后即：由 $\exists$ 量词开头，包含 $n$ 次无界量词交替且结尾为可计算关系的公式所定义的集合。）
+        
+        \item \textbf{$\Pi_n^0$ 集合（$n \ge 1$）}：
+        存在一个 $\Sigma_{n-1}^0$ 关系 $R \subseteq \mathbb{N}^{k+1}$，使得：
+        \[
+        A = \{ \vec{x} \in \mathbb{N}^k \mid \forall y \, R(y, \vec{x}) \}
+        \]
+        （展开后即：由 $\forall$ 量词开头，包含 $n$ 次无界量词交替且结尾为可计算关系的公式所定义的集合。）
+        
+        \item \textbf{$\Delta_n^0$ 集合（$n \ge 1$）}：
+        \[
+        \Delta_n^0 = \Sigma_n^0 \cap \Pi_n^0
+        \]
+        即集合 $A$ 既可以被一个 $\Sigma_n^0$ 公式定义，也可以被一个 $\Pi_n^0$ 公式定义。
+    \end{enumerate}
+\end{enumerate}
+
+\medskip
+
+\paragraph*{阶层的重要性质与定理}
+
+\begin{enumerate}
+    \item \textbf{阶层的包含关系（Hierarchy Inclusions）}
+    
+    对任意 $n \ge 0$：
+    \begin{itemize}
+        \item $\Sigma_n^0 \subsetneq \Sigma_{n+1}^0$ 且 $\Pi_n^0 \subsetneq \Pi_{n+1}^0$
+        \item $\Sigma_n^0 \subsetneq \Delta_{n+1}^0$ 且 $\Pi_n^0 \subsetneq \Delta_{n+1}^0$
+        \item $\Delta_n^0 = \Sigma_n^0 \cap \Pi_n^0$
+        \item 补集封闭性：$A \in \Sigma_n^0 \iff \mathbb{N}^k \setminus A \in \Pi_n^0$
+    \end{itemize}
+    
+    \item \textbf{对应可计算性理论的关键定理}
+    \begin{itemize}
+        \item \textbf{$\Sigma_1^0$ 集合}：恰好是\textbf{递归可枚举集（Recursively Enumerable / c.e. Sets）}。
+        \item \textbf{$\Pi_1^0$ 集合}：恰好是\textbf{递归可枚举集的补集（co-c.e. Sets）}。
+        \item \textbf{$\Delta_1^0$ 集合}：根据波斯特定理（Post's Theorem），$\Delta_1^0 = \Sigma_1^0 \cap \Pi_1^0$ 恰好是\textbf{可计算集（Computable / Decidable Sets）}。
+    \end{itemize}
+    
+    \item \textbf{波斯特定理（Post's Theorem）与图灵跳跃（Turing Jump）}
+    
+    算术阶层与图灵度（Turing Degrees）有极其深刻的对应关系。设 $\emptyset^{(n)}$ 表示对空集进行 $n$ 次图灵跳跃得到的停机集合：
+    \begin{itemize}
+        \item $A \in \Sigma_{n+1}^0 \iff A$ 在带有 $\emptyset^{(n)}$ 神谕（Oracle）的图灵机上是递归可枚举的。
+        \item $A \in \Delta_{n+1}^0 \iff A \le_T \emptyset^{(n)}$（即 $A$ 相对于 $\emptyset^{(n)}$ 图灵可规约）。
+    \end{itemize}
+\end{enumerate}
+
+\item \descterm{原始递归函数与部分可计算函数}
+\textbf{原始递归函数}与\textbf{部分可计算函数}（以及相关概念）之间的关系，可以用下面的严格包含链来概括：
+
+\[
+\begin{aligned}
+&\text{原始递归函数} \\
+&\subsetneq \text{全递归函数（总可计算函数）} \\
+&\subsetneq \text{部分递归函数（部分可计算函数）}
+\end{aligned}
+\]
+
+\paragraph*{1. 原始递归函数（Primitive Recursive Functions）}
+
+\textbf{定义}：由以下初始函数出发，通过\textbf{复合}和\textbf{原始递归}两种运算有限次生成的函数：
+
+\begin{itemize}
+    \item 零函数：\(Z(x) = 0\)
+    \item 后继函数：\(S(x) = x+1\)
+    \item 投影函数：\(P_i^n(x_1,\dots,x_n) = x_i\)
+\end{itemize}
+
+它们全部是\textbf{全函数}（对所有输入都有定义），而且计算时间被一个原始递归函数所界定（非常``快''的可计算函数）。\\
+典型例子：加法、乘法、指数、阶乘、\(\gcd\)、有界求和/求积等。
+
+\paragraph*{2. 全递归函数 / 总可计算函数（Total Recursive / Total Computable Functions）}
+
+在原始递归函数的基础上，再允许使用\textbf{有界}的 \(\mu\)-算子（或等价地，允许使用任意图灵机，但要求机器对所有输入都停机），就得到全递归函数。
+
+\begin{itemize}
+    \item 它们仍然是\textbf{全函数}。
+    \item 真正比原始递归函数更大：存在全可计算但非原始递归的函数（最著名的是\textbf{Ackermann 函数}）。
+\end{itemize}
+
+\paragraph*{3. 部分递归函数 / 部分可计算函数（Partial Recursive / Partial Computable Functions）}
+
+在原始递归函数的基础上，允许使用\textbf{无界} \(\mu\)-算子（unbounded minimization），就得到部分递归函数。
+
+\begin{itemize}
+    \item 它们可以是\textbf{真正的部分函数}（对某些输入无定义，对应图灵机在这些输入上永不停机）。
+    \item 这是图灵可计算部分函数的全部。
+    \item Kleene 范式定理告诉我们：任何一个部分可计算函数都可以写成
+    \[
+    f(\vec{x}) \simeq U\bigl(\mu s\, T(e,\vec{x},s)\bigr)
+    \]
+    的形式（只需\textbf{一次}无界 \(\mu\)-算子）。
+\end{itemize}
+
+\paragraph*{关系总结表}
+
+\[
+\begin{array}{|c|c|c|c|c|}
+    \hline
+    \text{类名} & \text{是否全函数} & \text{生成方式} & \text{与图灵机的对应} & \text{典型例子} \\
+    \hline
+    \text{原始递归函数} & \text{是} & \text{初始函数 + 复合 + 原始递归} & \text{总停机且运行时间``很有界''的图灵机} & $+$, $\times$, $x!$ \\
+    \hline
+    \text{全递归函数（总可计算）} & \text{是} & \text{原始递归 + 有界$\mu$ 或总停机TM} & \text{对所有输入都停机的图灵机} & \text{Ackermann 函数} \\
+    \hline
+    \text{部分递归函数（部分可计算）} & \text{否（可部分）} & \text{原始递归 + \textbf{无界}$\mu$} & \text{任意图灵机（可能不停机）} & \text{通用图灵机的输出函数、停机问题相关函数} \\
+    \hline
+\end{array}
+\]
+
+\paragraph*{关键要点}
+
+\begin{enumerate}
+    \item \textbf{原始递归 $\subsetneq$ 全递归}：Ackermann 函数是经典的严格分离例子。
+    \item \textbf{全递归 $\subsetneq$ 部分递归}：把``总停机''的要求去掉，就得到真正的部分函数（例如``如果输入编码的图灵机停机就输出 0，否则无定义''）。
+    \item \textbf{\(\mu\)-算子的作用}：
+    \begin{itemize}
+        \item 有界 \(\mu\)：不离开原始递归类（或最多到全递归）。
+        \item 无界 \(\mu\)：正好产生全部部分可计算函数。
+    \end{itemize}
+    \item 在算术阶层的语言下：
+    \begin{itemize}
+        \item 原始递归关系 \(\subseteq \Delta_0^0\)（实际上更强）。
+        \item 全递归集 \(= \Delta_1^0\)。
+        \item 递归可枚举集 \(= \Sigma_1^0\)（对应部分可计算函数的定义域）。
+    \end{itemize}
+\end{enumerate}
+
+因此，上一个回答中出现的``部分可计算函数''是最大的类；原始递归函数是其中计算复杂度最低、结构最简单的一个真子类。
+
+\item \descterm{克莱尼范式定理（Kleene's Normal Form Theorem）}
+\paragraph*{1. 部分可计算函数（Partial Computable Function / Partial Recursive Function）}
+
+\textbf{定义} \\
+一个从 \(\mathbb{N}^k\) 到 \(\mathbb{N}\) 的\textbf{部分函数} \(f\) 称为\textbf{部分可计算函数}（也称部分递归函数），如果存在一台图灵机 \(M\)，使得对任意输入 \(\vec{x} = (x_1,\dots,x_k)\)：
+\begin{itemize}
+    \item 若 \(f(\vec{x})\) 有定义（记为 \(f(\vec{x})\downarrow\)），则 \(M\) 在输入 \(\vec{x}\) 上停机，并输出 \(f(\vec{x})\)；
+    \item 若 \(f(\vec{x})\) 无定义（记为 \(f(\vec{x})\uparrow\)），则 \(M\) 在输入 \(\vec{x}\) 上永不停机。
+\end{itemize}
+
+符号 \(f(\vec{x}) \simeq y\) 表示``\(f(\vec{x})\) 有定义且等于 \(y\)''。\\
+部分可计算函数类恰好是图灵可计算的部分函数类，也等价于由初始函数通过复合、原始递归和无界最小化（\(\mu\)-算子）生成的函数类。
+
+\paragraph*{2. 无界搜索算子（\(\mu\)-算子 / Unbounded Minimization Operator）}
+
+\textbf{定义} \\
+设 \(R(\vec{x}, s)\) 是一个 \((k+1)\) 元关系（或对应的特征函数）。无界搜索算子 \(\mu s\, R(\vec{x}, s)\) 定义为：
+\[
+\mu s\, R(\vec{x}, s) \;=\;
+\begin{cases}
+\text{最小的 } s \in \mathbb{N},\ \text{使得 } R(\vec{x}, s)\ \text{成立}, & \text{如果这样的 } s \text{ 存在}; \\
+\text{无定义}, & \text{否则}.
+\end{cases}
+\]
+更精确地（当作用于部分函数时），要求对所有更小的值函数都有定义。\\
+它是唯一能使原始递归函数类扩展到全部部分可计算函数的算子。
+
+\paragraph*{3. Kleene 的 \(T\)-谓词（Kleene's \(T\)-predicate）}
+
+\textbf{定义} \\
+\(T(e, \vec{x}, s)\)（或更精确地写成 \(T_k(e, x_1,\dots,x_k, s)\)）是一个\textbf{原始递归关系}，其直观含义为：
+\begin{quote}
+``编码为 \(e\) 的图灵机（或程序）在输入 \(\vec{x}\) 上，以编码为 \(s\) 的计算历史在有限步内停机。''
+\end{quote}
+
+形式化地说：
+\begin{itemize}
+    \item \(s\) 是一个自然数，编码了图灵机从初始格局开始的一串完整格局序列；
+    \item 该序列的第一步是输入 \(\vec{x}\) 对应的初始格局；
+    \item 每一步都是合法的转移；
+    \item 最后一步是停机格局。
+\end{itemize}
+
+因为检查``序列编码是否合法、转移是否正确、是否停机''都可以用有界量词和原始递归函数完成，所以 \(T\) 本身是\textbf{原始递归}的（因此也是 \(\Delta_0^0\) 的）。
+
+\paragraph*{4. 结果提取函数 \(U(s)\)}
+
+\textbf{定义} \\
+\(U(s)\) 是一个\textbf{原始递归函数}，它从编码计算历史的数 \(s\) 中提取出最终输出值。\\
+如果 \(s\) 确实编码了一个停机计算，则 \(U(s)\) 等于该计算的输出；否则可约定为任意值（通常取 \(0\)）。
+
+\paragraph*{5. Kleene 范式定理（Kleene's Normal Form Theorem）}
+
+\textbf{定理陈述} \\
+存在原始递归关系 \(T(e, \vec{x}, s)\) 和原始递归函数 \(U(s)\)，使得：\\
+对任意部分可计算函数 \(f\)，都存在一个自然数 \(e\)（称为 \(f\) 的\textbf{指标}或\textbf{哥德尔数}），满足
+\[
+f(\vec{x}) \;\simeq\; U\bigl(\mu s\, T(e, \vec{x}, s)\bigr)
+\]
+对所有 \(\vec{x}\) 成立。
+
+\textbf{含义}：
+\begin{itemize}
+    \item 任何部分可计算函数都只需要\textbf{一次}无界搜索（\(\mu\)-算子）就能表示出来；
+    \item 搜索的对象是``计算历史的编码 \(s\)''；
+    \item \(T\) 负责检查``这是不是一个合法的停机计算''，\(U\) 负责从计算历史中读出答案。
+\end{itemize}
+
+\paragraph*{概念之间的关系总结}
+
+\[
+\begin{array}{c|c|c}
+    \text{概念} & \text{性质} & \text{作用} \\
+    \hline
+    \text{部分可计算函数 } f & \text{图灵可计算的部分函数} & \text{被表示的对象} \\
+    \mu\text{-算子} & \text{无界最小化} & \text{唯一引入部分性的算子} \\
+    T(e,\vec{x},s) & \text{原始递归关系} & \text{检查``程序 } e \text{ 在输入 } \vec{x} \text{ 上于历史 } s \text{ 停机''} \\
+    U(s) & \text{原始递归函数} & \text{从停机历史 } s \text{ 中提取输出} \\
+    \text{范式 } U(\mu s\, T(e,\vec{x},s)) & \text{标准表示} & \text{证明所有部分可计算函数都可统一写成这种形式}
+\end{array}
+\]
+
+这段话本质上就是 \textbf{Kleene 范式定理} 的陈述：部分可计算函数可以通过``原始递归谓词 + 一次无界搜索 + 原始递归提取''完全刻画。
+\end{descrenum}
+\end{document}
