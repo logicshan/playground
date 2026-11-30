@@ -609,4 +609,408 @@ t^*(\delta_i)
 它不是简单地把两个自然变换并排写在一起，而是对每个阶段、每个上下文元素，把它们所给出的两个筛取集合并。讲义中正是利用 \(\Phi\) 的分配子格结构来定义这个开盒 cofibration。
 \end{frame}
 
+\begin{frame}[shrink]{部分函数可以延拓成整体函数}
+现在到达真正产生单价性的地方。
+
+设：
+\[
+A\in\operatorname{Type}(\Gamma).
+\]
+
+给定一个部分范围：
+\[
+\psi:\Gamma\longrightarrow\Phi.
+\]
+
+设 \(B\) 是定义在 \(\Gamma|_\psi\) 上的部分类型。
+
+再给定一个部分函数：
+\[
+\alpha:B\longrightarrow A|_\psi.
+\]
+
+我们希望构造：
+
+一个定义在整个 \(\Gamma\) 上的类型 \(\operatorname{Ext}(\alpha)\)，以及一个整体函数：
+\[
+\operatorname{ext}(\alpha):
+\operatorname{Ext}(\alpha)\longrightarrow A,
+\]
+
+使得在原来的部分区域 \(\psi\) 上：
+\[
+\operatorname{Ext}(\alpha)|_\psi=B,
+\]
+
+\[
+\operatorname{ext}(\alpha)|_\psi=\alpha.
+\]
+
+这就是部分函数延拓定理。
+\end{frame}
+
+\begin{frame}[shrink]{显式构造 Ext}
+Coquand 给出的构造是：
+\[
+\operatorname{Ext}(\alpha)(X,\rho).
+\]
+
+分两种情况。
+
+情况一：
+
+如果：
+\[
+\psi_X(\rho)=\top_X,
+\]
+
+就定义：
+\[
+\operatorname{Ext}(\alpha)(X,\rho)
+=
+B(X,\rho).
+\]
+
+也就是已经在定义范围内时，直接使用原来的类型。
+\end{frame}
+
+\begin{frame}[shrink]
+情况二：
+
+当：
+\[
+S=\psi_X(\rho)\neq\top_X
+\]
+
+时，定义：
+\[
+\boxed{
+\begin{aligned}
+\operatorname{Ext}(\alpha)(X,\rho)
+=
+\Big\{(a,b)\ \Big|\;&
+a\in A(X,\rho),\\
+&b\in
+\operatorname{Elem}
+\bigl(
+\bar S,B[\widehat\rho|_{\bar S}]
+\bigr),\\
+&\alpha[\widehat\rho|_{\bar S}](b)
+=
+a^\sharp|_{\bar S}
+\Big\}.
+\end{aligned}
+}
+\]
+
+其中：
+\[
+\begin{gathered}
+S=\psi_X(\rho),\\[1mm]
+\bar S(Y)=\{f:Y\to X\mid f\in S\},\\[1mm]
+a^\sharp_Y(f)=af.
+\end{gathered}
+\]
+
+如果完全展开成逐分量的集合表达式，则是：
+\[
+\boxed{
+\begin{aligned}
+\operatorname{Ext}(\alpha)(X,\rho)
+=
+\Bigg\{(a,(b_f)_{f\in S})\ \Bigg|\;&
+a\in A(X,\rho),\\[1mm]
+&b_f\in B(Y,\rho f),
+\quad f:Y\to X,\ f\in S,\\[1mm]
+&b_f g=b_{fg},
+\quad g:Z\to Y,\\[1mm]
+&\alpha_{Y,\rho f}(b_f)=af,
+\quad f:Y\to X,\ f\in S
+\Bigg\}.
+\end{aligned}
+}
+\]
+
+其中第三行的条件对所有适当的 \(f\in S\) 和箭头 \(g\) 成立。
+\end{frame}
+
+\begin{frame}[shrink]{符号解释}
+现在取：
+\[
+X\in\Box,\qquad
+\rho\in\Gamma(X).
+\]
+
+令：
+\[
+\boxed{S:=\psi_X(\rho)\in\Phi(X).}
+\]
+
+我们讨论的情况是：
+\[
+S\neq\top_X.
+\]
+
+由 Yoneda 引理，\(\rho\) 对应自然变换：
+\[
+\widehat\rho:yX\longrightarrow\Gamma.
+\]
+
+其分量为：
+\[
+\widehat\rho_Y(f)=\rho f,
+\qquad f:Y\to X.
+\]
+
+筛 \(S\) 对应可表示预层 \(yX\) 的一个子预层：
+\[
+\bar S\hookrightarrow yX.
+\]
+
+具体地：
+\[
+\boxed{
+\bar S(Y)=
+\{f:Y\to X\mid f\in S\}.
+}
+\]
+
+这里 \(f\in S\) 意味着 \(f\) 是筛 \(S\) 中的一个箭头。
+\end{frame}
+
+\begin{frame}[shrink]
+\[
+\bar S \hookrightarrow yX \xrightarrow{\widehat{\rho}}\Gamma
+\]
+下面说明上面两个态射的复合 $\widehat{\rho}|_{\bar{S}}$ 的像实际上落在 $\Gamma|_{\psi}$ 中, 也就是$\forall f \in \bar{S}(Y)$, $(\widehat{\rho}|_{\bar{S}})_Y(f) \in (\Gamma|_{\psi})(Y)$.
+
+对任意 \(f:Y\to X\)，由 \(\psi\) 的自然性：
+\[
+\psi_Y(\rho f)
+=
+f^*(\psi_X(\rho)).
+\]
+
+如果 \(f\in S\)，那么：
+\[
+f^*S=\top_Y.
+\]
+
+因此：
+\[
+\boxed{
+f\in S
+\Longrightarrow
+\psi_Y(\rho f)=\top_Y.
+}
+\]
+
+按照 \(\Gamma|_\psi\) 的定义：
+\[
+\rho f\in(\Gamma|_\psi)(Y).
+\]
+
+这说明 \(\rho\) 沿着 \(\bar S\) 的限制确实落在部分上下文 \(\Gamma|_\psi\) 中：
+\[
+\begin{array}{ccc}
+\bar S & \longrightarrow & \Gamma|_\psi\\
+\downarrow && \downarrow\\
+yX & \xrightarrow{\widehat\rho} & \Gamma.
+\end{array}
+\]
+
+\end{frame}
+
+\begin{frame}[shrink]
+所以我们实际上有
+\[
+\bar S \xrightarrow{\widehat{\rho}|_{\bar{S}}} \Gamma|_{\psi}
+\]
+又
+\[
+B\in\operatorname{Type}(\Gamma|_{\psi})
+\]
+对 $B$ 通过 $\widehat{\rho}|_{\bar{S}}$ 进行重索引是合理的
+
+得到：
+\[
+\boxed{
+B[\widehat\rho|_{\bar S}]
+\in\operatorname{Type}(\bar S).
+}
+\]
+
+其纤维为：
+\[
+\boxed{
+B[\widehat\rho|_{\bar S}](Y,f)
+=
+B(Y,\rho f),
+\qquad f\in S.
+}
+\]
+
+现在定义：
+\[
+\boxed{
+b\in
+\operatorname{Elem}
+\bigl(
+\bar S,B[\widehat\rho|_{\bar S}]
+\bigr).
+}
+\]
+
+这就是所谓的相容部分族。
+
+\end{frame}
+
+\begin{frame}[shrink]
+完全展开，\(b\) 是一族数据：
+\[
+b=(b_f)_{f\in S},
+\]
+
+其中对每个：
+\[
+f:Y\to X,\qquad f\in S,
+\]
+
+有：
+\[
+\boxed{
+b_f\in B(Y,\rho f).
+}
+\]
+
+由于 \(b\) 是定义在预层 \(\bar S\) 上的 term，它必须满足自然性，也就是相容性：
+\[
+\boxed{
+b_f g=b_{fg},
+\qquad
+\begin{cases}
+f:Y\to X,\quad f\in S,\\
+g:Z\to Y.
+\end{cases}
+}
+\]
+
+这里：
+\[
+b_f g\in B(Z,\rho fg),
+\]
+
+而：
+\[
+b_{fg}\in B(Z,\rho fg).
+\]
+
+因此这个等式是类型正确的。
+\end{frame}
+
+\begin{frame}[shrink]
+由于：
+\[
+A\in\operatorname{Type}(\Gamma),
+\]
+
+我们可以取：
+\[
+\boxed{
+a\in A(X,\rho).
+}
+\]
+
+这是定义在整个阶段 \(X\) 上的元素，而不是只定义在筛 \(S\) 上的元素。
+
+由 Yoneda 自然变换：
+\[
+\widehat\rho:yX\to\Gamma,
+\]
+
+将 \(A\) 重索引：
+\[
+A[\widehat\rho]\in\operatorname{Type}(yX).
+\]
+
+元素 \(a\in A(X,\rho)\) 对应于这个类型族上的一个 term：
+\[
+\boxed{
+a^\sharp\in
+\operatorname{Elem}(yX,A[\widehat\rho]).
+}
+\]
+
+它的分量为：
+\[
+\boxed{
+a^\sharp_Y(f)=af,
+\qquad
+f:Y\to X.
+}
+\]
+
+其中：
+\[
+af\in A(Y,\rho f)
+\]
+
+表示将 \(a\) 沿箭头 \(f\) 重索引。
+
+现在把 \(a^\sharp\) 限制到子预层 \(\bar S\)，得到：
+\[
+\boxed{
+a^\sharp|_{\bar S}
+\in
+\operatorname{Elem}
+\bigl(
+\bar S,A[\widehat\rho]|_{\bar S}
+\bigr).
+}
+\]
+
+其分量为：
+\[
+(a^\sharp|_{\bar S})_Y(f)=af,
+\qquad f\in S.
+\]
+
+注意：\(a\) 原本定义在整个 \(X\) 上；现在只是把它限制到 \(\bar S\)，并没有改变 \(a\) 的原始定义。
+\end{frame}
+
+\begin{frame}[shrink]{定义整体映射}
+对于任意：
+\[
+X\in\Box,\qquad \rho\in\Gamma(X),
+\]
+
+定义：
+\[
+\boxed{
+\operatorname{ext}(\alpha)_{X,\rho}:
+\operatorname{Ext}(\alpha)(X,\rho)
+\to A(X,\rho)
+}
+\]
+
+如下：
+\[
+\boxed{
+\operatorname{ext}(\alpha)_{X,\rho}(u)
+=
+\begin{cases}
+\alpha_{X,\rho}(u),
+&
+\psi_X(\rho)=\top_X,\quad
+u\in B(X,\rho),
+\\[2mm]
+a,
+&
+\psi_X(\rho)\neq\top_X,\quad
+u=(a,b)\in\operatorname{Ext}(\alpha)(X,\rho).
+\end{cases}
+}
+\]
+\end{frame}
+
 \end{document}
