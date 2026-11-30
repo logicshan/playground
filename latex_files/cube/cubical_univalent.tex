@@ -1,0 +1,612 @@
+\documentclass{beamer}
+\usepackage{ctex}
+\usetheme{SimplePlus}
+\setbeamertemplate{footline}{}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tikz-cd}
+
+\usepackage{pdfpages}
+
+\usepackage{unicode-math}
+%\setmathfont{STIX Two Math}
+%\setmathfont{TeX Gyre Termes Math}
+%\setmathfont{Libertinus Math}
+%\setmathfont{Fira Math}
+
+\newcommand{\Type}[1]{\operatorname{Type}\left(#1\right)}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Elem}{\operatorname{Elem}}
+
+\title{立方模型}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}[shrink]{为什么使用范畴 \(\Box\)？}
+先回忆单纯模型。单纯模型使用范畴 $\Delta$：
+\begin{itemize}
+  \item 对象是非空有限全序集 $[n]$；
+  \item 态射是保序映射。
+\end{itemize}
+例如：
+\[
+  [0]\longrightarrow [1]\longrightarrow [2]
+\]
+直观上：$[0]$ 点；$[1]$ 线段；$[2]$ 三角形；$[3]$ 四面体。
+
+但 Coquand 后面换成一个更大的范畴：
+\[
+  \boxed{\Box}
+\]
+这里使用的立方范畴可以理解为：
+\begin{itemize}
+  \item 对象：有限非空偏序集；
+  \item 态射：保序映射；
+  \item 包含 $\Delta$，因为有限全序集也是有限偏序集。
+\end{itemize}
+关键性质是 Cartesian：有限乘积仍然是这个范畴中的对象。特别地：
+\[
+  X\in\Box \quad\Longrightarrow\quad X\times[1]\in\Box,
+\]
+这里 $[1]=\{0<1\}$ 是两个元素组成的区间。
+
+为什么这件事重要？在单纯范畴 $\Delta$ 中，$[n]\times[1]$ 一般不是全序集，因此不属于 $\Delta$。而在偏序集范畴 $\Box$ 中，两个偏序集的乘积仍然是偏序集，因此 $X\times[1]$ 仍然属于 $\Box$。
+
+这是后面构造恒等类型和宇宙的基础。
+\end{frame}
+
+\begin{frame}{宇宙}
+\begin{itemize}
+  \item $\Gamma \vdash \mathcal{U}_i$ 上下文 $\Gamma$ 中的宇宙类型 $\mathcal{U}_i$
+  \item $\mathcal{U}_i \in \Type{\Gamma}$
+  \item 对 $X\in \Box$, $\rho \in \Gamma(X)$, $\mathcal{U}_i(X,\rho)$ 表示定义在上下文 $yX$ 上的 $\mathcal U_i$-小类型族。
+  \[
+    \begin{aligned}
+      \mathcal{U}_i(X,\rho) := \{A\in\Type{yX} \mid {} & \forall f: Y \to X,\\
+      & A(Y,f)\text{ 属于指定的集合论宇宙 } \mathcal{U}_i \}
+    \end{aligned}
+  \]
+  其中, 对任意 $Y\in\Box$, $f : yX(Y)=\Hom_{\Box}(Y,X)$
+  \item 如果 $B \in \Elem(\Gamma,\mathcal{U}_i)$, 那么 $B(X,\rho)\in\mathcal{U}_i(X,\rho)$
+  \item 对解码, $\Gamma \vdash T_i(B)$, $T_i(B) \in \Type{\Gamma}$
+  \[
+    T_i(B)(X,\rho) := B(X,\rho)(X,id_X)
+  \]
+\end{itemize}
+
+注意：这里的普通宇宙包含所有小类型，不要求纤维化。
+
+后面我们要重新定义一个宇宙，只收集具有组合结构的类型。
+\end{frame}
+
+\begin{frame}{定义区间}
+\begin{itemize}
+  \item $\mathbf{1}:=y([0])$, $\mathbf{I}:=y([1])$
+  \item 有两个端点 $0,1 : \mathbf1 \to \mathbf I$. (由 yoneda lemma, $\mathbf1 \to \mathbf I \cong \Hom([0],[1])$)
+  \item $\delta_0,\delta_1:[0]\longrightarrow[1]$
+  \item $\mathbf1$ 是上下文范畴中的终对象, $!_\Gamma:\Gamma\longrightarrow\mathbf{1}$
+  \item \[\begin{aligned}\overline0 &:= 0\circ!_{\Gamma} : \Gamma \to \mathbf{I}\\
+  \overline1 &:= 1\circ!_{\Gamma} : \Gamma \to \mathbf{I}
+  \end{aligned}\]
+  \item 利用预层范畴中的积的泛性质，定义：
+\[
+\boxed{
+\epsilon_i
+=
+\langle\operatorname{id}_\Gamma,\overline i\rangle:
+\Gamma\longrightarrow\Gamma\times \mathbf{I}
+}
+\]
+
+这就是立方模型中的两个端点映射。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[shrink]{恒等类型的定义}
+给定：
+\[
+A\in\operatorname{Type}(\Gamma),
+\]
+
+以及：
+\[
+a,b\in\operatorname{Elem}(\Gamma,A),
+\]
+
+定义：
+\[
+\boxed{
+(a\equiv_A b)(X,\rho)
+=
+\left\{
+\omega\in
+\operatorname{Elem}
+\bigl(y(X\times[1]),A\rho\pi_1\bigr)
+\;\middle|\;
+\begin{array}{l}
+\omega_0=a\rho,\\
+\omega_1=b\rho
+\end{array}
+\right\}.
+}
+\]
+
+其中：
+\[
+\pi_1:X\times[1]\to X
+\]
+
+是 \(\Box\) 中的第一投影。
+
+符号解释:
+
+$\rho\in\Gamma(X)$, 由 yoneda lemma, $\rho : yX \to \Gamma$, 所以 $a\rho \in \Elem(yX,A\rho)$
+
+在 \(\Box\) 中定义：
+\[
+j_0:X\longrightarrow X\times[1],
+\qquad j_0(x)=(x,0).
+\]
+
+它把 \(X\) 嵌入柱体 \(X\times[1]\) 的底面。
+
+因为：
+\[
+\omega\in
+\operatorname{Elem}(y(X\times[1]),A\rho\pi_1),
+\]
+
+所以可以沿着 \(j_0\) 对 \(\omega\) 作限制。
+
+定义：
+\[
+\boxed{\omega_0:=\omega|_{j_0}}
+\]
+
+也就是沿表示预层映射 \(yj_0\) 重索引：
+\[
+\omega_0=\omega(yj_0).
+\]
+
+注意：
+\[
+\pi_1\circ j_0=\operatorname{id}_X.
+\]
+
+因此：
+\[
+\omega_0\in\operatorname{Elem}(yX,A\rho).
+\]
+\end{frame}
+
+\begin{frame}[shrink]{定义可判定筛，以及 \(\Phi\)}
+一个筛 \(S\in\Omega(X)\) 称为可判定的，如果对任意箭头 \(f:Y\to X\)，都可以判定它是否属于 \(S\)：
+\[
+\boxed{
+\forall Y\in\Box,\ \forall f:Y\to X,\quad
+(f\in S)\ \lor\ (f\notin S).
+}
+\]
+
+注意，这里的可判定性是构造性要求：不能仅仅依赖排中律，而要有判定成员关系的依据。
+
+Coquand 固定一个子预层
+\[
+\boxed{\Phi\subseteq\Omega}
+\]
+
+使得每个 \(\Phi(X)\) 都是 \(\Omega(X)\) 的分配子格，并且其中只包含可判定筛：
+\[
+\Phi(X)\subseteq
+\{S\in\Omega(X)\mid S\text{ 可判定}\}.
+\]
+
+可以直接取所有可判定筛作为 \(\Phi(X)\)。
+
+对于箭头 \(f:Y\to X\)，限制操作定义为：
+\[
+\boxed{
+f^*(S)=
+\{g:Z\to Y\mid f\circ g\in S\}.
+}
+\]
+
+这使 \(\Phi\) 成为一个预层。
+\end{frame}
+
+\begin{frame}[shrink]{上下文中的 cofibration}
+设 \(\Gamma\) 是一个上下文。
+
+一个上下文上的 cofibration 是一个自然变换：
+\[
+\boxed{\psi:\Gamma\to\Phi.}
+\]
+
+将它逐阶段展开，就是一族映射：
+\[
+\psi_X:\Gamma(X)\to\Phi(X),
+\]
+
+并且满足自然性条件：
+\[
+\boxed{
+\psi_Y(\rho f)=f^*(\psi_X(\rho)),
+\qquad f:Y\to X,\quad \rho\in\Gamma(X).
+}
+\]
+
+因此，对每个 \(\rho\in\Gamma(X)\)，
+\[
+\psi_X(\rho)
+\]
+
+都是 \(X\) 上的一个可判定筛。
+
+这个 \(\psi\) 分类出一个子上下文：
+\[
+\boxed{
+(\Gamma|_\psi)(X)
+=
+\{\rho\in\Gamma(X)\mid
+\psi_X(\rho)=\top_X\}.
+}
+\]
+
+换句话说，\(\Gamma|_\psi\) 只保留那些使得对应筛成为最大筛的上下文元素。
+\end{frame}
+
+\begin{frame}[shrink]{关于子上下文定义的理解}
+之前定义
+\[
+\boxed{
+(\Gamma|_\psi)(X)
+=
+\{\rho\in\Gamma(X)\mid
+\psi_X(\rho)=\top_X\}.
+}
+\]
+由 yondea lemma, $\rho \in\Gamma(X)$ 对应一个自然变换 $\widehat{\rho} : yX \to \Gamma$. 又因为 $\psi : \Gamma \to \Phi$, 也可以有下面的定义
+\[
+\boxed{
+(\Gamma|_\psi)(X)
+=
+\{\rho\in\Gamma(X)\mid
+(\psi\circ\widehat\rho)_X(id_X)=\top_X\}.
+}
+\]
+\end{frame}
+
+\includepdf[pages=-, fitpaper=true]{psi-top.pdf}
+
+\begin{frame}
+部分类型
+\[
+B\in\operatorname{Type}(\Gamma|_\psi).
+\]
+
+部分元素
+\[
+b\in\operatorname{Elem}(\Gamma|_\psi,A|_\psi).
+\]
+
+换句话说，我们只在 \(\psi\) 所描述的区域上给定了元素。
+\end{frame}
+
+\begin{frame}[shrink]{部分元素组成的类型}
+进一步定义：
+\[
+\widetilde A(X,\rho)
+=
+\{(\varphi,a)\}.
+\]
+
+其中：\begin{itemize}
+\item \(\varphi\in\Phi(X)\)；
+\item \(a\) 是 \(A\rho\) 在范围 \(\varphi\) 上的部分元素。
+\end{itemize}
+
+\[
+\boxed{
+\widetilde A(X,\rho)
+=
+\left\{
+(\varphi,a)
+\;\middle|\;
+\begin{array}{l}
+\varphi\in\Phi(X),\\
+a\in \Elem((yX)|_\varphi,(A\rho)|_\varphi)
+\end{array}
+\right\}
+}
+\]
+
+有一个典范映射：
+\[
+\eta:A\longrightarrow\widetilde A.
+\]
+
+它把完整元素变成定义范围为整个上下文的部分元素：
+\[\begin{aligned}
+\eta_{X,\rho} : A(X,\rho) &\to \widetilde{A}(X,\rho) \\
+a &\mapsto (\top_X,\lambda_{Y,f}.af)
+\end{aligned}
+\]
+其中 \(\bar a\) 是定义在整个 \(yX\) 上的元素：
+\[
+\bar a(Y,f)=a f.
+\]
+下面解释为什么定义在整个 $yX$ 上: $\top_X \in \Phi(X)$, 由 yoneda lemma, 它对应一个自然变换 $\widehat{\top_X} : yX \to \Phi$, 根据经典构造(参考wiki yoneda lemma 证明)
+\[\begin{aligned}
+\widehat{\top_X}\mid_Y : \Hom(Y,X) &\to \Phi(Y) \\
+f &\mapsto \Phi(f)(\top_X)
+\end{aligned}
+\]
+$\Phi(f)(\top_X)$ 就是拉回筛, 它就是 $\top_Y$. 所以 $\forall f: Y\to X$, $\widehat{\top_X}\mid_Y(f) = \top_Y$.
+
+上下文 $yX$ 限制在 $\widehat{\top_X}$ 上
+\[
+yX|_{\widehat{\top_X}}(Y) := \{f \in \Hom(Y,X) \mid \widehat{\top_X}\mid_Y(f) = \top_Y \} = \Hom(Y,X)
+\]
+所以, $yX|_{\widehat{\top_X}} = yX$. $\bar{a}$ 定义在 $\widehat{\top_X}$ 上, 实际上定义在整个 $yX$ 上.
+
+这个构造的用途是研究：
+\[
+\text{部分元素}\longrightarrow\text{完整元素}
+\]
+
+是否能够统一地实现。
+\end{frame}
+
+\begin{frame}[shrink]{开盒的精确定义}
+给定：
+\[
+  \gamma:\Theta\times I\longrightarrow\Gamma,
+\]
+以及：
+\[
+  \psi:\Theta\longrightarrow\Phi.
+\]
+考虑：
+\[
+  \psi\pi_1\vee\delta_i\pi_2,
+  \qquad i=0,1.
+\]
+这里：
+\begin{itemize}
+  \item $\psi\pi_1$：盒子的侧壁；
+  \item $\delta_i\pi_2$：盒子的底面或者顶面。
+\end{itemize}
+因此：
+\[
+  \boxed{
+  \psi\pi_1\vee\delta_i\pi_2
+  }
+\]
+描述一个开盒：侧壁加上一个端面，但缺少另一个端面。
+
+因此，一个开盒元素是：
+\[
+u\in
+\operatorname{Elem}
+\left(
+(\Theta\times I)|_{\psi\pi_1\vee\delta_i\pi_2},
+A\gamma
+\right).
+\]
+
+它只在上述部分区域上有定义。
+\end{frame}
+
+\begin{frame}[shrink]{符号解释}
+\textbf{端点嵌入}
+
+在立方范畴 \(\Box\) 中：
+\[
+[0]=\{*\},\qquad [1]=\{0<1\}.
+\]
+
+有两个端点嵌入：
+\[
+\boxed{
+d_i:[0]\longrightarrow[1],
+\qquad d_i(*)=i,
+\quad i=0,1.
+}
+\]
+
+它们分别选取区间的左端点 \(0\) 和右端点 \(1\)
+
+\textbf{\(\delta_i\) 是什么？}
+
+\(\delta_i\) 是由端点嵌入 \(d_i\) 生成的筛，也就是子对象
+\[
+y[0]\xrightarrow{y(d_i)}y[1].
+\]
+对应的筛.
+因为 \(y[0]=1\)，而 \(y[1]=I\)，所以它表示区间 \(I\) 中的第 \(i\) 个端点。
+
+具体地：
+\[
+\boxed{
+\delta_i
+=
+\left\{
+f:Y\to[1]\ \middle|\
+\exists g:Y\to[0],\ f=d_i\circ g
+\right\}.
+}
+\]
+
+由于 \([0]\) 是终对象，对每个 \(Y\) 都有唯一的映射 \(Y\to[0]\)。所以还可以写成：
+\[
+\boxed{
+\delta_i
+=
+\{c_i^Y:Y\to[1]\mid Y\in\Box\},
+}
+\]
+
+其中 \(c_i^Y\) 是取常值 \(i\) 的映射。
+
+要求：
+\[
+\boxed{\delta_i\in\Phi([1]).}
+\]
+
+也就是说，端点子对象由一个可判定筛分类。
+\end{frame}
+
+\begin{frame}[shrink]{为什么出现 \(\delta_i\pi_2\)？}
+注意：
+\[
+I=y[1].
+\]
+
+根据 Yoneda 引理，\(\delta_i\in\Phi([1])\) 对应一个自然变换：
+\[
+\widehat{\delta_i}:I=y[1]\longrightarrow\Phi.
+\]
+
+而第二投影是：
+\[
+\pi_2:\Theta\times I\longrightarrow I.
+\]
+
+因此：
+\[
+\boxed{
+\delta_i\pi_2
+}
+\]
+
+严格来说就是自然变换的复合：
+\[
+\Theta\times I
+\xrightarrow{\pi_2}I
+\xrightarrow{\widehat{\delta_i}}\Phi.
+\]
+
+它表示在 \(\Theta\times I\) 中，区间坐标处于第 \(i\) 个端点的那一部分。
+
+例如，在阶段 \(X\) 上，取
+\[
+(\theta,t)\in\Theta(X)\times I(X),
+\qquad t:X\to[1].
+\]
+
+那么：
+\[
+\boxed{
+(\delta_i\pi_2)_X(\theta,t)
+=
+t^*(\delta_i)
+=
+\{g:Y\to X\mid t\circ g
+\text{ 恒等于 }i\}.
+}
+\]
+
+因此：
+\[
+\boxed{
+\psi\pi_1\vee\delta_i\pi_2
+}
+\]
+
+由两部分组成：\begin{itemize}
+\item \(\psi\pi_1\)：沿着区间方向延伸的侧壁；
+\item \(\delta_i\pi_2\)：区间坐标为 \(i\) 的端面。\end{itemize}
+两者取并（筛的并），就得到开盒的定义范围。
+
+一句话总结：
+\[
+\boxed{
+\delta_i\in\Phi([1])
+}
+\]
+
+是分类端点嵌入 \(d_i:[0]\to[1]\) 的可判定筛；而 \(\delta_i\pi_2\) 是把这个端点筛沿第二投影拉回到 \(\Theta\times I\)，从而得到开盒的端面。
+\end{frame}
+
+\begin{frame}[shrink]{$\vee$ 到底是什么?}
+这里的 \(\vee\) 是\textbf{筛格 \(\Phi\) 中的并（join，最小上界）}。在 Coquand 的构造中，由于
+\[
+  \Phi(X)\subseteq\Omega(X)
+\]
+是筛格 \(\Omega(X)\) 的分配子格，因此两个 cofibration 的 \(\vee\) 就是它们作为筛的集合并。
+
+\textbf{1. 先定义阶段 \(X\) 上两个筛的并}
+
+给定 \(S,T\in\Phi(X)\)，定义：
+\[
+  \boxed{ S\vee T=S\cup T. }
+\]
+也就是：
+\[
+  S\vee T = \{f:Y\to X\mid f\in S\text{ 或 }f\in T\}.
+\]
+因为筛对前复合封闭，所以 \(S\cup T\) 仍然是筛；又因为 \(\Phi\) 是子格，所以 \(S\cup T\in\Phi(X)\)。
+
+\textbf{2. 应用于两个 cofibration}
+
+现在有：
+\[
+  \psi:\Theta\to\Phi, \qquad \pi_1:\Theta\times I\to\Theta, \qquad \pi_2:\Theta\times I\to I.
+\]
+因此，复合得到两个自然变换：
+\[
+  \psi\pi_1:\Theta\times I\to\Phi,
+\]
+\[
+  \delta_i\pi_2:\Theta\times I\to\Phi.
+\]
+它们的并定义为：
+\[
+  \boxed{ \psi\pi_1\vee\delta_i\pi_2 : \Theta\times I\to\Phi. }
+\]
+具体地，对任意阶段 \(X\)，取
+\[
+  (\theta,t)\in(\Theta\times I)(X),
+\]
+其中 \(\theta\in\Theta(X)\)，\(t:X\to[1]\)。定义：
+\[
+  \boxed{ (\psi\pi_1\vee\delta_i\pi_2)_X(\theta,t) = \psi_X(\theta)\cup t^*(\delta_i). }
+\]
+这里：
+\[
+  t^*(\delta_i) = \{g:Y\to X\mid t\circ g\in\delta_i\}.
+\]
+所以，完全展开就是：
+\[
+  \boxed{ \begin{aligned} &(\psi\pi_1\vee\delta_i\pi_2)_X(\theta,t)\\
+  &= \{g:Y\to X\mid g\in\psi_X(\theta) \ \lor\ t\circ g\in\delta_i \}. \end{aligned} }
+\]
+这就是 \(\vee\) 的逐阶段、逐元素的精确定义。
+
+\textbf{3. 为什么它表示开盒？}
+
+因为这个并集恰好收集两类箭头：
+\begin{itemize}
+  \item 属于 \(\psi_X(\theta)\) 的箭头：对应侧壁；
+  \item 满足 \(t\circ g\in\delta_i\) 的箭头：对应第 \(i\) 个端面。
+\end{itemize}
+因此，\(\vee\) 把这两部分合并成一个更大的筛：
+\[
+  \underbrace{\psi\pi_1}_{\text{侧壁}} \ \vee\ \underbrace{\delta_i\pi_2}_{\text{第 $i$ 个端面}}.
+\]
+
+\textbf{核心记忆：}
+\[
+  \boxed{\vee=\text{筛的并}=\text{格中的 join}.}
+\]
+它不是简单地把两个自然变换并排写在一起，而是对每个阶段、每个上下文元素，把它们所给出的两个筛取集合并。讲义中正是利用 \(\Phi\) 的分配子格结构来定义这个开盒 cofibration。
+\end{frame}
+
+\end{document}
