@@ -1013,4 +1013,56 @@ u=(a,b)\in\operatorname{Ext}(\alpha)(X,\rho).
 \]
 \end{frame}
 
+\begin{frame}{不仅延拓函数，还要延拓等价}
+上一节只解决了普通函数的延拓。
+
+但要证明单价性，我们需要更强的结论：
+\[
+\boxed{\text{部分等价可以延拓成整体等价。}}
+\]
+
+\textcolor{red}{这是最关键的定理。}
+\end{frame}
+
+\begin{frame}[shrink]{什么叫等价？}
+给定：
+\[
+\alpha:B\longrightarrow A.
+\]
+
+对任意：
+\[
+a\in A,
+\]
+
+定义它在 \(a\) 处的纤维：
+\[
+\operatorname{Fib}_\alpha(a)
+=
+\sum_{b:B}\alpha(b)\equiv_A a.
+\]
+
+也就是：
+\[
+\operatorname{Fib}_\alpha(a)
+=
+\{(b,\omega)\mid
+b:B,\;\omega:\alpha(b)\equiv_A a\}.
+\]
+
+按照同伦类型论的定义：
+\[
+\boxed{
+\operatorname{isEquiv}(\alpha)
+=
+\prod_{a:A}
+\operatorname{isContr}(\operatorname{Fib}_\alpha(a)).
+}
+\]
+
+换句话说：
+
+\(\alpha\) 是等价，当且仅当每个纤维都是可缩的。
+\end{frame}
+
 \end{document}
