@@ -1065,4 +1065,352 @@ b:B,\;\omega:\alpha(b)\equiv_A a\}.
 \(\alpha\) 是等价，当且仅当每个纤维都是可缩的。
 \end{frame}
 
+\begin{frame}[shrink]{Equiv 结构}
+首先明确 \(\alpha\) 的类型和上下文
+
+在我们讨论的部分等价延拓问题中，已知：
+\[
+\psi:\Gamma\to\Phi,
+\]
+
+\[
+A\in\operatorname{Type}(\Gamma),
+\qquad
+B\in\operatorname{Type}(\Gamma|_\psi).
+\]
+
+因此：
+\[
+A|_\psi\in\operatorname{Type}(\Gamma|_\psi).
+\]
+
+给定部分类型映射：
+\[
+\boxed{
+\alpha:B\longrightarrow A|_\psi.
+}
+\]
+
+所以 \(\alpha\) 是定义在上下文 \(\Gamma|_\psi\) 上的自然变换。
+
+其分量是：
+\[
+\boxed{
+\alpha_{X,\rho}:
+B(X,\rho)\longrightarrow A(X,\rho),
+\qquad
+\rho\in(\Gamma|_\psi)(X).
+}
+\]
+
+因此，我们要研究的是：
+\[
+\boxed{
+\operatorname{Equiv}
+(\Gamma|_\psi,\alpha,A|_\psi,B).
+}
+\]
+\end{frame}
+
+\begin{frame}[shrink]{定义 \(\alpha\) 在 \(a\) 处的纤维}
+取：
+\[
+X\in\Box,
+\qquad
+\rho\in(\Gamma|_\psi)(X),
+\]
+
+以及：
+\[
+a\in A(X,\rho).
+\]
+
+我们要寻找 \(B(X,\rho)\) 中的元素 \(b\)，使得：
+\[
+\alpha_{X,\rho}(b)
+\]
+
+与 \(a\) 相等。
+
+但是，在立方模型中，我们使用的是路径恒等型，所以这里的纤维应该定义为：
+\[
+\boxed{
+\operatorname{Fib}_\alpha(X,\rho,a)
+:=
+\sum_{b\in B(X,\rho)}
+\left(
+\alpha_{X,\rho}(b)
+\equiv_{A(X,\rho)}
+a
+\right).
+}
+\]
+
+因此，一个纤维元素是有序对：
+\[
+\boxed{(b,\omega)}
+\]
+
+其中：
+\[
+b\in B(X,\rho),
+\]
+
+以及：
+\[
+\omega\in
+\left(
+\alpha_{X,\rho}(b)
+\equiv_{A(X,\rho)}a
+\right).
+\]
+
+这里：
+\[
+\boxed{
+\omega:
+\alpha_{X,\rho}(b)
+\equiv_{A(X,\rho)}a
+}
+\]
+
+是一条从 \(\alpha_{X,\rho}(b)\) 到 \(a\) 的路径。
+\end{frame}
+
+\begin{frame}[shrink]{定义部分纤维元素}
+现在考虑：
+\[
+\operatorname{Fib}_\alpha(X,\rho,a).
+\]
+
+我们不只是想找一个整体纤维元素，而是希望能够延拓一个已经部分给定的纤维元素。
+
+为此，取一个 cofibration：
+\[
+\boxed{\varphi\in\Phi(X).}
+\]
+
+这里特别区分：\begin{itemize}
+\item \(\psi\)：最初定义部分上下文 \(\Gamma|_\psi\) 的 cofibration；
+\item \(\varphi\)：现在用于指定纤维元素部分定义范围的 cofibration。\end{itemize}
+它们不是同一个符号，也不必相等。
+
+由 \(\varphi\) 定义子预层：
+\[
+\bar\varphi(Y)
+=
+\{f:Y\to X\mid f\in\varphi\}.
+\]
+
+因为 \(\rho\in(\Gamma|_\psi)(X)\)，所以对任意 \(f:Y\to X\)，都有：
+\[
+\rho f\in(\Gamma|_\psi)(Y).
+\]
+
+因此，可以在这些阶段上讨论 \(B\) 和 \(\alpha\)。
+部分纤维元素的具体数据
+一个定义在 \(\varphi\) 上的部分纤维元素，是一族数据：
+\[
+\boxed{
+p=( (b_f,\omega_f) )_{f\in\varphi}.
+}
+\]
+
+对每个：
+\[
+f:Y\to X,\qquad f\in\varphi,
+\]
+
+要求：
+\[
+\boxed{
+b_f\in B(Y,\rho f).
+}
+\]
+
+并且：
+\[
+\boxed{
+\omega_f\in
+\left(
+\alpha_{Y,\rho f}(b_f)
+\equiv_{A(Y,\rho f)}
+af
+\right).
+}
+\]
+
+这里 \(af\) 是把 \(a\in A(X,\rho)\) 沿 \(f\) 重索引得到的元素：
+\[
+af\in A(Y,\rho f).
+\]
+
+因此，\(p\) 在每个 \(f\in\varphi\) 处给出一个纤维元素：
+\[
+(b_f,\omega_f)
+\in
+\operatorname{Fib}_\alpha(Y,\rho f,af).
+\]
+\end{frame}
+
+\begin{frame}
+因此，部分纤维元素并不是一组任意的局部数据，而是一个定义在 \(\bar\varphi\) 上的 term：
+\[
+\boxed{
+p\in
+\operatorname{Elem}
+\left(
+\bar\varphi,
+\operatorname{Fib}_\alpha(a)|_{\bar\varphi}
+\right).
+}
+\]
+
+这里 \(\operatorname{Fib}_\alpha(a)\) 表示以 \(a\) 为参数的纤维类型族。
+\end{frame}
+
+\begin{frame}[shrink]{定义延拓操作 \(e_\alpha\)}
+现在我们希望把上面部分定义的纤维元素延拓到整个 \(X\)。
+
+输入为：
+\[
+\begin{aligned}
+&X\in\Box,\\
+&\rho\in(\Gamma|_\psi)(X),\\
+&a\in A(X,\rho),\\
+&\varphi\in\Phi(X),\\
+&p=((b_f,\omega_f))_{f\in\varphi},
+\end{aligned}
+\]
+
+其中 \(p\) 是上一节定义的相容部分纤维元素。
+
+延拓操作返回一个整体纤维元素：
+\[
+\boxed{
+e_{\alpha;X,\rho,a}(\varphi,p)
+=
+(b,\omega).
+}
+\]
+
+其类型为：
+\[
+b\in B(X,\rho),
+\]
+
+以及：
+\[
+\boxed{
+\omega\in
+\left(
+\alpha_{X,\rho}(b)
+\equiv_{A(X,\rho)}a
+\right).
+}
+\]
+
+并且必须满足延拓条件
+
+
+完整的要求是：
+\[
+\boxed{
+\begin{cases}
+b\in B(X,\rho),\\
+\omega\in
+(\alpha_{X,\rho}(b)\equiv_{A(X,\rho)}a),\\
+bf=b_f, & f\in\varphi,\\
+\omega[y(f\times id_{[1]})]=\omega_f,
+& f\in\varphi.
+\end{cases}
+}
+\]
+\end{frame}
+
+\begin{frame}[shrink]{为什么必须强调 uniformly？}
+latex
+仅仅对每一个 \(X,\rho,a,\varphi,p\) 找到一个延拓结果还不够。
+
+延拓操作必须对所有重索引保持一致。
+
+取：
+\[
+h:Y\to X.
+\]
+
+将原来的数据重索引到：
+\[
+(Y,\rho h,ah).
+\]
+
+原来的 cofibration \(\varphi\) 拉回为：
+\[
+\boxed{
+h^*\varphi
+=
+\{g:Z\to Y\mid hg\in\varphi\}.
+}
+\]
+
+原来的部分纤维元素 \(p\) 重索引为 \(ph\)，其分量为：
+\[
+(ph)_g=(b_{hg},\omega_{hg}).
+\]
+
+那么统一性要求：
+\[
+\boxed{
+e_{\alpha;X,\rho,a}(\varphi,p)\,h
+=
+e_{\alpha;Y,\rho h,ah}
+(h^*\varphi,ph).
+}
+\]
+
+这里左边表示把延拓结果沿 \(h\) 限制；右边表示先把原始部分数据限制到 \(Y\)，再执行延拓。
+
+这两个结果必须相等。
+
+因此：
+\[
+\boxed{
+\operatorname{Equiv}
+(\Gamma|_\psi,\alpha,A|_\psi,B)
+}
+\]
+
+就是所有满足以下条件的延拓操作所组成的结构：
+\begin{enumerate}
+  \item 对任意 \(X,\rho,a\)；
+  \item 对任意 cofibration \(\varphi\in\Phi(X)\)；
+  \item 对任意定义在 \(\varphi\) 上的相容部分纤维元素；
+  \item 返回一个整体纤维元素；
+  \item 严格延拓原来的部分数据；
+  \item 对所有重索引自然。
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}
+核心逻辑：
+
+\[
+\boxed{
+\begin{gathered}
+\text{纤维可缩}\\
+\downarrow\\
+\text{部分纤维元素的显式延拓操作}\\
+\downarrow\\
+\text{部分等价延拓为整体等价}\\
+\downarrow\\
+\text{Univalence}
+\end{gathered}
+}
+\]
+\end{frame}
+
+\includepdf[pages=-, fitpaper=true]{ext-theorem.pdf}
+\includepdf[pages=-, fitpaper=true]{ext-equivalence.pdf}
+
 \end{document}
