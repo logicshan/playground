@@ -9,6 +9,7 @@
 \usepackage{tikz-cd}
 
 \usepackage{pdfpages}
+\usepackage{longtable}
 
 \usepackage{unicode-math}
 %\setmathfont{STIX Two Math}
@@ -404,7 +405,7 @@ A\gamma
 它只在上述部分区域上有定义。
 \end{frame}
 
-\begin{frame}[shrink]{符号解释}
+\begin{frame}[shrink]{符号解释}\label{notations}
 \textbf{端点嵌入}
 
 在立方范畴 \(\Box\) 中：
@@ -1413,4 +1414,370 @@ e_{\alpha;Y,\rho h,ah}
 \includepdf[pages=-, fitpaper=true]{ext-theorem.pdf}
 \includepdf[pages=-, fitpaper=true]{ext-equivalence.pdf}
 
+\begin{frame}[shrink]{定义纤维化宇宙}
+定义：
+\[
+\boxed{
+\mathcal U_i(X,\rho)
+=
+\left\{
+A\in\operatorname{Type}(X)
+\;\middle|\;
+A\text{ 是 }\mathcal U_i\text{-小且具有组合结构}
+\right\}.
+}
+\]
+
+也就是说：
+\[
+\mathcal U_i
+\]
+收集所有小的 fibrant types。
+
+这和之前的普通宇宙不同。
+
+普通宇宙：
+\[
+\text{所有小类型}.
+\]
+
+新的宇宙：
+\[
+\text{所有小的、具有组合结构的类型}.
+\]
+
+如果：
+\[
+A\in\operatorname{Elem}(\Gamma,\mathcal U_i),
+\]
+仍然用：
+\[
+T_i(A)(X,\rho)
+=
+A(X,\rho)(X,\operatorname{id})
+\]
+作为解码。
+\end{frame}
+
+\begin{frame}[shrink]{单价性究竟要证明什么？}
+令 $\mathcal U_i$ 为由 $\mathcal U_i$-小的纤维化类型
+组成的宇宙，并令
+\[
+\mathsf T_i:\mathcal U_i\to\operatorname{Type}
+\]
+为其解码操作。
+
+对任意固定的
+\[
+A:\mathcal U_i,
+\]
+定义：
+\[
+E_A:=
+\sum_{X:\mathcal U_i}
+\bigl(\mathsf T_i(X)\simeq\mathsf T_i(A)\bigr).
+\]
+
+其中 $E_A$ 的元素是二元组 $(X,e)$，满足
+\[
+X:\mathcal U_i,
+\qquad
+e:\mathsf T_i(X)\simeq\mathsf T_i(A).
+\]
+
+可缩性定义为：
+\[
+\operatorname{isContr}(E_A)
+:=
+\sum_{z_0:E_A}
+\prod_{z:E_A}(z_0\equiv_{E_A}z).
+\]
+
+因此，Coquand 要证明：
+\[
+\boxed{
+\prod_{A:\mathcal U_i}
+\operatorname{isContr}
+\left(
+\sum_{X:\mathcal U_i}
+\mathsf T_i(X)\simeq\mathsf T_i(A)
+\right).
+}
+\]
+
+由于 $(A,\operatorname{id}_{\mathsf T_i(A)})\in E_A$，
+也可以将可缩性写成：
+\[
+\boxed{
+\begin{aligned}
+\prod_{A:\mathcal U_i}
+\prod_{X:\mathcal U_i}
+\prod_{e:\mathsf T_i(X)\simeq\mathsf T_i(A)}
+\bigl(
+(A,\operatorname{id}_{\mathsf T_i(A)})
+\equiv_{E_A}
+(X,e)
+\bigr).
+\end{aligned}
+}
+\]
+\end{frame}
+
+\begin{frame}{简化符号}
+对任意：
+\[
+A:\mathcal U_i,
+\]
+考虑：
+\[
+E_A=
+\sum_{X:\mathcal U_i}X\simeq A.
+\]
+
+Coquand 的定理是：
+\[
+\boxed{
+\operatorname{isContr}
+\left(
+\sum_{X:\mathcal U_i}X\simeq A
+\right).
+}
+\]
+\end{frame}
+
+\begin{frame}[shrink]{标准单价}
+回忆标准的单价映射：
+\[
+\operatorname{idtoequiv}_{X,A}:
+(X\equiv_{\mathcal U_i}A)
+\longrightarrow
+(X\simeq A).
+\]
+
+它把宇宙中的路径变成类型之间的等价。
+
+单价公理要求：
+\[
+\boxed{
+\operatorname{idtoequiv}_{X,A}
+\text{ 是一个等价}.
+}
+\]
+
+也就是：
+\[
+\boxed{
+(X=_{\mathcal U_i}A)
+\simeq
+(X\simeq A).
+}
+\]
+
+这就是通常的 univalence。
+
+可以证明
+\[
+\boxed{
+\begin{aligned}
+&\prod_{X:\mathcal U_i}
+\operatorname{isEquiv}
+(\operatorname{idtoequiv}_{X,A}) \\[2mm]
+&\qquad\Longleftrightarrow \\[2mm]
+&\operatorname{isContr}
+\left(
+\sum_{X:\mathcal U_i}
+ X\simeq A
+\right).
+\end{aligned}
+}
+\]
+\end{frame}
+
+\begin{frame}[shrink]{$\operatorname{isContr}
+\left(
+\sum_{X:\mathcal U_i}
+ X\simeq A
+\right)$ 的证明}
+$E_A:=\sum_{X:\mathcal U_i}X\simeq A$
+
+\textbf{要证明 \(E_A\) 可缩，对任意一个 \((X,e)\)，我们把它放在区间的起点，取 \(\psi=\delta_0\)，然后利用部分等价延拓定理。}
+
+于是：
+\[
+\boxed{
+\begin{array}{c}
+\text{区间起点：}(X,e)\\[2mm]
+\downarrow\\[2mm]
+\text{部分等价延拓定理}\\[2mm]
+\downarrow\\[2mm]
+\text{整个区间上的 }(\operatorname{Ext}(\alpha),
+\operatorname{ext}(\alpha))\\[2mm]
+\downarrow\\[2mm]
+\text{区间终点：}(A,\operatorname{id}_A)
+\end{array}
+}
+\]
+
+这条区间上的数据就是 \(E_A\) 中的一条路径。
+
+\end{frame}
+
+\begin{frame}[shrink]{第一步：把任意 \((X,e)\) 变成一个部分等价}
+取任意：
+\[
+(X,e)\in E_A.
+\]
+
+即：
+\[
+X:\mathcal U_i,
+\qquad
+e:X\simeq A.
+\]
+
+现在取立方模型中的区间：
+\[
+I=y[1].
+\]
+
+它有两个端点：
+\[
+d_0,d_1:y[0]\longrightarrow I.
+\]
+
+其中 \(d_0\) 表示区间起点，\(d_1\) 表示区间终点。
+
+取端点 \(0\) 对应的 cofibration：
+\[
+\delta_0:I\longrightarrow\Phi.
+\]
+
+它的几何含义是：只指定区间的起点。
+
+具体来说：
+\[
+d_0^*(\delta_0)=\top_{[0]},
+\]
+而：
+\[
+d_1^*(\delta_0)=\bot_{[0]}.
+\]
+
+也就是说：
+\begin{itemize}
+  \item 在端点 \(0\)，部分区域是完整的；
+  \item 在端点 \(1\)，部分区域是空的。
+\end{itemize}
+\end{frame}
+
+\begin{frame}[shrink]
+符号可以参考\ref{notations}. 这里有严重的符号滥用.
+
+思考过程中, 发现要证明的结果, 叙述并不明确, 类型属于哪一个上下文并没有给出. 为简明起见, 我们讨论闭类型, 即在上下文 $y[0]$ 中.
+\end{frame}
+
+\includepdf[pages=-, fitpaper=true]{ea-contractible-closed.pdf}
+
+\begin{frame}
+部分等价延拓定理不仅证明单价性，还能证明宇宙本身的 Fibrancy。
+\end{frame}
+
+\begin{frame}[shrink]{Glue 到底是什么}
+Glue 就是所谓 "粘合". 这里的“粘合”就是部分等价延拓。
+
+具体来说，给定部分类型 \(B\)、固定类型 \(A\)，以及部分等价
+\[
+\alpha:B\simeq A|_\psi,
+\]
+构造一个整体类型 \(C\) 和总等价
+\[
+\varepsilon:C\simeq A,
+\]
+满足
+\[
+\boxed{C|_\psi=B,\qquad \varepsilon|_\psi=\alpha.}
+\]
+
+在 Coquand 的语义构造中，这就是
+\[
+C=\operatorname{Ext}(\alpha).
+\]
+
+在 CCHM 的语法中，相应的粘合操作由 Glue 表达。
+
+所以：部分等价延拓是粘合的具体数学内容；Glue 是实现它的一种语法构造。
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\begin{tabular}{|p{4.2cm}|p{7.1cm}|}
+\hline
+\textbf{层面} & \textbf{Glue 是否必须} \\
+\hline
+\textbf{语法层}（CCHM，要写出一个具体的、能被类型检查器执行的\textbf{项}，带计算规则） & 必须。Path/transport/fill 这些基本构造做不到“部分边界严格相等、整体靠等价”这个混合要求，CCHM 专门引入 Glue 这个原语来承载它 \\
+\hline
+\textbf{语义/模型层}（讲义第 6 讲走的路线：直接在预层范畴里构造集合论对象，不写形式语法的项） & 不必须。可以直接构造 \(\operatorname{Ext}(\alpha)\) 这个类型本身，配上它自带的组合结构，再借第 41 页的双射打包成宇宙元素——这就是\textbf{同一件数学事情}，只是不需要给它起名字、写计算规则 \\
+\hline
+\end{tabular}
+\end{center}
+
+【补充】换句话说，Glue 并不是“另一种做法”，而是\textbf{把 \(\operatorname{Ext}(\alpha)\) + 第 41 页双射这整套语义构造，封装成一个可以在形式语法里书写、可以被证明助手执行的项}。要区分 CCHM 的语法视角，和讲义的语义视角。
+
+\end{frame}
+
+\begin{frame}[shrink]{单纯集模型和立方集模型的对比}
+纤维化有两种定义
+\begin{longtable}{|p{0.320\textwidth}|p{0.320\textwidth}|p{0.320\textwidth}|}
+\hline
+\textbf{} & \textbf{定义} & \textbf{构造性地能做什么} \\
+\hline
+\endhead
+(1) $\mathrm{isFib}(A)$ & 对每个 $\rho : [n] \to \Gamma$，范围为角形 $\Lambda^k[n]$ 的部分元素都能延拓 & — \\
+\hline
+(2) $\mathrm{Comp}(\Gamma, A)$ 或 $\mathrm{Fill}(\Gamma, A)$ & 有一个一致地封顶（或填充）开盒的运算 & $\Pi$、$\Sigma$、$\equiv$ 都保持它（第 33、37 页） \\
+\hline
+\end{longtable}
+对单纯集，经典逻辑“集中”在证明“是纤维化”的两种定义等价这一步上。换到立方集，这一步也不需要了，整条路线是构造性的
+\end{frame}
+
+\begin{frame}[shrink]
+\textbf{单纯集为什么绕不开经典逻辑（第 38、40–41 页）}
+\begin{enumerate}
+\item \textbf{$\Pi$、$\Sigma$、$\equiv$ 用定义 (2)。} 封闭性的证明是构造性的。
+\item \textbf{宇宙要用定义 (1)。} 要证明解码 $T_i A$ 是纤维化，必须用定义 (1)。原因是在 $\Delta$ 里，$X \times [1]$ 一般不是可表示的。
+\item \textbf{所以两种定义都要用，而它们的等价只能经典地证明}。
+\end{enumerate}
+【补充】第 2 步展开说：
+
+\begin{itemize}
+\item 宇宙 $U_i(X, \rho)$ 只规定每个\textbf{可表示}的 $X = [n]$ 上有哪些纤维化类型。
+\item 定义 (1) 只检查可表示对象 $[n]$ 上的角形，是“局部”的，所以能逐点拼成整体。
+\item 定义 (2) 的开盒住在 $X \times [1]$ 上，而它不是可表示的。于是在每个 $[n]$ 上分别给出的 \textit{Comp} 运算，拼不成 $\Gamma$ 上的一个 \textit{Comp}。第 41 页说的就是这个：典范映射 $\mathrm{Comp}(\Gamma, A) \to \mathrm{Elem}(\Gamma, C(A))$ 一般不是双射。
+\end{itemize}
+\textbf{立方集为什么不需要（第 40–41 页）}
+{\footnotesize
+\begin{longtable}{|p{0.320\textwidth}|p{0.320\textwidth}|p{0.320\textwidth}|}
+\hline
+\textbf{} & \textbf{单纯集 $\Delta$} & \textbf{立方集 $\square$} \\
+\hline
+\endhead
+$X$ 可表示时，$X \times [1]$ 是否可表示 & 一般不是 & 是 \\
+\hline
+宇宙用哪种定义 & 只能用 (1) & 可以直接用 (2) \\
+\hline
+$\mathrm{Elem}(\Gamma, C(A))$ 与 $\mathrm{Comp}(\Gamma, A)$ & 不对应，$C(A)$ 只能取命题 \textit{isFib} & 自然双射 \\
+\hline
+经典逻辑 & 只用在 (1)(2) 等价这一步 & 完全不需要 \\
+\hline
+附带结果 & 经典地得到 Quillen 模型结构 & 构造性地得到 $\square$ 上预层的 Quillen 模型结构 \\
+\hline
+\end{longtable}
+}
+【补充】为什么可表示这么关键：在 $\square$ 里，$[1]^n \times [1] = [1]^{n+1}$ 仍是一个“方块”，开盒本身就住在一个可表示对象上。所以 \textit{Comp} 可以逐点定义，宇宙就能直接只收带 \textit{Comp} 结构的类型。
+
+我上次那句话的准确说法应该是：对单纯集，这一步是 Coquand 路线里唯一用到经典逻辑的地方。讲义的原词是“concentrée”（集中），并没有说“唯一”；“唯一”是我的概括。
+
+\textbf{一句话：} “经典逻辑只集中在一处”说的是单纯集，因为 $\Delta$ 里 $X \times [1]$ 不可表示，宇宙只能用角形定义，只好借经典逻辑把它和 \textit{Comp} 定义连起来；立方集里 $X \times [1]$ 可表示，宇宙直接用 \textit{Comp}，经典逻辑完全不需要。
+
+\end{frame}
 \end{document}
