@@ -97,6 +97,8 @@ $$\forall S \subseteq A \; (S \neq \emptyset \implies \exists m \in S \; \forall
 
 \begin{frame}{传递集 (Transitive Set)}
 集合 $x$ 称为传递集，如果对任意 $y \in x$，都有 $y \subseteq x$（即 $x$ 的元素也是 $x$ 的子集）。
+
+例如：$\emptyset$、每个自然数 $n$、$\omega$ 都是传递集；而 $\{\{\emptyset\}\}$ 不是传递集（因为 $\{\emptyset\} \in \{\{\emptyset\}\}$，但 $\{\emptyset\} \not\subseteq \{\{\emptyset\}\}$）。
 \end{frame}
 
 \begin{frame}[fragile]{序数 (Ordinal)}
@@ -104,6 +106,7 @@ $$\forall S \subseteq A \; (S \neq \emptyset \implies \exists m \in S \; \forall
 按照冯·诺伊曼（von Neumann）的定义，一个集合 $\alpha$ 称为**序数**，当且仅当 $\alpha$ 是一个传递集，且在其上的属于关系 $\in$ 是严格良序的。
 * 所有序数的类记作 $\mathbf{ON}$。
 * 序数的大小关系定义为：$\alpha < \beta \iff \alpha \in \beta$。
+* 注：$\mathbf{ON}$ 是真类而不是集合（否则将导出 Burali-Forti 悖论）。
 \end{markdown}
 \end{frame}
 
@@ -135,13 +138,13 @@ $$\lambda \neq 0 \quad \text{且} \quad \lambda = \bigcup \lambda = \sup_{\alpha
 \end{markdown}
 \end{frame}
 
-\begin{frame}[fragile]{共尾数（Cofinality）}
+\begin{frame}[fragile,shrink]{共尾数（Cofinality）}
 \begin{markdown}
 共尾数是衡量一个序数（或基数）“可以被多快逼近”的概念，是研究正则基数、奇异基数的核心工具。
 
 1. 定义（最常用的形式）
 
-设 $\alpha$ 是一个极限序数（或任意无限序数）。  
+设 $\alpha$ 是一个极限序数。  
 $\alpha$ 的**共尾数** $\operatorname{cf}(\alpha)$ 定义为：
 
 > 最小的序数 $\beta$，使得存在一个函数  
@@ -149,17 +152,21 @@ $\alpha$ 的**共尾数** $\operatorname{cf}(\alpha)$ 定义为：
 > 满足：$f$ 的值域在 $\alpha$ 中是**共尾的**（cofinal），  
 > 即对任意 $\xi<\alpha$，都存在 $\eta<\beta$ 使得 $f(\eta)\ge\xi$。
 
-换句话说，可以用长度为 $\beta$ 的递增序列“爬到” $\alpha$ 的顶端。
+换句话说（由下面的刻画 2，总可以取 $f$ 递增），可以用长度为 $\beta$ 的递增序列“爬到” $\alpha$ 的顶端。
+
+注：对后继序数 $\alpha+1$ 有 $\operatorname{cf}(\alpha+1)=1$（取 $f:1\to\alpha+1$，$f(0)=\alpha$ 即可）；下面的刻画 3 仅对极限序数成立。
 
 2. 等价刻画（更方便使用）
 
 以下条件等价：
 1. $\operatorname{cf}(\alpha)=\beta$
 2. $\beta$ 是最小的序数，使得存在一个**严格递增**的函数 $f:\beta\to\alpha$，其值域在 $\alpha$ 中无上界。
-3. $\beta$ 是最小的序数，使得 $\alpha$ 可以写成 $\beta$ 个比 $\alpha$ 小的序数的并：
+3. $\beta$ 是最小的序数，使得 $\alpha$ 可以写成 $\beta$ 个比 $\alpha$ 小的序数的并（仅对极限序数成立）：
    $$
    \alpha=\bigcup_{\xi<\beta}\alpha_\xi,\quad\text{其中每个 }\alpha_\xi<\alpha.
    $$
+
+例如：$\operatorname{cf}(\omega)=\omega$，$\operatorname{cf}(\omega+1)=1$。
 \end{markdown}
 \end{frame}
 
@@ -180,6 +187,7 @@ $$\kappa \text{ 是基数 } \iff \forall \alpha < \kappa, \; \alpha \not\approx 
 * **有限基数**：自然数 $0, 1, 2, \dots$
 * **无限基数**：通常按序数下标表示为阿列夫数（$\aleph_0, \aleph_1, \aleph_2, \dots, \aleph_\omega, \dots$）。
 * 每个集合 $A$ 的势 $\vert{}A\vert{}$ 即为与 $A$ 等势的唯一那个基数序数。
+* 例如：$\vert\mathbb{N}\vert = \aleph_0$，$\vert\mathbb{R}\vert = 2^{\aleph_0}$。
 \end{markdown}
 \end{frame}
 
@@ -188,7 +196,7 @@ $$\kappa \text{ 是基数 } \iff \forall \alpha < \kappa, \; \alpha \not\approx 
 在选择公理 (AC) 下，所有的无限基数都可以按照大小关系构成一个在序数（Ordinal）上索引的严密序列，称为**阿列夫序列**：
 $$\aleph_0 < \aleph_1 < \aleph_2 < \dots < \aleph_\omega < \aleph_{\omega+1} < \dots$$
 
-其中，每个阿列夫数 $\aleph_\alpha$ 的下标 $\alpha$ 都是一个序数。基数的类型（后继还是极限），**完全取决于其下标序数 $\alpha$ 的类型**。
+其中，每个阿列夫数 $\aleph_\alpha$ 的下标 $\alpha$ 都是一个序数。基数的类型（后继还是极限），**完全取决于其下标序数 $\alpha$ 的类型**（$\aleph_0$ 除外：下标 $0$ 既不是后继序数也不是极限序数，故 $\aleph_0$ 既不是后继基数也不是极限基数）。
 \end{markdown}
 \end{frame}
 
@@ -239,7 +247,7 @@ $$\kappa = \sup \{ \mu \mid \mu < \kappa \text{ 且 } \mu \text{ 是基数} \} =
 
 **核心性质**
 
-* **多为奇异基数**：许多常见的极限基数（如 $\aleph_\omega$）都是**奇异基数 (Singular Cardinal)**，因为它们可以被严格小于自身的序列拼凑而成（例如 $\text{cf}(\aleph_\omega) = \aleph_0 < \aleph_\omega$）。（若兼具正则性则升级为弱不可达基数）
+* **多为奇异基数**：许多常见的极限基数（如 $\aleph_\omega$）都是**奇异基数 (Singular Cardinal)**，因为它们可以被严格小于自身的序列拼凑而成（例如 $\operatorname{cf}(\aleph_\omega) = \aleph_0 < \aleph_\omega$）。（若兼具正则性则升级为弱不可达基数）
 \end{markdown}
 \end{frame}
 
@@ -255,7 +263,8 @@ $$2^\mu < \kappa$$
 与普通极限基数的区别
 
 * **强极限条件更严苛**：不仅要求“后继运算” $\mu^+$ 跨不出 $\kappa$，还要求极具膨胀性的“幂集运算” $2^\mu$ 也**无法跨出 $\kappa$**。
-* **关系**：因为在 ZFC 中总是成立 $\mu^+ \le 2^\mu$，所以**任意强极限基数必然是极限基数**；反之不一定（除非连续统假设 GCH 成立）。
+* **关系**：因为在 ZFC 中总是成立 $\mu^+ \le 2^\mu$，所以**任意不可数强极限基数必然是极限基数**；反之不一定（除非连续统假设 GCH 成立）。
+* 注：$\aleph_0$ 是唯一的例外——它是强极限基数，但按本讲义的约定不计入极限基数（有些文献把 $\aleph_0$ 也算作弱极限基数）。
 * **典型代表**：
 * **$\aleph_0$**：通常也被视为强极限（因为对有限数 $n$，有 $2^n < \aleph_0$）。
 * **不可达基数**：强不可达基数的核心条件之一就是要求其为一个“强极限基数”。
@@ -267,9 +276,9 @@ $$2^\mu < \kappa$$
 正则基数用来刻画那些“无法被更小规模的运算从下方充填达到”的基数。
 
 一个无限基数 $\kappa$ 称为**正则基数 (Regular Cardinal)**，当且仅当它的共尾性等于它自身：
-$$\text{cf}(\kappa) = \kappa$$
+$$\operatorname{cf}(\kappa) = \kappa$$
 
-若无限基数满足 $\text{cf}(\kappa) < \kappa$，则称其为**奇异基数 (Singular Cardinal)**。
+若无限基数满足 $\operatorname{cf}(\kappa) < \kappa$，则称其为**奇异基数 (Singular Cardinal)**。
 
 \medskip
 **直观等价性质**
