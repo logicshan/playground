@@ -1,0 +1,887 @@
+% !TEX program = xelatex
+% 注意：本文件不用 ctex/xeCJK，两个汉字之间的源码换行会变成空格。
+% 正文里同一段的中文已接成一行；以后编辑时，两个汉字之间不要换行。
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}[AutoFakeSlant=0.2]{Noto Serif CJK SC} % 支持中文与西文 \emph{} / \textit{}（兼容 xelatex 与 lualatex）
+\babelfont{sf}{Noto Sans CJK SC}
+\babelfont{tt}{Noto Sans Mono CJK SC}
+
+\ifxetex
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+\fi
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz-cd}
+\usetikzlibrary{intersections}
+\usepackage{array,booktabs}
+\usepackage{indentfirst} % 中文习惯：节标题后的第一段也缩进 2em（article 默认不缩进）
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{25,68,122}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  bookmarksnumbered
+}
+\def\UrlBreaks{\do\/\do-\do_\do.\do?\do&\do=\do:\do~} % 兼容未安装 xurl 的环境，改善长 URL 断行
+
+\linespread{1.3}
+\setlength{\emergencystretch}{5em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{2em}
+
+\newtheoremstyle{plainbox}{6pt}{6pt}{}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{plainbox}
+\newtheorem{defi}{定义}[section]
+\newtheorem{fact}[defi]{事实}
+\newtheorem{rem}[defi]{注}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Spa}{\operatorname{Spa}}
+\newcommand{\Spd}{\operatorname{Spd}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\term}[1]{\textbf{#1}}
+
+% 俄语词需要西里尔字母（Latin Modern 没有）：优先用 CMU Serif（Computer Modern 风格），
+% 找不到时依次回退到按文件名加载的 cmunrm、DejaVu Serif、Noto Serif；都没有则不切换字体（只会有缺字警告，不会中断编译）
+% \cyrfont 也用于人名 Naskręcki 中的 ę（Noto Serif CJK SC 没有这个字形）
+\IfFontExistsTF{CMU Serif}{\newfontfamily\cyrfont{CMU Serif}}{%
+  \IfFontExistsTF{cmunrm.otf}{\newfontfamily\cyrfont{cmunrm.otf}}{%
+    \IfFontExistsTF{DejaVu Serif}{\newfontfamily\cyrfont{DejaVu Serif}}{%
+      \IfFontExistsTF{Noto Serif}{\newfontfamily\cyrfont{Noto Serif}}{\let\cyrfont\relax}}}}
+
+% Bruhat--Tits 树的一个分支：#1 = 横坐标，#2 = +1（向上）或 -1（向下）
+\newcommand{\btbranch}[2]{%
+  \draw (#1,0)--(#1,#2*0.9);
+  \foreach \sa in {-1,1}{%
+    \draw (#1,#2*0.9)--({#1+0.42*(\sa)},{#2*1.5});
+    \foreach \sb in {-1,1}{%
+      \draw ({#1+0.42*(\sa)},{#2*1.5})--({#1+0.42*(\sa)+0.17*(\sb)},{#2*1.95});
+      \draw[densely dotted] ({#1+0.42*(\sa)+0.17*(\sb)},{#2*1.95})--({#1+0.42*(\sa)+0.22*(\sb)},{#2*2.2});
+      \fill ({#1+0.42*(\sa)+0.17*(\sb)},{#2*1.95}) circle (1.2pt);
+    }
+    \fill ({#1+0.42*(\sa)},{#2*1.5}) circle (1.6pt);
+  }
+  \fill (#1,#2*0.9) circle (1.9pt);
+}
+
+\title{\textbf{\color{primary}一元体 $\F_1$、Shtuka 与 absolute shtuka}\\[4pt]
+\large ——来龙去脉、概念解释与相互联系}
+\author{}
+\date{2026 年 12 月 10 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+一句话：\emph{在“函数域”世界里，数学家有一块现成的“地基”——有限域 $\F_q$ 及其 Frobenius；
+Drinfeld 发明的 shtuka 就是建在这块地基上的机器，Drinfeld 与 L.\ Lafforgue 用它证明了函数域上 $\GL_n$ 的 Langlands 对应。数论（整数 $\Z$、有理数 $\Q$）的世界缺少这块地基；“一元体 $\F_1$”就是对这块缺失地基的称呼，而“absolute shtuka”是对“建在 $\F_1$ 上、适用于 $\Spec\Z$ 的 shtuka”的期待。}本文按历史顺序梳理：Tits 的观察（1956/57）\cite{tits}$\to$ $\F_1$ 的各种尝试 $\to$ 函数域与数域的类比
+$\to$ Drinfeld 的 shtuka $\to$ Scholze 的混合特征 shtuka $\to$ 2026 年 12 月提出的 absolute shtuka，最后用 Atiyah 的“难点藏在定义里”来理解整条链。
+\end{abstract}
+
+\tableofcontents
+
+%======================================================
+\section{预备：几个最基本的概念}\label{sec:prelim}
+%======================================================
+
+\begin{defi}[域、特征]
+\term{域}是可以做加减乘除（除数非零）的集合，例如 $\Q,\ \mathbb{R},\ \C$。域至少有两个元素 $0\neq 1$。若 $\underbrace{1+\cdots+1}_{p}=0$ 对某个素数 $p$ 成立，称域的\term{特征}为 $p$；否则特征为 $0$。
+\end{defi}
+
+\begin{defi}[有限域]
+对每个素数幂 $q=p^k$，恰有一个（同构意义下）$q$ 元域 $\F_q$。最简单的是 $\F_p=\Z/p\Z$（模 $p$ 的余数）。
+\end{defi}
+
+\begin{defi}[Frobenius]
+在特征 $p$ 中有“新生的二项式定理” $(x+y)^p=x^p+y^p$（中间系数都被 $p$ 整除），所以
+\[
+  \tau(x):=x^p
+\]
+既保持乘法也保持加法，是一个环同态，称为 \term{Frobenius}。在 $\F_q$ 上，$x\mapsto x^q$ 是恒等映射；反过来，在代数闭包 $\overline{\F}_q$ 中，$\F_q$ 的元素恰是 $x\mapsto x^q$ 的不动点。同理，曲线的“$\F_q$-点”恰是 Frobenius 的不动点。这条朴素事实是整个故事的发动机。
+\end{defi}
+
+\begin{defi}[$\Spec$、曲线、向量丛（直观版）]
+对交换环 $R$，$\Spec R$ 是把 $R$ 看成“某个空间上的函数环”时的那个空间，其“点”是 $R$ 的素理想。例如 $\Spec \F_q[T]$ 是 $\F_q$ 上的仿射直线，$\Spec\Z$ 的点是 $2,3,5,7,\dots$（外加一个“一般点”）。\term{曲线}是一维的这种空间。\term{向量丛}（=局部自由层）是在空间上连续地“每点放一个 $n$ 维向量空间”。
+\end{defi}
+
+%======================================================
+\section{Tits 的观察：一元体是怎么冒出来的}\label{sec:tits}
+%======================================================
+
+\subsection{\texorpdfstring{$q\to1$}{q→1} 的计数奇迹}\label{ssec:count}
+
+\begin{defi}[$q$-整数]
+$[n]_q := \dfrac{q^n-1}{q-1}=1+q+\cdots+q^{n-1}$，$[n]_q!:=[1]_q[2]_q\cdots[n]_q$，
+$\binom{n}{k}_q:=\dfrac{[n]_q!}{[k]_q!\,[n-k]_q!}$。当 $q\to 1$ 时它们分别变成 $n,\ n!,\ \binom nk$。
+\end{defi}
+
+在 $\F_q$ 上的线性代数里数数，得到的恰是这些 $q$-数；令 $q=1$，得到的恰是\emph{集合}上的组合数：
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$\F_q$ 上的对象 & 个数 & $q=1$ 时 \\
+\midrule
+射影空间 $\PP^{n-1}(\F_q)$ 的点 & $[n]_q$ & $n$ 元集合 \\
+$\F_q^n$ 中的 $k$ 维子空间（Grassmann） & $\binom nk_q$ & $k$ 元子集个数 $\binom nk$ \\
+$\F_q^n$ 中的完全旗 $0\subset V_1\subset\cdots\subset V_n$ & $[n]_q!$ & 排列个数 $n!$ \\
+$|\GL_n(\F_q)|\,/\,(q-1)^n$ & $q^{n(n-1)/2}[n]_q!$ & $|S_n|=n!$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+（验证 $n=2$：$|\GL_2(\F_q)|=(q^2-1)(q^2-q)=(q-1)^2\,q\,(1+q)$。）
+
+于是出现一个诱人的口号：
+\[
+  \boxed{\ \GL_n(\F_1)\ \text{“=”}\ S_n\ (\text{对称群}),\qquad
+  \text{“}\F_1\text{ 上的 } n \text{ 维向量空间”}=\ n \text{ 元集合}\ }
+\]
+更一般地，对任意 \term{Chevalley 群}（单李群的有限域版本，如 $\mathrm{SL}_n(\F_q),\ \mathrm{Sp}_{2n}(\F_q),\ G_2(\F_q)$；本文也把 $\GL_n(\F_q)$ 算在内），
+% [修订 2026-12-10] q→1 加归一化：不是群本身变成 Weyl 群，而是归一化后的阶数在 q=1 取值 |W|
+\emph{归一化后的}群阶在 $q=1$ 处取值为它的 \term{Weyl 群} $W$（由“反射”生成的有限群，是一种 \term{Coxeter 群}）的阶：若 $G$ 是秩 $r$ 的分裂约化群，则 $|G(\F_q)|/(q-1)^r$ 是 $q$ 的多项式，在 $q=1$ 处取值 $|W|$；等价地，旗簇的点数 $|G(\F_q)/B(\F_q)|$ 在 $q=1$ 处取值 $|W|$。群本身并没有“变成” Weyl 群，这只是启发了 $\F_1$ 上的组合解释。
+
+\subsection{建筑（building）与公寓（apartment）：\texorpdfstring{$q+1=2$}{q+1=2}}\label{ssec:building}
+
+Tits 为研究 Chevalley 群发明了\term{建筑}：以 $\GL_n(\F_q)$ 为例，它是由 $\F_q^n$ 的非零真子空间及其旗构成的组合几何（单纯复形），群在上面对称地作用。
+\begin{itemize}
+\item 选定一组基 $e_1,\dots,e_n$，只用“由部分基向量张成”的子空间构成的旗，得到一个子复形，叫\term{公寓}；它就是对称群 $S_n$ 的 \term{Coxeter 复形}，与 $q$ 无关。
+\item 建筑要求“\emph{厚}”：每个余一维面恰被 $q+1\ (\ge 3)$ 个最高维面包含——就像射影直线上有 $q+1$ 个点，“一条直线上至少三点”。公寓是“\emph{薄}”的：恰好 $2$ 个。
+\end{itemize}
+
+\paragraph{例：$\GL_3(\F_2)$ 的建筑（见图 \ref{fig:building}）。}
+$\F_2^3$ 的 1 维子空间就是射影平面 $\PP^2(\F_2)$ 的 $7$ 个点，2 维子空间就是 $7$ 条直线（\term{Fano 平面}）。建筑的顶点是这 $14$ 个对象；最高维面（\term{房间}，chamber）是完全旗 $V_1\subset V_2$，即“点在线上”。
+\begin{itemize}
+\item 房间共有 $[3]_2!=1\cdot3\cdot7=21$ 个；每个顶点恰在 $q+1=3$ 个房间中——\emph{厚}。
+\item 选定基 $e_1,e_2,e_3$，只用坐标点 $\langle e_i\rangle$ 与坐标线 $\langle e_i,e_j\rangle$，得到一个六边形：房间 $6=[3]_1!=3!=|S_3|$ 个，每个顶点只在 $2$ 个房间中——\emph{薄}。
+\item 这个六边形与 $q$ 无关：它就是“$\PP^2(\F_1)$”——三个点、三条线、每条线只有两个点的“三角形”。对任意 $q$，$\GL_3(\F_q)$ 的建筑都是许多这样的六边形按规则粘起来的，而 $q=1$ 时只剩下一个。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (90:1.6);  \coordinate (B) at (210:1.6); \coordinate (C) at (330:1.6);
+  \coordinate (Mab) at (150:0.8); \coordinate (Mbc) at (270:0.8); \coordinate (Mca) at (30:0.8);
+  \coordinate (O) at (0,0);
+  \draw[gray] (A)--(Mbc); \draw[gray] (B)--(Mca); \draw[gray] (C)--(Mab);
+  \draw[gray] (O) circle (0.8);
+  \draw[red,very thick] (A)--(B)--(C)--cycle;
+  \foreach \p in {Mab,Mbc,Mca,O} \fill (\p) circle (2pt);
+  \foreach \p in {A,B,C} \fill[red] (\p) circle (2.6pt);
+\end{tikzpicture}\\[4pt]
+\small (a) Fano 平面 $\PP^2(\F_2)$：\\7 点 7 线，每线 3 点
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \i in {0,...,13} \coordinate (h\i) at ({90-360*\i/14}:1.6);
+  \foreach \i in {0,...,13}{\pgfmathtruncatemacro{\j}{mod(\i+1,14)}\draw[gray] (h\i)--(h\j);}
+  \foreach \i in {0,2,...,12}{\pgfmathtruncatemacro{\j}{mod(\i+5,14)}\draw[gray] (h\i)--(h\j);}
+  \draw[red,very thick] (h0)--(h1)--(h2)--(h7)--(h6)--(h5)--cycle;
+  \foreach \i in {0,2,...,12} \fill (h\i) circle (2.2pt);
+  \foreach \i in {1,3,...,13} \filldraw[fill=white,draw=black] (h\i) circle (2.2pt);
+\end{tikzpicture}\\[4pt]
+\small (b) $\GL_3(\F_2)$ 的建筑：\\21 个房间，每顶点 3 个（厚）
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\textwidth}\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \k in {0,...,5} \coordinate (x\k) at ({90+60*\k}:1.3);
+  \draw[red,very thick] (x0)--(x1)--(x2)--(x3)--(x4)--(x5)--cycle;
+  \foreach \k/\lab in {0/1,1/s,2/st,3/sts,4/ts,5/t}
+    \node[font=\small] at ({120+60*\k}:1.55) {$\lab$};
+  \foreach \k in {0,2,4} \fill (x\k) circle (2.2pt);
+  \foreach \k in {1,3,5} \filldraw[fill=white,draw=black] (x\k) circle (2.2pt);
+\end{tikzpicture}\\[4pt]
+\small (c) 公寓 $=S_3$ 的 Coxeter 复形：\\6 个房间，每顶点 2 个（薄）
+\end{minipage}
+\caption{$q=2$ 与 $q=1$ 的对比。(a) 红色是坐标三角形（3 点 3 线）。
+(b) Heawood 图：黑点 $=$ 点，白圈 $=$ 直线，边 $=$ 旗（房间）；红色六边形是一个公寓，对应 (a) 中那样的一个三角形。
+(c) 公寓单独画出：6 条边一一对应 $S_3$ 的 6 个元素（$s,t$ 为两个相邻对换），相邻房间相差（右乘）一个 $s$ 或 $t$。
+$q\to1$ 时，(b) 退化为 (c)：$\GL_3(\F_1)$“$=$”$S_3$。}
+\label{fig:building}
+\end{figure}
+
+所以“薄”就是 $q+1=2$，即 $q=1$。Tits 在 1956 年布鲁塞尔会议的论文（1957 年发表）
+\emph{Sur les analogues algébriques des groupes semi-simples complexes} 中提出：应当存在一种几何，使这些退化的“薄”几何与经典几何地位平等，它发生在“\emph{特征为 1 的域}”之上。\textbf{这就是 $\F_1$ 的诞生：它首先是一个“机制/规律”，而不是一个对象。}
+
+\begin{rem}[为什么 $\F_1$ 不能是普通的域]
+域必须有 $0\ne 1$；若硬让 $0=1$，得到的是零环：它上面所有模都同构，“$n$ 元集合”就无法区分大小；而且零环的 $\Spec$ 是空集，不是“一个点”。所以 $\F_1$ 必须在“环”之外的新框架里寻找。
+\end{rem}
+
+\subsection{局部域上的建筑：Bruhat--Tits 树}\label{ssec:bt}
+
+上面的建筑是\emph{有限}的（来自有限域 $\F_q$）。Bruhat 与 Tits 把同样的构造推广到 $p$-进数这类“局部域”上，得到\emph{无限}的建筑；最简单的是 $\GL_2(\Q_p)$ 的一棵树。
+
+\begin{defi}[$p$-进数]
+对素数 $p$，令 $|x|_p:=p^{-v_p(x)}$，其中 $v_p(x)$ 是 $x$ 中 $p$ 的幂次（如 $|12|_2=2^{-2}$）：被 $p$ 整除越多，越“小”。
+$\Q$ 按这个距离完备化得到 $\Q_p$；其中 $|x|_p\le1$ 的部分是 $\Z_p$（\term{$p$-进整数}），可看成无限位的 $p$ 进制展开
+$a_0+a_1p+a_2p^2+\cdots$（$0\le a_i<p$）。关键事实：$\Z_p/p\Z_p=\F_p$。
+\end{defi}
+
+\begin{defi}[格与 Bruhat--Tits 树]
+$\Q_p^2$ 中的\term{格}是形如 $L=\Z_pv_1\oplus\Z_pv_2$ 的子集（$v_1,v_2$ 为一组基）。若 $L'=cL$（$c\in\Q_p^\times$），称二者\term{位似}，记类为 $[L]$。
+\term{Bruhat--Tits 树} $\mathcal T_p$：顶点是位似类 $[L]$；$[L]$ 与 $[L']$ 相邻，当且仅当可选代表使 $pL\subsetneq L'\subsetneq L$。
+\end{defi}
+
+\begin{fact}
+\begin{enumerate}
+\item 夹在 $pL$ 与 $L$ 之间的 $L'$ $\leftrightarrow$ $L/pL\cong\F_p^2$ 中的直线 $\leftrightarrow$ $\PP^1(\F_p)$。所以\textbf{每个顶点恰有 $p+1$ 个邻居}——又是“$q+1$”，而且一个顶点的“邻域”正是 $\GL_2(\F_p)$ 的有限建筑。
+\item $\mathcal T_p$ 是一棵树（无圈\cite{serre}）；$\GL_2(\Q_p)$ 在上面作用；它的“无穷远端点”恰好构成 $\PP^1(\Q_p)$。
+\item \textbf{公寓}：固定基 $e_1,e_2$，令 $v_n:=[\Z_pe_1\oplus p^n\Z_pe_2]$（$n\in\Z$），它们排成一条双向无限的直线，两端分别趋向 $\PP^1(\Q_p)$ 中的两点 $\langle e_1\rangle,\langle e_2\rangle$。作用在它上面的对称群是\term{仿射 Weyl 群}——无限二面体群 $D_\infty=\langle s_0,s_1\mid s_0^2=s_1^2=1\rangle$，同样与 $p$ 无关。
+\end{enumerate}
+\end{fact}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % 公寓（红线）
+  \draw[red,very thick] (-4.5,0)--(4.5,0);
+  \draw[red,very thick,dashed] (-5.3,0)--(-4.5,0);
+  \draw[red,very thick,dashed] (4.5,0)--(5.3,0);
+  \node[red,left]  at (-5.3,0) {$\langle e_2\rangle$};
+  \node[red,right] at (5.3,0)  {$\langle e_1\rangle$};
+  % 分支：偶数向上，奇数向下
+  \foreach \n in {-2,0,2} {\pgfmathsetmacro{\xx}{1.5*(\n)}\btbranch{\xx}{1}}
+  \foreach \n in {-3,-1,1,3} {\pgfmathsetmacro{\xx}{1.5*(\n)}\btbranch{\xx}{-1}}
+  % 公寓顶点与标签
+  \foreach \n in {-2,0,2} {\fill[red] ({1.5*(\n)},0) circle (2.4pt); \node[below,font=\small] at ({1.5*(\n)},0) {$v_{\n}$};}
+  \foreach \n in {-3,-1,1,3} {\fill[red] ({1.5*(\n)},0) circle (2.4pt); \node[above,font=\small] at ({1.5*(\n)},0) {$v_{\n}$};}
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{tikzpicture}[scale=1.0]
+  \draw[red,very thick] (-4.5,0)--(4.5,0);
+  \draw[red,very thick,dashed] (-5.3,0)--(-4.5,0);
+  \draw[red,very thick,dashed] (4.5,0)--(5.3,0);
+  \foreach \n in {-3,...,3} {\fill[red] ({1.5*(\n)},0) circle (2.4pt); \node[below,font=\small] at ({1.5*(\n)},0) {$v_{\n}$};}
+  \node[font=\small,above] at (0,0.15) {$q=1$：每个顶点只有 $2$ 个邻居，整棵树 $=$ 一个公寓};
+\end{tikzpicture}
+\caption{上：$p=2$ 时的 Bruhat--Tits 树 $\mathcal T_2$（只画出公寓附近几层，虚线表示无限延伸），每个顶点有 $p+1=3$ 条边；红线是公寓 $\{v_n\}$，两端趋于 $\PP^1(\Q_2)$ 中的 $\langle e_2\rangle$ 与 $\langle e_1\rangle$。从 $v_n$ 伸出的黑色分支对应 $L/2L$（$L=\Z_2e_1\oplus 2^n\Z_2e_2$）中剩下的唯一一条直线 $\langle e_1+2^ne_2\rangle$；另两条 $\langle e_1\rangle$、$\langle 2^ne_2\rangle$ 分别通向 $v_{n+1}$、$v_{n-1}$。一般的 $p$ 有 $p-1$ 条这样的直线 $\langle e_1+c\,p^ne_2\rangle$（$c\in\F_p^\times$）。下：形式地令“$p+1=2$”，所有黑色分支消失，只剩公寓——仿射 Weyl 群 $D_\infty$ 的 Coxeter 复形。}
+\label{fig:bttree}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & 有限建筑 $\GL_3(\F_q)$（图 \ref{fig:building}） & Bruhat--Tits 树 $\GL_2(\Q_p)$（图 \ref{fig:bttree}） \\
+\midrule
+厚度 & 每顶点 $q+1$ 个房间 & 每顶点 $p+1$ 条边 \\
+公寓 & 六边形 & 双向无限直线 \\
+Weyl 群 & $S_3$（有限） & $D_\infty$（仿射，无限） \\
+“$q=1$” & 只剩一个六边形 & 只剩一条直线 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{rem}[与 Drinfeld 模的联系]
+把 $\Q_p$ 换成函数域在 $\infty$ 处的完备化 $\F_q((1/T))$，得到每顶点 $q+1$ 条边的同类树。令 $\C_\infty$ 为 $\F_q((1/T))$ 的代数闭包的完备化（函数域里的“复数”）。Drinfeld 的“上半平面” $\Omega=\PP^1(\C_\infty)\setminus\PP^1(\F_q((1/T)))$
+有一个 $\GL_2$-等变的“建筑映射” $\Omega\to\mathcal T$；秩 2 的 Drinfeld 模对应 $\C_\infty$ 中的秩 2 格（第 \ref{ssec:drinfeld} 节“由格经指数函数构造”），$\C_\infty$ 上秩 2 Drinfeld 模（同构类）的（刚性解析）模空间正是 $\GL_2(\F_q[T])\backslash\Omega$。
+Serre\cite{serre} 证明了商图 $\GL_2(\F_q[T])\backslash\mathcal T$ 是一条半直线。所以\emph{建筑不仅是 $\F_1$ 的源头，也是 Drinfeld 模与 shtuka 理论的骨架}。
+\end{rem}
+
+\subsection{此后的发展（极简年表）}\label{ssec:later}
+\begin{itemize}
+\item \textbf{1980 年代末--1992，Smirnov}\cite{smirnov}：把 $\Z$ 看成 $\F_1$ 上的曲线，代数数看成到 $\PP^1_{\F_1}$ 的映射，猜测相应的 Riemann--Hurwitz 型不等式；\emph{这些不等式能推出 abc 猜想}。$\F_1$ 与 abc 的联系由此而来。
+\item \textbf{1993--95，Kapranov--Smirnov\cite{kapranovsmirnov}，Manin\cite{manin}}：设想 $\F_1$ 上的代数几何与 zeta 函数；
+Manin 提出“$\F_1$ 的 K 理论 = 球面的稳定同伦群”。
+% [修订 2026-12-10b] Soulé 年份写成“1999 年报告，2004 年发表”；年表中点名的人补上文献
+\item \textbf{1999 起}：Soulé 给出第一个 $\F_1$-簇的定义（1999 年的报告，2004 年发表\cite{soule}）；Deitmar\cite{deitmar}（只保留乘法的“幺半群概形”）、
+Toën--Vaquié\cite{toenvaquie}、\allowbreak Durov\cite{durov}、\allowbreak Borger（$\lambda$-环）\cite{borger}、Connes--Consani\cite{connesconsani}、Lorscheid（blueprint，实现了 Tits 原来“Chevalley 群在 $\F_1$ 上”的目标）等各给出一种 $\F_1$（综述见 \cite{lorscheid}）。
+\end{itemize}
+共同的问题是：这些理论能很好地重现\emph{组合}现象（对称群、环面簇……），但都还没有强到能\emph{证明}关于 $\Z$ 的深刻定理。
+
+% [修订 2026-12-10] 融合 MathOverflow 23394 的讨论与 Naskręcki（X，2026-12-09）的说明
+2010 年有人在 MathOverflow 上问：有没有哪个能用普通概形语言表述的“有趣”定理，可以借助 $\F_1$ 几何来证明？一位研究这一方向的回答者直言：没有——这个领域本身几乎还没有定理，更谈不上对外的应用；吸引人的是将来可能的应用，投入时间多少像一场赌博\cite{mo23394}。其他回答列出的也都是“潜在”的应用：Connes 等人希望借它证明黎曼猜想，也有人希望借它证明 abc 猜想。第 \ref{ssec:three} 节会说明这些希望从何而来；这也解释了为什么 2026 年 12 月“找到了正确定义”的声称会引起如此震动。
+
+\begin{rem}[与 Atiyah--Adams 故事的意外呼应]\label{rem:atiyahadams}
+\begin{enumerate}
+% [修订 2026-12-10] BPQ 精确表述；说明这只是 Manin 想法的一种实现
+\item 有限集合及其双射构成的范畴，经适当的群完备化后，其 K 理论谱就是球谱（Barratt--Priddy--Quillen 定理）。把“$\F_1$ 上的向量空间”取为有限集合，这就是 Manin“$K(\F_1)$ = 球面稳定同伦”这一想法的一种具体实现；不同的 $\F_1$ 理论未必给出同一个 K 理论。
+Adams 的 Hopf 不变量 1 问题就是球面同伦问题。
+\item Borger 的 $\F_1$：给（无挠）环一个“下降到 $\F_1$ 的数据”，就是给它一族两两交换的 Frobenius 提升 $\psi_p$（对每个素数 $p$，
+$\psi_p(x)\equiv x^p \bmod p$）。而 K 理论中的 \term{Adams 运算} $\psi^k$ 恰满足 $\psi^p(x)\equiv x^p\pmod p$
+——在 Adams--Atiyah\cite{adamsatiyah} 对 Hopf 不变量 1 定理的简短证明中，Adams 运算的模 $2$ 同余性质 $\psi^2(x)\equiv x^2\pmod 2$ 是关键工具之一。\emph{“对所有素数同时有 Frobenius”}，就是 $\F_1$ 的一种代数化身。（注意 $\Z$ 本身就带有这样的结构：每个 $\psi_p$ 都是恒等映射。难点不在于这种结构是否存在，而在于能否由它造出足够丰富的几何，见第 \ref{ssec:three} 节末。）
+% [修订 2026-12-10] Adams–Atiyah 说法改为“关键工具之一”；补充 Z 上 Frobenius 提升平凡存在
+\end{enumerate}
+\end{rem}
+
+%======================================================
+\section{数论为什么需要 \texorpdfstring{$\F_1$}{𝔽₁}：函数域与数域的类比}\label{sec:analogy}
+%======================================================
+
+\subsection{类比表}
+\begin{center}
+\setlength{\tabcolsep}{3pt} % 表格宽出正文 10.96pt：列间距 6pt→3pt（四处共省 12pt），不动内容与字号
+\begin{tabular}{ll}
+\toprule
+函数域（特征 $p$） & 数域（特征 $0$） \\
+\midrule
+$\F_q[T]$（多项式） & $\Z$（整数） \\
+$\F_q(T)$ 或曲线 $X/\F_q$ 的函数域 & $\Q$ 或数域 \\
+曲线 $X$ & $\Spec\Z$（加上“无穷素数”） \\
+多项式的次数 $\deg f$ & 整数的“大小” $\log|n|$；一般地叫\term{高度} \\
+\textbf{底：$\F_q$}，有 Frobenius & \textbf{底：？？？}（$\Z$ 是交换环的始对象，没有任何域能映入 $\Z$）\\
+$X\times_{\F_q}X$：二维曲面 & $\Spec\Z\times_{\Z}\Spec\Z=\Spec\Z$：塌缩成一维！\\
+$\zeta_C(s)=\prod_{x}(1-|k(x)|^{-s})^{-1}$（闭点） & $\zeta(s)=\prod_p(1-p^{-s})^{-1}$（素数） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{defi}[高度]
+有理数 $x=a/b$（既约）的高度 $h(x)=\log\max(|a|,|b|)$，衡量“写下它要多少信息”。它是“多项式次数”在数域中的对应物；关于整数方程解的\emph{有效}定理，几乎都写成高度的不等式。
+\end{defi}
+
+\subsection{三个“函数域里容易、整数里卡住”的例子}\label{ssec:three}
+
+\paragraph{(1) Riemann 猜想。}Weil（1940 年代）\cite{weil}证明了 $\F_q$ 上亏格 $g$ 的曲线 $X$ 的 Riemann 猜想：
+\[
+  \bigl|\,\#X(\F_{q^n})-q^n-1\,\bigr|\ \le\ 2g\,q^{n/2}.
+\]
+（例：椭圆曲线 $y^2=x^3+x+1$，$g=1$，在 $\F_5$ 上连同无穷远点共 $9$ 个点，$|9-6|=3\le2\sqrt5\approx4.47$。）证明思路分三步（见图 \ref{fig:weil}(a)）：
+\begin{enumerate}
+\item \textbf{点 = 不动点。}令 $F:X\to X$，$(x_i)\mapsto(x_i^q)$ 为 Frobenius。$\F_q$-点正是 $F$ 的不动点。
+\item \textbf{不动点 = 交点。}在曲面 $X\times_{\F_q}X$ 上，$F$ 的图像 $\Gamma_F=\{(x,F(x))\}$ 与对角线 $\Delta=\{(x,x)\}$ 的交点恰好是不动点。由于 $F$ 的导数为 $0$（$\frac{d}{dx}x^q=qx^{q-1}=0$），二者处处\emph{横截}相交，每个交点只算一次，所以 $\#X(\F_q)=\Gamma_F\cdot\Delta$（\term{相交数}）。
+% [修订 2026-12-10] 不再称 Castelnuovo–Severi 不等式（那通常指曲线亏格的不等式）；补出由 Hodge 指标定理推出 D^2≤2ab 的过程
+% [修订 2026-12-10b] 补出 Γ_F² 与 Δ² 两个自交数，并写完从 D²≤2ab 到 Weil 界的计算
+\item \textbf{相交数有不等式。}这一步用曲面上的 \term{Hodge 指标定理}：若 $H^2>0$ 且 $E\cdot H=0$，则 $E^2\le0$。记竖纤维、横纤维为 $F_v,F_h$，有 $F_v^2=F_h^2=0$，$F_v\cdot F_h=1$。对除子 $D$，令 $a=D\cdot F_v$，$b=D\cdot F_h$，则 $E:=D-aF_h-bF_v$ 满足 $E\cdot F_v=E\cdot F_h=0$，从而与 $H=F_v+F_h$（$H^2=2>0$）正交；展开得 $E^2=D^2-2ab$，于是
+\[
+  D^2\le 2\,(D\cdot F_v)(D\cdot F_h).
+\]
+取 $D=r\Gamma_F+s\Delta$，记 $N=\Gamma_F\cdot\Delta=\#X(\F_q)$。需要的相交数是：$\Gamma_F\cdot F_v=1$，$\Gamma_F\cdot F_h=q$，$\Delta\cdot F_v=\Delta\cdot F_h=1$，以及两个自交数 $\Delta^2=2-2g$、$\Gamma_F^2=q(2-2g)$（图像 $\Gamma_F\cong X$ 的法丛是 $F^*T_X$，次数为 $q(2-2g)$）。代入 $D^2\le2(D\cdot F_v)(D\cdot F_h)$ 并整理，得到对所有整数 $r,s$ 都有 $g\,q\,r^2-(N-q-1)\,rs+g\,s^2\ge0$。这个二次型半正定，所以判别式 $(N-q-1)^2\le4g^2q$，即 $|N-q-1|\le2g\sqrt q$，这就是 $n=1$ 的情形；对 $F^n$ 同理。（Weil 原证明里用的是 Castelnuovo 的相应结果，它正是 Hodge 指标定理的这一推论。）
+\end{enumerate}
+等价的“上同调说法”（Grothendieck）是 \term{Lefschetz 迹公式}：$\#X(\F_q)=1-\sum_{i=1}^{2g}\alpha_i+q$，其中 $\alpha_i$ 是 $F$ 作用在 $H^1$ 上的特征值；Riemann 猜想即 $|\alpha_i|=\sqrt q$。
+
+% [修订 2026-12-10b] Γ_F 是对角线在 id×F 下的像，不是原像
+注意第 2 步里的乘积：$X\times_{\F_q}X$ 是\emph{在底 $\F_q$ 上}作的，所以它是真正的二维曲面；而 $\Gamma_F$ 是对角线在 $\mathrm{id}\times F$ 下的像（也是对角线在 $F\times\mathrm{id}$ 下的原像），$\mathrm{id}\times F$ 只在一个因子上作 Frobenius
+——这与第 \ref{ssec:shtukadef} 节 shtuka 定义中“只作用于 $S$ 的部分 Frobenius”是同一个结构。整数这边，$\Spec\Z\times_{\Z}\Spec\Z=\Spec\Z$ 只剩对角线（图 \ref{fig:weil}(b)），没有曲面，也就没有相交数可以比较，证明无从下手。（注意：$\Spec\Z$ 上的\emph{算术曲面} $\mathcal X\to\Spec\Z$ 是存在的，Arakelov 几何正是在它们上面做相交理论；缺的是 $\Spec\Z$ 与\emph{自身}的乘积，也就是 Weil 论证里的那个“$X\times X$”。）
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.85,font=\small]
+  \fill[gray!8] (0,0) rectangle (5,5);
+  \draw (0,0) rectangle (5,5);
+  % 对角线
+  \draw[name path=diag,blue,thick] (0,0)--(5,5) node[above right,blue] {$\Delta$};
+  % Frobenius 的图像（示意）：每条竖纤维交 1 次，每条横纤维交 q 次
+  \draw[name path=frob,red,thick] plot[smooth,tension=0.7] coordinates
+    {(0,0.6) (0.55,4.7) (0.9,4.85) (1.25,0.4) (1.65,0.25) (2.2,4.7) (2.55,4.8) (3.0,0.35) (3.4,0.3) (4.0,4.6) (4.35,4.75) (5,2.6)};
+  \node[red,right] at (5,2.6) {$\Gamma_F$};
+  % 交点 = F_q-点
+  \fill[name intersections={of=diag and frob,name=p,total=\t}]
+    \foreach \k in {1,...,\t} {(p-\k) circle (2.4pt)};
+  % 坐标轴标注
+  \node[below] at (2.5,-0.05) {$X$（$x$）};
+  \node[left]  at (-0.05,2.5) {$X$（$F(x)$）};
+\end{tikzpicture}\\[4pt]
+\small (a) $X\times_{\F_q}X$：黑点 $=\Gamma_F\cap\Delta=X(\F_q)$
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.85,font=\small]
+  \draw[dashed,gray] (0,0) rectangle (5,5);
+  \node[gray,font=\Huge] at (1.2,3.6) {?};
+  \node[gray,font=\Huge] at (3.8,1.4) {?};
+  \draw[blue,thick] (0,0)--(5,5) node[above right,blue] {$\Delta$};
+  % Spec Z 的点
+  \foreach \x/\lb in {0.5/2,1.2/3,1.9/5,2.6/7,3.3/11} {
+    \fill (\x,-0.35) circle (1.6pt); \node[below,font=\footnotesize] at (\x,-0.4) {$\lb$};
+    \fill (-0.35,\x) circle (1.6pt); \node[left,font=\footnotesize]  at (-0.4,\x) {$\lb$};
+    \fill[blue] (\x,\x) circle (1.8pt);}
+  \node[below,font=\footnotesize] at (4.1,-0.4) {$\cdots$};
+  \node[below,font=\footnotesize] at (4.8,-0.4) {$\infty$};
+  \node[below] at (2.5,-1.0) {$\Spec\Z$};
+\end{tikzpicture}\\[4pt]
+\small (b) “$\Spec\Z\times_{\F_1}\Spec\Z$”？
+\end{minipage}
+\caption{Weil 证明的几何图景。
+(a) 示意图：正方形代表曲面 $X\times_{\F_q}X$；红色是 Frobenius 的图像 $\Gamma_F$，它与每条竖纤维 $\{x\}\times X$ 交 $1$ 次、与每条横纤维（按相交数计）交 $q$ 次（$F$ 的次数为 $q$），所以显得很“陡”；蓝色是对角线 $\Delta$。黑色交点就是 $\F_q$-点，其个数由曲面上的相交理论控制。
+(b) 对整数：在 $\Z$ 上作乘积只得到对角线 $\Spec\Z$ 本身（蓝），正方形的其余部分（灰色虚线、问号）不存在。
+$\F_1$ 的愿望，就是找到一个底，使这个“正方形”真正存在，从而能照搬 (a) 的论证。}
+\label{fig:weil}
+\end{figure}
+
+% [修订 2026-12-10] 融合 MathOverflow 23394 的讨论与 Naskręcki（X，2026-12-09）的说明
+% [修订 2026-12-10b] 把 2016 年评论的说法降格为评论者的判断，并限定在已有框架内
+\paragraph{(1$'$) 从 Weil 到黎曼 $\zeta$：zeta 函数与欧拉乘积。}把上面的点数“打包”成一个函数，就能看清 $\F_1$ 和黎曼猜想的关系。2026 年 12 月 9 日，{\cyrfont Naskręcki} 在社交媒体上回答“一元体如何把黎曼猜想和 Deligne 定理联系起来”时，给出的正是下面这条思路，并指向 2010 年的一个 MathOverflow 讨论\cite{naskrecki,mo23394}。对 $\F_q$ 上的光滑射影曲线 $C$，记 $N_n=\#C(\F_{q^n})$，定义\term{局部 zeta 函数}
+\[
+  Z(C,T)=\exp\Bigl(\sum_{n\ge1}\frac{N_n}{n}\,T^n\Bigr).
+\]
+\begin{enumerate}
+\item \textbf{有理性。}$Z(C,T)=\dfrac{P(T)}{(1-T)(1-qT)}$，其中 $P(T)=\prod_{i=1}^{2g}(1-\alpha_iT)$ 是 $2g$ 次整系数多项式，$\alpha_i$ 就是上面迹公式里的特征值。曲线的情形由 F.~K.~Schmidt（1931）\cite{schmidt}证明；任意簇的有理性由 Dwork（1960）\cite{dwork}证明。例：$\PP^1$ 有 $N_n=q^n+1$，代入得 $Z(\PP^1,T)=\frac{1}{(1-T)(1-qT)}$，即 $P=1$。前面的椭圆曲线 $y^2=x^3+x+1$ 在 $\F_5$ 上 $N_1=9$；一般地 $P(T)=1-aT+qT^2$，$a=q+1-N_1$，这里 $P(T)=1+3T+5T^2$。由它可以预言 $N_2=27$，与直接在 $\F_{25}$ 上数点的结果一致。
+\item \textbf{Riemann 猜想 = 根的大小。}Weil 的结论等价于：$P(T)$ 的每个根都满足 $|T|=q^{-1/2}$（即 $|\alpha_i|=\sqrt q$）。令 $T=q^{-s}$，$\zeta_C(s):=Z(C,q^{-s})$，这就是“$\zeta_C(s)$ 的零点都在 $\operatorname{Re}s=1/2$ 上”。对 $n$ 维光滑射影簇（Deligne 1974\cite{deligne}），$Z=\prod_{i=0}^{2n}P_i(T)^{(-1)^{i+1}}$，$P_i(T)=\prod_j(1-\alpha_{ij}T)$ 满足 $|\alpha_{ij}|=q^{i/2}$，于是零点和极点落在 $\operatorname{Re}s=i/2$ 上\cite{mo23394}；曲线只有 $i=0,1,2$，其中 $i=1$ 给出 $1/2$。
+\item \textbf{欧拉乘积：只用到闭点。}把 $N_n$ 按闭点重新整理（一个度数为 $d$ 的闭点，对每个 $d\mid n$ 贡献 $d$ 个 $\F_{q^n}$-点），得到
+\[
+  \zeta_C(s)=\prod_{x\in C\ \text{闭点}}\frac{1}{1-|k(x)|^{-s}},
+\]
+其中 $k(x)$ 是 $x$ 处的\term{剩余域}，$|k(x)|=q^{\deg x}$。这个公式\emph{不再提到 $\F_q$}：它只用到闭点和剩余域的大小，所以对任何在 $\Z$ 上有限型的概形都有意义。用在 $\Spec\Z$ 上：闭点是素数 $p$，剩余域是 $\F_p$，得到的正是\term{黎曼 zeta 函数} $\zeta(s)=\prod_p(1-p^{-s})^{-1}$。
+\end{enumerate}
+所以，\textbf{如果 $\Spec\Z$ 真是“$\F_1$ 上的光滑射影曲线”，黎曼猜想就是它的“Weil 定理”}。细节也对得上：要“射影”就得补上无穷远处 $\infty$，而完备化的 $\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 中的 $\Gamma$ 因子正好可以看成 $\infty$ 处的欧拉因子；$\xi(s)$ 在 $s=0,1$ 处各有一个单极点，对应 $Z(C,T)$ 分母里的 $(1-T)(1-qT)$。但这只是“如果”。2016 年 MathOverflow 上的一条评论认为有两个基本障碍：无论 $\F_1$-簇怎样定义，$\Spec\Z$ \emph{在 $\F_1$ 上}都不会是有限型的（它在 $\Z$ 自身之上当然是有限型的）；而“$\F_1$ 上的光滑”应当是什么，还没有好的想法\cite{mo23394}。“无论怎样定义”是评论者的判断，不是已证明的定理；能确定的是，在 Soulé 等人已有的框架里，还没有人把 $\Spec\Z$ 实现为 $\F_1$ 上有限型、光滑的对象。有限型、光滑、射影，恰恰是 Weil 与 Deligne 的证明所依赖的前提。
+
+\paragraph{(2) Stepanov 方法。}Stepanov（1969，先对超椭圆曲线）给出 Weil 界的初等证明，Bombieri（1973）把它简化并推广到一般曲线\cite{bombieri}：构造一个\term{辅助多项式}，让它在所有 $\F_q$-点（即 Frobenius 不动点）上高阶为零，再比较“零点太多”与“次数有限”，得到点数上界。它绕开了曲面，但本质上仍在用“Frobenius 与曲线本身的相互作用”。（Thue--Siegel--Roth 的丢番图逼近也是“辅助多项式 + 高度”这一路的。）
+
+\paragraph{(3) abc。}多项式版本（Mason 1984，Stothers 1981\cite{mason}）：设 $a,b,c$ 是特征 $0$ 的域上两两互素的多项式，$a+b=c$，且不全为常数，则
+\[
+  \max(\deg a,\deg b,\deg c)\ \le\ \deg\rad(abc)-1,
+\]
+其中 $\rad(f)$ 是 $f$ 的不同不可约因子之积，$\deg\rad(f)$ 就是 $f$ 在代数闭包中\emph{不同}根的个数（$f$ 在原来的域上未必分裂）。（在 $\F_q[T]$ 上同样成立，只需再假设 $a',b',c'$ 不全为 $0$。）证明只用\emph{求导} $d/dT$，分三步（见图 \ref{fig:abc}(a)）：
+\begin{enumerate}
+\item \textbf{求导，得到 Wronskian。}由 $a+b=c$ 得 $a'+b'=c'$。令 $W:=ab'-a'b$，直接验算 $W=ac'-a'c=c\,b'-c'b$。若 $W=0$，则 $ab'=a'b$；因 $a,b$ 互素，$a$ 整除 $a'$，而 $\deg a'<\deg a$，故 $a'=0$；同理 $b'=0$，从而 $c'=0$。特征 $0$ 中这说明 $a,b,c$ 都是常数，与假设矛盾；特征 $p$ 中与附加假设“$a',b',c'$ 不全为 $0$”矛盾。所以 $W\neq0$。
+\item \textbf{导数“看见”重根。}特征 $0$ 中，$f$ 的 $m$ 重根恰是 $f'$ 的 $m-1$ 重根，所以 $\gcd(f,f')$ 的每个根都比 $f$ 少一重，从而 $\deg\gcd(f,f')=\deg f-\deg\rad(f)$。特征 $p$ 中，若 $p\mid m$，该根在 $f'$ 中的重数至少为 $m$，在 $\gcd(f,f')$ 中仍是 $m$ 重（例：$f=(T-1)^p(T-2)$ 时 $\gcd(f,f')=(T-1)^p$），等号要改成 $\deg\gcd(f,f')\ge\deg f-\deg\rad(f)$；第 3 步只用到这个下界，结论不变。三个 $\gcd(a,a'),\gcd(b,b'),\gcd(c,c')$ 各自整除 $W$ 的某一种写法，且两两互素，所以它们的乘积整除 $W$。
+\item \textbf{比较次数。}$\deg a+\deg b+\deg c-\deg\rad(abc)\ \le\ \deg W\ \le\ \deg a+\deg b-1$，即 $\deg c\le\deg\rad(abc)-1$；对 $a,b$ 同理。
+\end{enumerate}
+整数版本（Masser--Oesterlé 的 abc 猜想）：考虑两两互素的正整数 $a,b,c$，$a+b=c$。对任意 $\varepsilon>0$，除有限个这样的三元组外，都有 $c<\rad(abc)^{1+\varepsilon}$。记\term{质量} $q(a,b,c):=\log c/\log\rad(abc)$（此处的 $q$ 是惯用记号，与有限域的 $q$ 无关），猜想等价于：对每个 $\varepsilon>0$，$q>1+\varepsilon$ 的三元组只有有限个。已知质量最高的是 Reyssat 的 $2+3^{10}\cdot109=23^5$，$q\approx1.6299$（图 \ref{fig:abc}(b)）。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.50\textwidth}\centering
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\small]
+  % 三组：f, gcd(f,f'), rad f；每组三个根 T=1,2,3
+  \foreach \g/\lab/\ma/\mb/\mc in {0/{$f$}/3/2/1, 5/{$\gcd(f,f')$}/2/1/0, 10/{$f/\gcd(f,f')$\\$=\rad f$}/1/1/1} {
+    \draw[->] (\g,0)--(\g+3.8,0);
+    \foreach \x/\m in {1/\ma,2/\mb,3/\mc} {
+      \node[below,font=\scriptsize] at (\g+\x,0) {$\x$};
+      \ifnum\m>0 \foreach \h in {1,...,\m} {\fill (\g+\x,\h*0.8) circle (4pt);} \fi
+    }
+    \node[below,align=center] at (\g+2,-1.0) {\lab};
+  }
+  \node[font=\footnotesize] at (4.4,2.9) {$-1$ 重};
+  \draw[->,thick,blue] (3.6,2.4)--(5.2,2.4);
+  \node[font=\footnotesize] at (9.4,2.9) {$-1$ 重};
+  \draw[->,thick,blue] (8.6,2.4)--(10.2,2.4);
+\end{tikzpicture}\\[4pt]
+\small (a) $f=(T-1)^3(T-2)^2(T-3)$：每个点是一重；\\取 $\gcd(f,f')$ 使每个根少一重，商只剩“不同的根”
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\textwidth}\centering
+\begin{tikzpicture}[x=0.68cm,y=0.52cm,font=\small]
+  \fill[gray!10] (0,0)--(5.2,5.2)--(5.2,8.3)--(0,8.3)--cycle;
+  \draw[->] (0,0)--(5.4,0) node[below right] {$\log_{10}\rad(abc)$};
+  \draw[->] (0,0)--(0,8.5) node[above] {$\log_{10}c$};
+  \foreach \x in {1,...,5} \draw (\x,0.08)--(\x,-0.08) node[below,font=\scriptsize] {$\x$};
+  \foreach \y in {2,4,6,8} \draw (0.06,\y)--(-0.06,\y) node[left,font=\scriptsize] {$\y$};
+  \draw[blue,thick] (0,0)--(5.2,5.2) node[right,font=\scriptsize,blue] {$c=\rad$};
+  \draw[red,dashed] (0,0)--(5.2,8.32) node[above,font=\scriptsize,red] {$q=1.6$};
+  \foreach \pt in {{(0.778,0.954)}, {(1.477,1.505)}, {(1.623,1.690)}, {(1.623,1.806)}, {(1.477,1.908)}, {(1.623,1.908)}, {(2.041,2.097)}, {(1.477,2.107)}, {(2.322,2.352)}, {(1.820,2.386)}, {(2.322,2.389)}, {(2.322,2.398)}, {(1.892,2.408)}, {(2.322,2.408)}, {(2.009,2.461)}, {(2.322,2.535)}, {(2.322,2.574)}, {(2.591,2.709)}, {(2.260,2.709)}, {(2.057,2.710)}, {(2.665,2.732)}, {(2.591,2.796)}, {(2.322,2.796)}, {(2.708,2.796)}, {(2.591,2.830)}, {(2.737,2.863)}, {(2.519,2.863)}, {(2.591,2.863)}, {(2.839,2.863)}, {(2.968,2.983)}, {(2.886,2.986)}, {(2.613,3.011)}, {(2.322,3.012)}, {(2.756,3.085)}, {(2.665,3.124)}, {(2.519,3.124)}, {(3.050,3.124)}, {(3.045,3.136)}, {(3.181,3.201)}, {(3.090,3.226)}, {(2.839,3.311)}, {(3.076,3.311)}, {(2.756,3.311)}, {(3.050,3.313)}, {(3.050,3.340)}, {(2.921,3.340)}, {(3.303,3.340)}, {(2.591,3.342)}, {(3.254,3.342)}, {(3.295,3.362)}, {(2.708,3.364)}, {(2.322,3.380)}, {(3.364,3.380)}, {(3.295,3.380)}, {(2.854,3.380)}, {(3.364,3.398)}, {(2.519,3.427)}} \fill \pt circle (1.1pt);
+  \fill[red] (2.322,3.641) circle (2pt) node[right,font=\scriptsize] {$1+2\cdot3^7=5^4\cdot7$};
+  \fill[red] (4.177,6.809) circle (2pt) node[left,font=\scriptsize] {Reyssat};
+  \fill[red] (4.725,7.683) circle (2pt);
+  \node[font=\scriptsize,align=left] at (1.4,6.6) {灰区：$c>\rad(abc)$\\（abc 命中）};
+\end{tikzpicture}\\[4pt]
+\small (b) 整数的 abc 命中
+\end{minipage}
+\caption{abc：多项式 vs.\ 整数。
+(a) Mason--Stothers 证明的核心：（特征 $0$ 中）导数让每个重根降一重，因此 $\deg\gcd(f,f')=\deg f-\deg\rad f$，重根的“多余部分”被 $\gcd(f,f')$ 精确计量，再由 $\deg W$ 的上界卡住。
+(b) 横轴 $\log_{10}\rad(abc)$，纵轴 $\log_{10}c$。黑点是 $c\le3000$ 的全部 $57$ 个命中（$c>\rad(abc)$ 的互素三元组）；红点是三个著名例子：$1+4374=4375$（$q\approx1.568$）、Reyssat 的 $2+3^{10}\cdot109=23^5$（$q\approx1.630$）、
+$11^2+3^2\cdot5^6\cdot7^3=2^{21}\cdot23$（$q\approx1.626$）。命中有无穷多个（都在蓝线上方），
+abc 猜想断言：它们都挤在蓝线附近，任何比蓝线陡一点的直线上方只有有限个。多项式情形相当于“灰区完全是空的”。}
+\label{fig:abc}
+\end{figure}
+
+\paragraph{整数缺的正是 Mason--Stothers 证明的第 1、3 步。}整数也有“降一重”的算子：Buium 的 \term{$p$-导数}\cite{buium}
+\[
+  \delta_p(x):=\frac{x-x^p}{p}\qquad(x\in\Z;\ \text{由 Fermat 小定理，它是整数}).
+\]
+% [修订 2026-12-10] p-导子：补出加法/乘法公式；删去“一次只对一个素数起作用”与“Wronskian 造不出来”；说明 Z 上所有 ψ_p 都是恒等，相容的 Frobenius 提升本来就存在
+若 $p^m\,\|\,x$（$m\ge1$），则 $p^{m-1}\,\|\,\delta_p(x)$——恰好像 $d/dT$ 使根降一重；而且 $\delta_p(p)=1-p^{p-1}$ 与 $p$ 互素，如同 $\frac{d}{dT}T=1$。但 $\delta_p$ 是 Buium 意义下的 \term{$p$-导子}（$p$-derivation），不是普通导数：它的加法和乘法公式都带修正项，
+\[
+  \delta_p(x+y)=\delta_p(x)+\delta_p(y)+\frac{x^p+y^p-(x+y)^p}{p},\qquad
+  \delta_p(xy)=x^p\delta_p(y)+y^p\delta_p(x)+p\,\delta_p(x)\delta_p(y).
+\]
+因此有两个困难：(i) 普通导数所对应的 Wronskian 构造不能直接照搬到第 1 步；(ii) 整数没有“次数”，第 3 步要换成\emph{高度}的不等式，而那正是最难的部分。$p$-导子与 Frobenius 提升是一回事：$\psi_p(x)=x^p+p\,\delta_p(x)$。在 $\Z$ 上，对每个素数 $p$ 都有 $\psi_p(x)=x$，所以“对所有素数同时有相容的 Frobenius 提升”在 $\Z$ 上\emph{本来就存在}（各 $\psi_p$ 都是恒等，自然两两交换）；按 Borger 的观点，这说明 $\Z$ 天然带有“下降到 $\F_1$”的数据（第 \ref{ssec:later} 节注 \ref{rem:atiyahadams}）。缺的不是这种结构，而是如何把它变成有用的几何对象、相交理论和高度不等式；图 \ref{fig:absolute}(c) 中“对所有 $p$ 的 Frob”指的也是这种几何化的结构（推测）。（这是类比与动机；Buium 的算术微分方程本身尚未给出 abc 的证明。）
+
+\medskip
+\noindent
+三个例子缺的都是同一样东西：\textbf{一个位于 $\Z$ 之下的底 $\F_1$，使得 $\Spec\Z$ 与自身的乘积 $\Spec\Z\times_{\F_1}\Spec\Z$ 是真正的二维对象、带有可用的相交理论，并且有“Frobenius/求导”可用。}现有的各种 $\F_1$ 理论都还没有给出这样的相交理论。这就是数论学家心中 $\F_1$ 的真正含义——比 Tits 的组合 $\F_1$ 要求高得多。
+
+%======================================================
+\section{Shtuka：建在 \texorpdfstring{$\F_q$}{𝔽q} 地基上的机器}\label{sec:shtuka}
+%======================================================
+
+“Shtuka”（{\cyrfont штука}）是俄语口语“东西、玩意儿”，法文写作 chtouca。粗略地说，它是\emph{曲线上带一个 Frobenius-线性自同态的模/向量丛}。它来自“求导 $d/dt$”与“$p$ 次方映射 $\tau$”之间的类比\cite{goss}。
+
+\subsection{第一步：加性多项式与 \texorpdfstring{$L\{\tau\}$}{L\textbraceleft τ\textbraceright}}\label{ssec:additive}
+设 $L$ 是特征 $p$ 的域。因 $\tau(\alpha+\beta)=\tau(\alpha)+\tau(\beta)$，形如
+$\sum_j c_j\tau^j$（即 $x\mapsto\sum_j c_jx^{p^j}$）的“$\tau$-多项式”都是加性映射，它们在复合下成一个环 $L\{\tau\}$。它\emph{不交换}：$\tau\cdot c=c^p\,\tau$。这与微分算子环里 $\frac{d}{dt}\cdot c = c\frac{d}{dt}+c'$ 的不交换性如出一辙。
+
+\subsection{第二步：Drinfeld 模（1974）}\label{ssec:drinfeld}
+\begin{defi}
+% [修订 2026-12-10] 推广到 F_q[T] 时 τ 必须换成 q 次 Frobenius
+取 $A=\F_p[T]$（扮演“整数”的角色；推广到 $A=\F_q[T]$，或 $\F_q$ 上曲线去掉一个闭点后的正则函数环时，要把 $\tau$ 换成 $q$ 次 Frobenius $x\mapsto x^q$，相应地 $\tau c=c^q\tau$，并要求 $\psi$ 是 $\F_q$-代数同态）。一个秩 $d$ 的 \term{Drinfeld 模}是环同态
+$\psi:A\to L\{\tau\}$，使对每个 $a\ne0$，$\psi_a$ 作为 $\tau$-多项式的次数都是 $d\cdot\deg a$\cite{drinfeld}。$\psi_a$ 的常数项记为 $\iota(a)$，这给出环同态 $\iota:A\to L$。
+$\psi$ 由 $\psi_T=\iota(T)+c_1\tau+\cdots+c_d\tau^d$（$c_d\ne0$）决定。
+\end{defi}
+Drinfeld 模像椭圆曲线：有\term{$a$-挠点}（$\psi_a(x)=0$ 的根，也叫除点）、Tate 模、上同调，并可由“格”经指数函数解析地构造。
+
+\subsection{第三步：从 Drinfeld 模到 shtuka}\label{ssec:dm2shtuka}
+受 Krichever（KdV 方程：曲线上的层 $\leftrightarrow$ 微分算子交换代数）启发，Drinfeld 把 $d/dt$ 换成 $\tau$：令 $M=L\{\tau\}$，让 $L[T]$ 通过 $l\otimes a\cdot f:=l\,f\,\psi_a$ 作用，$M$ 是秩 $d$ 的自由 $L[T]$-模；此外 $\tau$ 从左边作用，且是 \term{Frobenius-线性}的：$\tau(lm)=l^p\tau(m)$。按 $\tau$-次数过滤，可得 $\PP^1_L$ 上两个秩 $d$ 的向量丛 $\mathcal M,\mathcal M'$ 和两个单射
+\[
+\begin{tikzcd}
+\mathcal M \arrow[r,"\lambda"] & \mathcal M' & \tau^{*}\mathcal M \arrow[l,"\tau"']
+\end{tikzcd}
+\]
+$\lambda$ 的余核只在 $\infty$ 处非零（\term{极点}），$\tau$ 的余核只在 $\ker\iota$ 对应的点处非零（\term{零点}）。这组数据就是“与 $\psi$ 相伴的 shtuka”（见图 \ref{fig:shtuka}(a)）。
+
+\paragraph{怎么理解“只在一点处不同”？}最简单的例子是线丛 $\mathcal O\subset\mathcal O(\infty)$：前者的截面是“处处没有极点的函数”，后者允许在 $\infty$ 处有至多一阶极点。二者在 $\infty$ 之外完全相同，商 $\mathcal O(\infty)/\mathcal O$ 只是 $\infty$ 处的一个一维向量空间（\term{摩天大楼层}）。这种“只在一点处做的最小改动”叫\term{初等修改}（elementary modification）。于是 shtuka 可以一句话概括：\emph{一个向量丛，经过“在 $\infty$ 处修改”与“在 $z$ 处修改并作 Frobenius 扭转”两条路，到达同一个向量丛 $\mathcal M'$。}
+
+\subsection{一般定义（现代说法）}\label{ssec:shtukadef}
+\begin{defi}[Shtuka]
+设 $X$ 是 $\F_q$ 上的光滑射影曲线，$S$ 是 $\F_q$ 上的任意概形（“参数空间”），
+$\Frob_S$ 是 $S$ 的 $q$ 次 Frobenius。$X\times_{\F_q}S$ 上一个秩 $n$、腿为 $x_1,\dots,x_k:S\to X$ 的 \term{shtuka} 是：
+\begin{itemize}
+\item $X\times_{\F_q}S$ 上的秩 $n$ 向量丛 $\mathcal E$（乘积在 $\F_q$ 上作，所以 $\mathrm{id}_X\times\Frob_S$ 是这个乘积的自同态）；
+\item 一个同构 $\ \varphi:\ \mathcal E\big|_{X\times_{\F_q} S\,\setminus\,\bigcup_i\Gamma_{x_i}}\ \xrightarrow{\ \sim\ }\
+(\mathrm{id}_X\times\Frob_S)^{*}\mathcal E\big|_{X\times_{\F_q} S\,\setminus\,\bigcup_i\Gamma_{x_i}}$，
+\end{itemize}
+即“$\mathcal E$ 与它的 Frobenius 拉回，除了在若干条图像 $\Gamma_{x_i}$（\term{腿}）上之外处处相同”。
+% [修订 2026-12-10] 标明这是无界的示意定义
+这是\emph{无界}的示意定义。构造 Langlands 理论中使用的、有限型的 shtuka 模空间时，还要要求修改集中在腿上，并对每条腿处的修改指定一个\term{相对位置界}（relative-position bound）。
+\end{defi}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.8,font=\small]
+  % 辅助竖线：标出两个特殊点
+  \draw[densely dotted,gray!60] (1.8,-0.5)--(1.8,2.6);
+  \draw[densely dotted,gray!60] (4.8,-0.5)--(4.8,2.6);
+  % M 与 M' 之间：除 infinity 外处处同构
+  \foreach \x in {0.6,1.2,1.8,2.4,3.0,3.6,4.2,5.4} \draw[gray] (\x,0.4)--(\x,1.5);
+  \draw[red,thick] (4.8,0.4)--(4.8,0.82); \draw[red,thick] (4.8,1.08)--(4.8,1.5);
+  \node[red,font=\normalsize] at (4.8,0.95) {$\times$};
+  % tau^* M 与 M' 之间：除 z 外处处同构
+  \foreach \x in {0.6,1.2,2.4,3.0,3.6,4.2,4.8,5.4} \draw[gray] (\x,1.5)--(\x,2.6);
+  \draw[blue,thick] (1.8,1.5)--(1.8,1.92); \draw[blue,thick] (1.8,2.18)--(1.8,2.6);
+  \node[blue,font=\normalsize] at (1.8,2.05) {$\times$};
+  % 三个向量丛
+  \draw[thick] (0,0.4)--(6,0.4);  \node[left] at (0,0.4) {$\mathcal M$};
+  \draw[thick] (0,1.5)--(6,1.5);  \node[left] at (0,1.5) {$\mathcal M'$};
+  \draw[thick] (0,2.6)--(6,2.6);  \node[left] at (0,2.6) {$\tau^{*}\mathcal M$};
+  % 映射
+  \draw[->,thick] (6.35,0.5)--(6.35,1.4) node[midway,right] {$\lambda$};
+  \draw[->,thick] (6.35,2.5)--(6.35,1.6) node[midway,right] {$\tau$};
+  % 底曲线
+  \draw[->] (0,-0.5)--(6.3,-0.5) node[right] {$\PP^1_L$};
+  \fill[blue] (1.8,-0.5) circle (2.2pt) node[below,blue] {$z$（零点）};
+  \fill[red]  (4.8,-0.5) circle (2.2pt) node[below,red] {$\infty$（极点）};
+\end{tikzpicture}\\[4pt]
+\small (a) Drinfeld 模给出的 shtuka
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=0.8,font=\small]
+  \fill[gray!8] (0,0) rectangle (6,4);
+  \draw (0,0) rectangle (6,4);
+  % 腿
+  \draw[red,very thick] (0.8,0) .. controls (1.2,1.5) and (0.5,2.6) .. (1.0,4);
+  \draw[red,very thick] (5.0,0) .. controls (4.6,1.3) and (5.4,2.8) .. (5.1,4);
+  \node[red,above] at (1.0,4) {$\Gamma_{x_1}$};
+  \node[red,above] at (5.1,4) {$\Gamma_{x_2}$};
+  % 腿之外的同构
+  \node[align=center,font=\footnotesize] at (3.0,2.0)
+    {$\mathcal E\ \xrightarrow[\ \sim\ ]{\ \varphi\ }$\\[2pt] $(\mathrm{id}_X\times\Frob_S)^{*}\mathcal E$\\[2pt] （腿之外）};
+  % 坐标方向
+  \node[left] at (-0.05,2.0) {$S$};
+  \node[below] at (3.0,-0.05) {$X$（曲线）};
+  \draw[->,thick,blue] (6.4,0.6)--(6.4,3.4) node[midway,right] {$\Frob_S$};
+  \draw[->,thick,gray] (0.8,-0.85)--(5.2,-0.85) node[midway,below] {$\mathrm{id}_X$：不动};
+\end{tikzpicture}\\[4pt]
+\small (b) 一般的 shtuka（$k=2$ 条腿）
+\end{minipage}
+\caption{Shtuka 示意图。
+(a) 三条横线代表 $\PP^1_L$ 上的三个秩 $d$ 向量丛；灰色竖线表示该点处映射是同构。
+$\lambda$ 只在 $\infty$（红，\term{极点}）处不是同构，$\tau$ 只在 $z$（蓝，\term{零点}：位于素理想 $\ker\iota$ 之上的点，即 $T=\iota(T)$ 那一点）处不是同构。
+(b) $X\times S$ 上的向量丛 $\mathcal E$ 与其 Frobenius 拉回在红色的腿 $\Gamma_{x_i}$ 之外同构；
+Frobenius 只沿 $S$ 方向作用（蓝），沿 $X$ 方向不动——这正需要乘积 $X\times_{\F_q}S$ 有共同的底 $\F_q$。
+$S$ 中的点变化时，腿 $x_i(s)$ 在 $X$ 中移动，因此 shtuka 的模空间映到 $X\times X$。
+(a) 是 (b) 的特例：$S$ 是一点 $\Spec L$，两条腿分别是 $\infty$ 与 $z$。}
+\label{fig:shtuka}
+\end{figure}
+
+要点有二（见图 \ref{fig:shtuka}(b)）：
+\begin{enumerate}
+\item \textbf{Frobenius 只作用在 $S$ 上，不作用在 $X$ 上}（“部分 Frobenius”）。这要求 $X\times S$ 是在共同的底 $\F_q$ 上作乘积。
+\item 腿 $x_i$ 在 $X$ 中移动，所以 shtuka 的模空间映到 $X\times\cdots\times X$（$k$ 个）。
+% [修订 2026-12-10] Drinfeld 引理：说明是部分 Frobenius 的商范畴，不是普通概形的商
+\term{Drinfeld 引理}：在 $X^k$ 上考虑由各分量的部分 Frobenius 生成的作用，并在相应的“部分 Frobenius 商”上考虑平展基本群（这是范畴意义下的商，不是普通概形的商），则 $\pi_1^{\textup{ét}}(X^k/\partial\mathrm{Fr})\cong\pi_1^{\textup{ét}}(X)^k$。于是模空间的上同调同时带有每条腿一份的 Weil 群作用（Weil 群是 Galois 群的一个稠密子群），并且与 Hecke 作用交换——这正是构造 Galois 表示所需。
+\end{enumerate}
+
+\subsection{成果：函数域的 Langlands 对应}\label{ssec:langlands}
+\term{Langlands 对应}大意：\emph{自守形式}（群上有大量对称性的函数）$\leftrightarrow$ \emph{Galois 表示}（方程根的对称性）。
+\begin{itemize}
+\item Drinfeld（1970--80 年代）：$\GL_2$ 情形；1990 年获 Fields 奖。
+\item L.\ Lafforgue（2002 年 Fields 奖）\cite{llafforgue,laumon}：用 shtuka 模空间证明函数域上 $\GL_n$ 的 Langlands 对应。
+\item V.\ Lafforgue（2018）\cite{vlafforgue}：对一般约化群，构造自守形式 $\to$ Langlands 参数的方向。
+\end{itemize}
+% [修订 2026-12-10] 数域并非没有相交理论（Arakelov）；缺的是支持部分 Frobenius 的统一结构
+在数域上，相应问题大多仍然开放。这并不是因为数域完全没有相交理论——Arakelov 几何已经在算术曲面上发展了算术相交理论；缺的是像函数域那样、能自然支持部分 Frobenius 和相应 shtuka 几何的统一结构（例如“$\Spec\Z\times_{?}\Spec\Z$”）。
+
+%======================================================
+\section{Absolute shtuka}\label{sec:absolute}
+%======================================================
+
+\subsection{前奏：Scholze 的混合特征 shtuka（“局部的 \texorpdfstring{$\F_1$}{𝔽₁}”）}\label{ssec:scholze}
+Scholze 发现，在 $p$-进世界里可以\emph{局部地}绕开缺少的地基：
+\begin{itemize}
+\item \term{perfectoid 空间}：一类 $p$-进解析空间，其特征 $p$ 的“倾斜”（\term{tilt}，记作 $S^\flat$）与原空间有相同的拓扑与平展信息。反过来，特征 $p$ 空间 $S$ 的一个提升 $S^\sharp$（满足 $(S^\sharp)^\flat=S$）称为 \term{untilt}。
+\item 对特征 $p$ 的 perfectoid 空间 $S$，可以在 diamond（v-层）的范畴里定义“$S^\diamond\times\Spd\Q_p$”这样的混合特征乘积（$S^\diamond$ 是 $S$ 对应的 diamond）（它对应一个解析的 adic 空间 $\mathcal Y_S$，由 Witt 向量构造；在 adic 空间范畴里不能直接作 $S\times\Spa\Q_p$），并且 Frobenius 只作用在 $S$ 上——恰好复制了函数域里 $X\times_{\F_q}S$ 与部分 Frobenius 的结构；由此商出 \term{Fargues--Fontaine 曲线}。
+\item 甚至“$\Spd\Q_p\times\Spd\Q_p$”也可以作为 \term{diamond}（Scholze 的广义空间）有意义地形成——它是“$\Spec\Z_p\times_{\F_1}\Spec\Z_p$”的局部替身\cite{scholzeweinstein}。
+\item 成果：混合特征的、带腿的 shtuka 及其模空间；Fargues--Scholze（2021）\cite{farguesscholze}的局部 Langlands 几何化。
+Scholze 在 2018 年 ICM 报告\cite{scholzeicm}结尾推测了“把所有素数（含无穷素数）放在一起”的整体理论，即“$\Spec\Z$ 的 shtuka”应是什么样子。
+\end{itemize}
+
+\subsection{2026 年 12 月：absolute shtuka 被提出}\label{ssec:2026}
+\begin{itemize}
+\item 2026 年 12 月 7 日，Levent Alpöge 宣布他与一位暂不具名的同事在大量使用 Claude 的情况下得到一批结果，包括数域上较强形式的 abc、Szpiro、有效 Roth、有效 Mordell、Vojta 猜想、有效 Zilber--Pink，以及数域 Dedekind zeta 函数的黎曼猜想（ERH）、Artin 猜想与 Dedekind 猜想的新证明等\cite{news,neoteo,rubinstein}，并提出了“absolute shtuka”的一个候选定义；他表示这些几何定义在精神上应归功于 Scholze 及其合作者。
+\item 公开的是 41 个 Lean 文件（约 7424 行），\emph{只有定理陈述}，证明处均为 \texttt{sorry}（Lean 中“证明缺失”的占位符）；其中 3 个关于 zeta 与 $L$ 函数（ERH、Dedekind 猜想、Artin 猜想），其余 38 个主要是有效丢番图几何陈述及相关算术推论，也包括若干其他数论问题（abc、\allowbreak Szpiro、\allowbreak Roth、\allowbreak Mordell、\allowbreak Vojta、\allowbreak Zilber--Pink，以及 Skolem 问题等）\cite{rubinstein}。这些文件里\emph{没有} absolute shtuka 的定义。公告称证明将在之后发布，但没有给出明确的时间表；整理这些文件的 Waterloo 小组也说明，他们没有编译这些文件，因此未核实它们能否被 Lean 接受\cite{rubinstein}。
+% [修订 2026-12-10] 38 项的构成更准确；“即将发布”改为“没有明确时间表”；注明整理者未编译 Lean 文件
+\item 因此截至 2026 年 12 月 10 日，\textbf{absolute shtuka 的精确定义尚未公开，上述结果也均未经验证}。
+\end{itemize}
+
+\subsection{名字的合理解读（推测，非官方定义）}\label{ssec:name}
+“absolute”在算术几何里通常指“相对于最底层的基”：absolute Frobenius 是 $x\mapsto x^p$ 本身，
+$\Spec\F_1$ 常被称为“absolute point”。按第 \ref{sec:shtuka} 节与第 \ref{ssec:scholze} 节的逻辑，absolute shtuka 最自然的含义是：
+\begin{center}
+\emph{把 shtuka 定义中的“$X\times_{\F_q}S$ + 只作用于 $S$ 的 Frobenius”，\\
+替换为“$\Spec\Z$（含无穷素数）$\times_{\F_1}S$ + 相应的 Frobenius 结构”，且对所有素数同时成立。}
+\end{center}
+也就是说，它不是先造出 $\F_1$ 这个“对象”，而是直接定义“若 $\F_1$ 存在，$\Spec\Z$ 上的 shtuka 应满足的规律”。这与 Tits 当年的 $\F_1$ 一样：\textbf{先是一套机制，而不是一个元素}。这一点也与“Lean 里不存在一元体对象”的观察一致。
+
+\paragraph{三种 shtuka 的对照（图 \ref{fig:absolute}）。}把第 \ref{sec:shtuka} 节的 shtuka、第 \ref{ssec:scholze} 节 Scholze 的混合特征 shtuka 与设想中的 absolute shtuka 放在一起看，它们的“形状”相同：\emph{横向一条“曲线”，纵向一个参数空间，Frobenius 只沿纵向作用，向量丛在腿之外与其 Frobenius 拉回同构}。区别只在于“横向那条曲线”和“底”是什么。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.33\textwidth}\centering
+\begin{tikzpicture}[scale=0.65,font=\small]
+  \fill[gray!8] (0,0) rectangle (3.6,3.6);
+  \draw (0,0) rectangle (3.6,3.6);
+  \draw[red,very thick] (1.2,0) .. controls (1.7,1.2) and (0.8,2.4) .. (1.4,3.6);
+  \node[red,above] at (1.4,3.6) {腿 $\Gamma_x$};
+  \draw[->,thick,blue] (3.9,0.4)--(3.9,3.2) node[midway,right] {$\Frob_S$};
+  \node[left] at (-0.05,1.8) {$S$};
+  \node[below] at (1.8,-0.05) {$X$（$\F_q$ 上的曲线）};
+  \node[below] at (1.8,-0.65) {底：$\F_q$\ $\checkmark$};
+\end{tikzpicture}\\[2pt]
+\small (a) 函数域\\(Drinfeld, L.\ \& V.\ Lafforgue)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\centering
+\begin{tikzpicture}[scale=0.65,font=\small]
+  \fill[gray!8] (0,0) rectangle (3.6,3.6);
+  \draw (0,0) rectangle (3.6,3.6);
+  \draw[red,very thick] (1.9,0) .. controls (2.4,1.2) and (1.5,2.4) .. (2.0,3.6);
+  \node[red,above] at (2.0,3.6) {腿 $=$ untilt $S^\sharp$};
+  \draw[->,thick,blue] (3.9,0.4)--(3.9,3.2) node[midway,right] {$\Frob_S$};
+  \node[left,align=right] at (-0.05,1.8) {$S$\\ {\scriptsize perfectoid}\\ {\scriptsize 特征 $p$}};
+  \node[below] at (1.8,-0.05) {$\Spd\Q_p$（只有素数 $p$）};
+  \node[below] at (1.8,-0.65) {底：局部绕开\ $\checkmark$};
+\end{tikzpicture}\\[2pt]
+\small (b) 混合特征\\(Scholze, Fargues--Scholze)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\centering
+\begin{tikzpicture}[scale=0.65,font=\small]
+  \draw[dashed] (0,0) rectangle (3.6,3.6);
+  \foreach \x/\lb in {0.35/2,0.85/3,1.4/5,1.95/7,2.6/\cdots,3.3/\infty} {
+    \draw[densely dotted,gray] (\x,0)--(\x,3.6);
+    \node[below,font=\scriptsize] at (\x,-0.02) {$\lb$};}
+  \draw[red,very thick,dashed] (1.6,0) .. controls (2.1,1.2) and (1.2,2.4) .. (1.8,3.6);
+  \node[red,above] at (1.8,3.6) {腿 ?};
+  \draw[->,thick,blue,dashed] (3.9,0.4)--(3.9,3.2) node[midway,right,align=left] {Frob\\ {\scriptsize 对所有 $p$}\\?};
+  \node[left] at (-0.05,1.8) {$S$ ?};
+  \node[below] at (1.8,-0.45) {$\Spec\Z\cup\{\infty\}$};
+  \node[below] at (1.8,-0.95) {底：“$\F_1$”\ ?};
+\end{tikzpicture}\\[2pt]
+\small (c) absolute shtuka\\(设想；定义尚未公开)
+\end{minipage}
+\caption{三种 shtuka 的同一形状。
+(a) 曲线 $X$ 与参数空间 $S$ 都在 $\F_q$ 上，乘积 $X\times_{\F_q}S$ 存在，Frobenius 只作用于 $S$（第 \ref{ssec:shtukadef} 节）。
+(b) Scholze 用 perfectoid 空间与 diamond 让“$S^\diamond\times\Spd\Q_p$”有意义；腿是 $S$ 的一个特征 $0$ 的“untilt” $S^\sharp$；把这个乘积按 $\Frob_S$ 商掉得到 Fargues--Fontaine 曲线（第 \ref{ssec:scholze} 节）。但它一次只处理一个素数 $p$。
+(c) 设想：横向换成整条 $\Spec\Z$（虚竖线是各素数 $2,3,5,\dots$ 上的纤维，外加无穷素数 $\infty$），所有素数同时有 Frobenius，底是“$\F_1$”。这里的 $\infty$ 不是 $\Spec\Z$ 中的点（不是素理想），而是 Arakelov 几何意义下补上的阿基米德处；“$\Spec\Z\cup\{\infty\}$”只是一种算术紧化的示意，不是已经定义好的概形。虚线与问号表示这些成分的精确定义尚未公开，此图只是按第 \ref{ssec:name} 节的解读画出的推测。}
+\label{fig:absolute}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{p{2.0cm}p{3.7cm}p{3.7cm}p{3.7cm}}
+\toprule
+ & (a) 函数域 & (b) 混合特征 & (c) absolute（设想） \\
+\midrule
+底 & $\F_q$ & 不需要显式的底（diamond 绕开） & “$\F_1$” \\
+横向“曲线” & $X/\F_q$ & $\Spd\Q_p$，单个素数 & $\Spec\Z\cup\{\infty\}$，所有素数 \\
+参数空间 $S$ & 任意 $\F_q$-概形 & 特征 $p$ 的 perfectoid 空间 & 未公开 \\
+Frobenius & $\Frob_S$ & $\Frob_S$ & 对所有素数同时（推测） \\
+腿 & 映射 $x_i:S\to X$ & untilt $S^\sharp$ & 未公开 \\
+代表成果 & 函数域 Langlands 对应 & 局部 Langlands 的几何化 & 声称：abc、Vojta 等（未验证） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================
+\section{联系：一条链与 Atiyah 的洞察}\label{sec:link}
+%======================================================
+
+\subsection{一条链}
+\[
+\begin{tikzcd}[column sep=small,row sep=small]
+\text{Tits：} q\to1 \text{，公寓}=\text{“}\F_1\text{ 上的几何”} \arrow[d] \\
+\text{Smirnov/Manin：} \Spec\Z \text{ 是 } \F_1 \text{ 上的曲线（\,}\Rightarrow\text{abc, RH？）} \arrow[d] \\
+\text{函数域：} X\times_{\F_q}X \text{ + Frobenius} \Rightarrow \text{Weil RH；shtuka} \Rightarrow \text{Langlands} \arrow[d] \\
+\text{Scholze：} p\text{-进局部地实现“}\times_{\F_1}\text{”} \Rightarrow \text{混合特征 shtuka} \arrow[d] \\
+\text{absolute shtuka：对 } \Spec\Z \text{ 整体实现（2026 年提出，待验证）}
+\end{tikzcd}
+\]
+
+\subsection{Atiyah：“难点藏在定义背后”}
+% [修订 2026-12-10] 补出处：用户提供的视频与时间戳；注明文字依据自动字幕
+据一段讲座视频\cite{video}（01:24:59--01:25:05；文字依据自动字幕整理，字幕中的“catégorie”按上下文应为“K-théorie”），Atiyah 对 Serre 说的大意是：K 理论之所以像魔法（例如 Adams 对 Hopf 不变量 1 问题的解决\cite{adams,adamsatiyah}），是因为 Bott 周期性（$\pi_i(U)\cong\pi_{i+2}(U)$，用 Morse 理论证明）已经被\emph{封装}进“K 理论是一个上同调论”这件事里；Serre 以类域论作比。把这句话搬到本文（图 \ref{fig:relocate}）：
+\begin{itemize}
+\item \textbf{函数域}：shtuka 的威力来自定义里默认可用的东西——$X\times_{\F_q}S$ 存在、部分 Frobenius、Drinfeld 引理；真正的苦活在于模空间的紧化与上同调计算（L.\ Lafforgue 的工作以艰巨著称）。
+\item \textbf{$\F_1$ 的历史教训}：Tits 式的组合 $\F_1$ 很美，但定义里“封装”的东西太少，至今没有推出深刻的算术定理。第 \ref{ssec:three} 节提到的两个缺口（在已有框架里 $\Spec\Z$ 还不能实现为 $\F_1$ 上有限型的对象，“$\F_1$ 上的光滑”也没有定义）恰恰是 Weil 与 Deligne 的证明最依赖的前提。
+\item \textbf{absolute shtuka}：若 Alpöge 等人的结果成立，那么一个“正确的定义”之所以能让 abc、Vojta 等同时落下，按 Atiyah 的逻辑，可以猜测是因为大量硬分析已经被预付进了定义的合法性之中——例如：
+  \begin{itemize}
+  \item \emph{高度理论}：扮演“曲面上相交数/次数”的角色；
+  \item \emph{Stepanov 式辅助多项式}：扮演 Weil 证明中“Frobenius 不动点计数”的角色；
+  \item \emph{$\log\log$（双对数）尺度的精细估计}：有效界的误差项里常出现 $\log\log$ 量级的量，典型例子是 $\sum_{p\le x}1/p=\log\log x+O(1)$；这一项沿用的是本文开头那段日文说明里“二重対数スケール”的说法，它具体会以什么形式出现，同样无法核实。
+  \end{itemize}
+  % [修订 2026-12-10] 明确标为本文作者的猜测
+  这只是\emph{本文作者的一种猜测}，不是公开材料所揭示的机制：目前没有公开的证明支持这一机制，也没有支持其他任何一种具体机制。支持它的一点是：已公开的 41 个文件中有 38 个是有效（显式）的丢番图陈述及其推论（第 \ref{ssec:2026} 节），这类陈述通常以高度不等式写出。但证明与定义都尚未公开，这些“地基工程”具体如何嵌入，目前无法核实。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth,
+  box/.style={rounded corners=2pt,text width=4.0cm,align=center,inner sep=3pt},
+  top/.style={box,draw=green!45!black,fill=green!7,minimum height=1.8cm,anchor=south},
+  mid/.style={box,draw=blue!70!black,very thick,fill=blue!6,minimum height=1.0cm},
+  bot/.style={box,draw=gray!70!black,fill=gray!18,minimum height=2.3cm,anchor=north},
+  up/.style={->,thick,gray!60!black}]
+  % ---------- 第一列：K 理论 ----------
+  \node[top] (t1) at (0,2.6) {Hopf 不变量 1 问题\\球面上的向量场问题\\{\scriptsize（Adams 1960, 1962；Adams--Atiyah 1966）}};
+  \node[mid] (m1) at (0,1.55) {K 理论是上同调论\\+ Adams 运算 $\psi^k$};
+  \node[bot] (b1) at (0,0) {\textbf{Bott 周期性}\\$\pi_i(U)\cong\pi_{i+2}(U)$\\{\scriptsize（Morse 理论、Lie 群的几何）}};
+  % ---------- 第二列：函数域 shtuka ----------
+  \node[top] (t2) at (4.6,2.6) {函数域上 $\GL_n$ 的\\Langlands 对应\\{\scriptsize（Drinfeld；L.\ Lafforgue 2002）}};
+  \node[mid] (m2) at (4.6,1.55) {shtuka 的模空间\\+ Drinfeld 引理};
+  \node[bot] (b2) at (4.6,0) {\textbf{$\F_q$ 白送的地基}：\\$X\times_{\F_q}S$、部分 Frobenius\\[2pt]\textbf{苦活}：模空间的紧化、\\迹公式与上同调计算};
+  % ---------- 第三列：absolute shtuka（推测）----------
+  \node[top,dashed] (t3) at (9.2,2.6) {声称：abc、Szpiro、\\Vojta、有效 Mordell 等\\{\scriptsize（\emph{未验证}）}};
+  \node[mid,dashed] (m3) at (9.2,1.55) {absolute shtuka 的定义\\{\scriptsize（\emph{未公开}）}};
+  \node[bot,dashed] (b3) at (9.2,0) {高度理论？\\双对数估计？\\Stepanov 式辅助多项式？\\{\scriptsize（被预付进定义的“地基工程”）}};
+  % ---------- 列标题 ----------
+  \foreach \c/\h in {t1/{K 理论（1960 年代）},t2/{函数域 shtuka（1974--2018）},t3/{absolute shtuka（2026，推测）}}
+    \node[anchor=south,yshift=3pt,font=\bfseries\small] at (\c.north) {\h};
+  % ---------- 层间箭头 ----------
+  \foreach \k in {1,2,3} {
+    \draw[up] (b\k.north)--(m\k.south) node[midway,right,font=\scriptsize] {支撑};
+    \draw[up] (m\k.north)--(t\k.south) node[midway,right,font=\scriptsize] {推出};
+  }
+  % ---------- 水面 ----------
+  \draw[densely dashed,blue!50] (-2.2,0.52)--(11.4,0.52);
+  \node[above left,font=\scriptsize,blue!60!black] at (11.4,0.52) {使用者看得见 $\uparrow$};
+  \node[below left,font=\scriptsize,blue!60!black] at (11.4,0.52) {被封装 $\downarrow$};
+  % ---------- 难度搬家 ----------
+  \draw[->,very thick,red!70!black] (-2.55,4.3)--(-2.55,-2.2);
+  \node[rotate=90,font=\small,red!70!black] at (-2.95,1.05) {难度“搬家”：从推论搬到定义之下};
+\end{tikzpicture}
+\caption{难度守恒：三层结构。每一列自下而上是：\emph{被封装的硬定理}（灰）$\to$ \emph{定义/框架}（蓝，粗框）$\to$ \emph{看起来容易的推论}（绿）。蓝色虚线是“水面”：使用者只看见水面以上的部分，真正的困难沉在水面以下。左：Atiyah 对 Serre 说的情形——Adams 用 K 理论解决 Hopf 不变量 1 问题与向量场问题，靠的是 Bott 周期性；Serre 的类比（类域论）也是这种结构。中：函数域里，地基的一大半由 $\F_q$ 免费提供，剩下的苦活是模空间的几何与上同调。右：absolute shtuka 一栏全部用虚线和问号，表示其定义与证明尚未公开；底层三项只是按本节的看法作出的推测，目前无法核实。}
+\label{fig:relocate}
+\end{figure}
+
+\noindent
+\textbf{结论。}数学里的难度不会消失，只会搬家。$\F_1$ 从 1956 年 Tits 的“$q+1=2$”开始，一直是“缺失的地基”的名字；
+shtuka 展示了有地基时能做什么；absolute shtuka 是对“在 $\Spec\Z$ 上把地基本身写进定义”的尝试。它是否成功，取决于即将公开的定义与证明——尤其是那些被封装进定义里的“泥泞的基础工程”能否经受检验。
+
+%======================================================
+\section*{术语速查}
+\addcontentsline{toc}{section}{术语速查}
+%======================================================
+\begin{description}
+% 注：未加载 enumitem（早先它的 style=nextline 在这里报 \enit@postlabel@i 错误），
+% 故在此环境内局部重定义 \item，使术语独占一行、解释另起一行，效果同 nextline。
+\let\olditem\item
+\renewcommand{\item}[1][]{\olditem[#1]\mbox{}\\}
+\item[Frobenius] 特征 $p$ 中的 $x\mapsto x^p$；$\F_q$-点 = $x\mapsto x^q$ 的不动点（\S\ref{sec:prelim}）。
+\item[$q$-整数] $[n]_q=1+q+\cdots+q^{n-1}$，$q\to1$ 时变成 $n$（\S\ref{ssec:count}）。
+\item[Chevalley 群 / Weyl 群] 单李群的有限域版本 / 由反射生成的有限群；归一化后的群阶在 $q=1$ 处取值为 Weyl 群的阶（\S\ref{ssec:count}）。
+\item[建筑 / 公寓 / 房间] 群作用的组合几何 / 其中由一组基决定的“薄”子几何 / 最高维的面（\S\ref{ssec:building}）。
+\item[$p$-进数 $\Q_p$ / $\Z_p$] 按“被 $p$ 整除的程度”度量大小的完备数域 / 其中的“整数”，$\Z_p/p\Z_p=\F_p$（\S\ref{ssec:bt}）。
+\item[格] $\Q_p^2$ 中形如 $\Z_pv_1\oplus\Z_pv_2$ 的子集（\S\ref{ssec:bt}）。
+\item[Bruhat--Tits 树] 顶点 = 格的位似类，每顶点 $p+1$ 个邻居；局部域上的建筑（\S\ref{ssec:bt}）。
+\item[高度] 数的算术复杂度，$h(a/b)=\log\max(|a|,|b|)$；对应多项式次数（\S\ref{sec:analogy}）。
+\item[相交数] 曲面上两条曲线交点的（带重数）个数（\S\ref{ssec:three}）。
+\item[Hodge 指标定理] 曲面上相交数满足的不等式，Weil 证明的核心（\S\ref{ssec:three}）。
+\item[局部 zeta 函数] $Z(C,T)=\exp(\sum_n N_nT^n/n)$；令 $T=q^{-s}$，零点都在 $\operatorname{Re}s=1/2$ 上即 Weil 定理（\S\ref{ssec:three}）。
+\item[闭点 / 剩余域 / 欧拉乘积] $\zeta_X(s)=\prod_x(1-|k(x)|^{-s})^{-1}$，只用到闭点 $x$ 与剩余域 $k(x)$ 的大小；用在 $\Spec\Z$ 上得到黎曼 $\zeta$（\S\ref{ssec:three}）。
+\item[辅助多项式] 构造一个在大量点上高阶为零的多项式，再用“零点太多”推出矛盾或上界；Stepanov、Thue--Siegel--Roth 的方法（\S\ref{ssec:three}）。
+\item[$\rad$ / 质量] $\rad(n)$ 为 $n$ 的不同素因子之积；$q(a,b,c)=\log c/\log\rad(abc)$（\S\ref{ssec:three}）。
+\item[Wronskian] $W=ab'-a'b$，Mason--Stothers 证明中的关键多项式（\S\ref{ssec:three}）。
+\item[$p$-导数] Buium 的 $\delta_p(x)=(x-x^p)/p$，使 $p$ 的重数降一；与 Frobenius 提升 $\psi_p$ 等价（\S\ref{ssec:three}）。
+\item[Frobenius-线性] 满足 $f(lm)=l^p f(m)$ 的加性映射（\S\ref{ssec:dm2shtuka}）。
+\item[Drinfeld 模] 环同态 $A\to L\{\tau\}$，函数域中的“椭圆曲线”（\S\ref{ssec:drinfeld}）。
+\item[初等修改] 两个向量丛只在一点处不同，如 $\mathcal O\subset\mathcal O(\infty)$（\S\ref{ssec:dm2shtuka}）。
+\item[Shtuka] 曲线 $\times$ 参数空间上的向量丛，与其 Frobenius 拉回在“腿”之外同构（\S\ref{ssec:shtukadef}）。
+\item[腿（leg）] Shtuka 允许与 Frobenius 拉回不一致的地方（若干条图像 $\Gamma_{x_i}$）（\S\ref{ssec:shtukadef}）。
+\item[perfectoid / diamond] Scholze 的 $p$-进空间框架，用来局部地实现“$\times_{\F_1}$”（\S\ref{ssec:scholze}）。
+\item[tilt / untilt] perfectoid 空间的特征 $p$ 版本 $S^\flat$ / 特征 $p$ 空间的提升 $S^\sharp$；untilt 是混合特征 shtuka 的腿（\S\ref{ssec:scholze}）。
+\item[Lean / \texttt{sorry}] 形式化证明系统 / 表示“此处证明缺失”的占位符（\S\ref{ssec:2026}）。
+\end{description}
+
+%======================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{参考文献}
+%======================================================
+\bibitem{tits} J.\ Tits, Sur les analogues algébriques des groupes semi-simples complexes, \emph{Colloque d'algèbre supérieure} (Bruxelles 1956), Gauthier-Villars (1957), 261--289.
+\bibitem{kapranovsmirnov} M.\ Kapranov, A.\ Smirnov, Cohomology determinants and reciprocity laws: number field case, 未发表的预印本（1995）。
+\bibitem{soule} C.\ Soulé, Les variétés sur le corps à un élément, \emph{Mosc.\ Math.\ J.} 4 (2004), 217--244.
+\bibitem{deitmar} A.\ Deitmar, Schemes over $\F_1$, in \emph{Number Fields and Function Fields -- Two Parallel Worlds}, Progr.\ Math.\ 239, Birkhäuser (2005), 87--100.
+\bibitem{toenvaquie} B.\ Toën, M.\ Vaquié, Au-dessous de $\Spec\Z$, \emph{J.\ K-Theory} 3 (2009), 437--500.
+\bibitem{durov} N.\ Durov, New approach to Arakelov geometry, arXiv:0704.2030 (2007).
+\bibitem{connesconsani} A.\ Connes, C.\ Consani, Schemes over $\F_1$ and zeta functions, \emph{Compos.\ Math.} 146 (2010), 1383--1415.
+\bibitem{smirnov} A.\ L.\ Smirnov, Hurwitz inequalities for number fields, \emph{Algebra i Analiz} 4(2) (1992), 186--209.
+\bibitem{manin} Yu.\ I.\ Manin, Lectures on zeta functions and motives (according to Deninger and Kurokawa), \emph{Astérisque} 228 (1995), 121--163.
+\bibitem{borger} J.\ Borger, $\Lambda$-rings and the field with one element, arXiv:0906.3146.
+\bibitem{lorscheid} O.\ Lorscheid, $\F_1$ for everyone, \emph{Jahresber.\ Dtsch.\ Math.-Ver.} 120 (2018), 83--116; arXiv:1801.05337.
+\bibitem{serre} J.-P.\ Serre, \emph{Arbres, amalgames, $\mathrm{SL}_2$}, Astérisque 46 (1977)；英译 \emph{Trees}, Springer (1980).
+\bibitem{weil} A.\ Weil, \emph{Sur les courbes algébriques et les variétés qui s'en déduisent}, Hermann (1948).
+\bibitem{schmidt} F.\ K.\ Schmidt, Analytische Zahlentheorie in Körpern der Charakteristik $p$, \emph{Math.\ Z.} 33 (1931), 1--32.
+\bibitem{dwork} B.\ Dwork, On the rationality of the zeta function of an algebraic variety, \emph{Amer.\ J.\ Math.} 82 (1960), 631--648.
+\bibitem{deligne} P.\ Deligne, La conjecture de Weil.\ I, \emph{Publ.\ Math.\ IHÉS} 43 (1974), 273--307.
+\bibitem{mo23394} MathOverflow, Applications of algebraic geometry over a field with one element（2010 年 5 月，含 2016 年的评论），\url{https://mathoverflow.net/questions/23394/applications-of-algebraic-geometry-over-a-field-with-one-element}。
+\bibitem{naskrecki} B.\ {\cyrfont Naskręcki}，X（原 Twitter）上对“一元体如何联系黎曼猜想与 Deligne 定理”的回复（波兰语），2026-12-09。
+\bibitem{bombieri} E.\ Bombieri, Counting points on curves over finite fields (d'après S.\ A.\ Stepanov), Sém.\ Bourbaki 430 (1973).
+\bibitem{mason} R.\ C.\ Mason, \emph{Diophantine Equations over Function Fields}, LMS Lecture Note Ser.\ 96 (1984)；W.\ W.\ Stothers, Polynomial identities and hauptmoduln, \emph{Quart.\ J.\ Math.\ Oxford} (2) 32 (1981), 349--370.
+\bibitem{buium} A.\ Buium, \emph{Arithmetic Differential Equations}, Math.\ Surveys Monogr.\ 118, AMS (2005).
+\bibitem{goss} D.\ Goss, What is \ldots\ a shtuka?, \emph{Notices of the AMS} 50(1) (2003), 36--37.
+\bibitem{drinfeld} V.\ G.\ Drinfeld, Elliptic modules, \emph{Mat.\ Sb.} 94 (1974), 594--627；英译 \emph{Math.\ USSR Sbornik} 23 (1974), 561--592.
+\bibitem{llafforgue} L.\ Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, \emph{Invent.\ Math.} 147 (2002), 1--241.
+\bibitem{laumon} G.\ Laumon, La correspondance de Langlands sur les corps de fonctions (d'après L.\ Lafforgue), Sém.\ Bourbaki 873 (1999/2000).
+\bibitem{vlafforgue} V.\ Lafforgue, Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale, \emph{J.\ Amer.\ Math.\ Soc.} 31 (2018), 719--891.
+\bibitem{scholzeweinstein} P.\ Scholze, J.\ Weinstein, \emph{Berkeley Lectures on $p$-adic Geometry}, Ann.\ of Math.\ Studies 207, Princeton (2020).
+\bibitem{farguesscholze} L.\ Fargues, P.\ Scholze, Geometrization of the local Langlands correspondence, arXiv:2102.13459 (2021).
+\bibitem{scholzeicm} P.\ Scholze, $p$-adic geometry, \emph{Proc.\ ICM 2018}; arXiv:1712.03708.
+\bibitem{adams} J.\ F.\ Adams, On the non-existence of elements of Hopf invariant one, \emph{Ann.\ of Math.} 72 (1960), 20--104.
+\bibitem{adamsatiyah} J.\ F.\ Adams, M.\ F.\ Atiyah, K-theory and the Hopf invariant, \emph{Quart.\ J.\ Math.\ Oxford} (2) 17 (1966), 31--38.
+\bibitem{news} A.\ Holmstrom, The field with one element discovered?!!?, PeakMath（2026-12-08），\url{https://www.peakmath.org/the-field-with-one-element-discovered/}。
+% [修订 2026-12-10] 新闻来源拆成单独条目并补 URL
+\bibitem{neoteo} NeoTeo, Alpöge's Claude-assisted abc conjecture proof claim: Lean files hold statements, not proofs（2026-12-08），\url{https://www.neoteo.com/en/alpoges-claude-assisted-abc-conjecture-proof-claim-lean-files-hold-statements-not-proofs}。
+\bibitem{video} 讲座视频（YouTube），01:24:59--01:25:05，\url{https://www.youtube.com/watch?v=J1g11DCnZg4}。
+\bibitem{rubinstein} M.\ Rubinstein 等整理，Alpöge 的 41 个 Lean 陈述逐条说明（University of Waterloo），\url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}。
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{chinese}
+\babelfont{rm}[ItalicFont={lmroman10-italic.otf}]{Noto Serif CJK SC} % CJK 字体无斜体：\textit 改走 TeX Live 内置 Latin Modern 文件名（兼容 xelatex 与 lualatex）
+\babelfont{sf}{Noto Sans CJK SC}
+\babelfont{tt}{Noto Sans Mono CJK SC}
+
+\ifxetex
+  \XeTeXlinebreaklocale "zh"
+  \XeTeXlinebreakskip = 0pt plus 1pt
+\fi
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,tabularx}
+\usepackage{indentfirst} % 中文习惯：节标题后的第一段也缩进 2em（article 默认不缩进）
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{25,68,122}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  bookmarksnumbered
+}
+\def\UrlBreaks{\do\/\do-\do_\do.\do?\do&\do=\do:\do~} % 兼容未安装 xurl 的环境，改善长 URL 断行
+
+\linespread{1.3}
+\setlength{\emergencystretch}{5em}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{2em}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}从一元体（$\mathbb{F}_1$）到 Absolute Shtuka：\\数论几何化研究脉络与概念辨析}}
+\author{专题梳理报告}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+现代数论长期面对一对平行的“双生世界”：一边是经典的整数环 $\mathbb{Z}$ 与有理数域 $\mathbb{Q}$（数域），另一边是有限域上的代数曲线及其函数域 $\mathbb{F}_q(T)$。在函数域世界里，曲线黎曼猜想、特征零或可分条件下的 $abc$ 类比（Mason--Stothers 定理）以及 $GL_n$ 情形的整体朗兰兹对应均已建立，数域上的对应问题却依然悬而未决。本文按“成熟理论—研究纲领—未验证声明”三个层次，梳理从 \textbf{Jacques Tits} 的一元体（$\mathbb{F}_1$）设想、\textbf{Arakelov 几何}与 \textbf{Weil、Deligne 定理}，到 \textbf{Vladimir Drinfeld} 的 \textbf{Shtuka} 理论、\textbf{Peter Scholze} 的 $p$-adic Shtuka 与 $\operatorname{Spec}\mathbb{Z}$ 构想，直至 2026 年 12 月引起热议的 \textbf{Absolute Shtuka} 声明之来龙去脉，并结合 \textbf{Michael Atiyah} 对 \textbf{Jean-Pierre Serre} 的名言，阐明“正确定义”在数学突破中的真实含义。
+\end{abstract}
+
+\tableofcontents
+
+\section{数域与函数域的几何对应}
+
+\subsection{引言：数论的“双生世界”与理论边界}
+
+在数论中，有理数域 $\mathbb{Q}$ 及其整数环 $\mathbb{Z}$ 被称为\textbf{数域}世界；而有限域 $\mathbb{F}_q$（含有 $q = p^k$ 个元素的域，其中 $p$ 为素数）上的代数曲线及其有理函数域 $\mathbb{F}_q(T)$ 被称为\textbf{函数域}世界。两者在代数结构上高度相似，但研究进度差异巨大。在函数域侧，借助代数曲线与弗罗贝尼乌斯算子，以下核心定理已经建立：
+\begin{itemize}
+  \item \textbf{函数域黎曼猜想}：Weil（1948）针对一般光滑射影曲线给出证明 \cite{weil1948}；Deligne 于 1974 年证明了任意高维光滑射影簇的黎曼猜想部分 \cite{deligne1974}，并在 Weil II（1980）中完成了一般情形的完整证明 \cite{deligne1980}；
+  \item \textbf{多项式 $abc$ 类比（Mason--Stothers 定理）}：在特征为零或满足适当可分性条件时成立（Stothers，1981 \cite{stothers1981}；Mason，1984 \cite{mason1984}）。需特别注意，正特征下若出现如 $a(T)=T^p, b(T)=1, c(T)=T^p+1=(T+1)^p$ 的 Frobenius 退化，两两互素却有 $\max\{\deg a,\deg b,\deg c\}=p$ 而 $\deg\operatorname{rad}(abc)=2$，因此标准不等式必须附带“导数不全为零”等可分性条件；
+  \item \textbf{函数域整体朗兰兹对应}：$GL_2$ 情形由 Drinfeld（1977 年宣布，1983 年完成）证明 \cite{drinfeld1977, drinfeld1983}，一般 $GL_n$ 由 Laurent Lafforgue（2002）证明 \cite{lafforgue2002}；对于一般约化群，Vincent Lafforgue（2018）建立了“自守形式 $\to$ Galois 参数”方向的对应 \cite{vlafforgue2018}，其余方向仍属开放问题。
+\end{itemize}
+
+为了区分已经确立的数学事实与仍在探索中的前沿设想，本文在叙述中将严格区分三个层次：（1）\textbf{成熟理论}（函数域几何、Weil/Deligne 定理、Arakelov 几何、Shtuka 与 $GL_n$/部分约化群 Langlands 对应）；（2）\textbf{发展中的研究纲领}（$\mathbb{F}_1$ 几何、绝对动机与 Scholze 关于 $\operatorname{Spec}\mathbb{Z}$ 上 Shtuka 的构想）；（3）\textbf{尚未验证的 2026 年声明}（Levent Alp\"oge 关于 Absolute Shtuka 与多项数论猜想的公开声明）。
+
+在审视此类以“寻找正确定义”为核心的纲领时，Michael Atiyah 在与 Jean-Pierre Serre 的一次对谈中曾表达过一句极具洞察力的话（转述自对谈录像 \texttt{[01:24:59]}）：\textit{“K-th\'eorie, les th\'eor\`emes de Bott sont cach\'es derri\`ere les d\'efinitions.”}（译意：K 理论之所以看似威力巨大，是因为 Bott 周期性定理就隐藏在定义背后。）数学里从来没有无缘无故的魔法：抽象理论之所以看似“一键导出”困难定理，往往是因为大量艰苦的分析估计与几何构造，已经被提前证明并封装进了那个正确定义的合法性之中。
+
+\subsection{具体图景：什么是有限域上的代数曲线与有理函数？}
+
+为了直观理解“有限域 $\mathbb{F}_q$（$q = p^k$）上的代数曲线 $X$ 及其上的有理函数”，可以用素数 $5$ 的世界（$\mathbb{F}_5$）作为具体例子逐一拆解：
+
+\begin{enumerate}
+  \item \textbf{有限域 $\mathbb{F}_q$（其中 $q = p^k$）}：“域”是可以自由进行加、减、乘、除（除数非零）的数集。当 $k=1$、$p=5$ 时，有限域 $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$ 的全部运算都对 $5$ 取余数：例如 $3 + 4 \equiv 2$，$3 \times 4 \equiv 2$，甚至有 $1/2 = 3$（因为 $2 \times 3 = 6 \equiv 1$）。若想构造元素个数为合数的域（例如 $q = 2^2 = 4$），不能直接对 $4$ 取余（否则 $2 \times 2 \equiv 0$ 导致 $2$ 无倒数），而是向 $\mathbb{F}_2 = \{0,1\}$ 添加在 $\mathbb{F}_2$ 中无根的不可约多项式 $x^2 + x + 1 = 0$ 的根 $\alpha$，得到 $\{0, 1, \alpha, \alpha+1\}$ 四个元素，从而保证加减乘除封闭。任何有限域的大小都必须是素数幂 $p^k$。
+  \item \textbf{有限域上的代数曲线 $X$}：把多项式方程 $y^2 = x^3 + x + 1$ 搬到 $\mathbb{F}_5$ 上，寻找满足 $y^2 \equiv x^3 + x + 1 \pmod 5$ 的数对 $(x,y)$，可以解出 $(0,1), (0,4), (2,1), (2,4)$ 等有限个点（外加一个无穷远点）。虽然在 $\mathbb{F}_5$ 下只看到散点，但随着系数域扩充至 $\mathbb{F}_{5^2}, \mathbb{F}_{5^3}, \dots$，点会不断增多，且方程始终只有一个独立自由度（代数维数为 $1$），因此仍称为\textbf{代数曲线} $X$。最简单的曲线是\textbf{射影直线 $\mathbb{P}^1$}，在 $\mathbb{F}_5$ 上就是坐标轴 $\{0, 1, 2, 3, 4\}$ 加上无穷远点 $\infty$。
+  \item \textbf{曲线 $X$ 上的有理函数}：即两个多项式相除得到的分式。例如在直线 $\mathbb{P}^1$ 上，系数取自 $\mathbb{F}_5$ 的有理函数形如
+  \[
+  f(T) = \frac{T^2 + 3}{T - 1}.
+  \]
+  当 $T = 1$ 时分母为零，该点称为函数的\textbf{极点}；当分子为零时对应的点（在扩域 $\mathbb{F}_{25}$ 中存在）称为\textbf{零点}。在一般曲线 $X$ 上，有理函数则是如 $g(x,y) = \frac{y+2}{x-3}$ 的分式，并遵循曲线方程的约束。在有限域 $\mathbb{F}_q$ 上，仅在无穷远处允许极点的函数环（即多项式环 $\mathbb{F}_q[T]$）在结构上类比于数论中的整数环 $\mathbb{Z}$；而全体有理函数构成的域（函数域 $\mathbb{F}_q(T)$），则类比于有理数域 $\mathbb{Q}$。
+\end{enumerate}
+
+\subsection{“几何曲线”和“弗罗贝尼乌斯算子”为何是关键工具？}
+
+将函数域视作定义在 $\mathbb{F}_q$ 上的几何曲线，并配以弗罗贝尼乌斯算子，使代数问题得以借助两项核心工具：
+
+\begin{enumerate}
+  \item \textbf{曲线与曲面乘积 $X \times_{\mathbb{F}_q} X$}：面对定义在域 $\mathbb{F}_q$ 上的光滑射影曲线 $X$，可以动用维度、切线、亏格以及纤维乘积曲面 $X \times_{\mathbb{F}_q} X$ 等几何工具。例如，要统计方程在扩域上有多少组解，在几何上可以转化为在曲面 $X \times_{\mathbb{F}_q} X$ 上计算“对角线 $\Delta$”与“弗罗贝尼乌斯变换图像”的\textbf{相交数}——这正是 Weil 证明曲线黎曼猜想的核心思路。相比之下，$\mathbb{Z}$ 是交换环范畴中的始对象，而反变之后的 $\operatorname{Spec}\mathbb{Z}$ 在传统概形范畴里是最底层的\textbf{终对象}（不存在 $\operatorname{Spec}\mathbb{Z}$ 之下的传统域 $k$），它的自纤维积 $\operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operatorname{Spec}\mathbb{Z} \simeq \operatorname{Spec}\mathbb{Z}$ 仍是一维对象，并不能直接产生二维曲面来套用交点理论。
+  \item \textbf{弗罗贝尼乌斯算子（Frobenius operator）}：在有限域 $\mathbb{F}_q$（$q = p^k$）上，常用的弗罗贝尼乌斯映射有两个紧密相关的版本：一是固定素域 $\mathbb{F}_p$ 的\textbf{$p$-次绝对弗罗贝尼乌斯} $\mathrm{Frob}_p(x) := x^p$；二是将其复合 $k$ 次、固定整个基域 $\mathbb{F}_q$ 中每个元素的\textbf{$q$-次弗罗贝尼乌斯} $\mathrm{Frob}_q(x) := x^q = x^{p^k}$（常用于研究 $\mathbb{F}_q$ 上的曲线与 $\zeta$ 函数；而在底域为 $\mathbb{F}_q$ 的经典 Shtuka 定义中，使用的是仅作用在参数空间 $S$ 上的\textbf{部分 $q$-弗罗贝尼乌斯} $\mathrm{id}_X \times \mathrm{Frob}_S$）。它具有两条特征 $p$ 世界特有的性质：
+  \begin{itemize}
+    \item \textbf{性质一（$\mathrm{Frob}_q^n$ 与不动点筛选）}：记号 $\mathrm{Frob}_q^n$ 表示将 $\mathrm{Frob}_q$ 连续复合 $n$ 次，即 $\mathrm{Frob}_q^n(x) = x^{q^n}$。一个代数闭点落在扩域 $\mathbb{F}_{q^n}$ 中，当且仅当它是 $\mathrm{Frob}_q^n$ 的不动点。以 $q=2, n=2$ 为例，在 $\mathbb{F}_4 = \{0, 1, \alpha, \alpha+1\}$（其中 $\alpha^2 = \alpha + 1$）中，应用 $1$ 次 $\mathrm{Frob}_2$ 会得到 $\mathrm{Frob}_2(\alpha) = \alpha^2 = \alpha+1 \neq \alpha$；连续应用 $2$ 次后，$\mathrm{Frob}_2^2(\alpha) = (\alpha+1)^2 = \alpha^2 + 1 = \alpha$，所有 $\mathbb{F}_4$ 中的元素全部回到原地。因此，“数曲线 $X$ 在 $\mathbb{F}_{q^n}$ 上有多少个点”等价于“求映射 $\mathrm{Frob}_q^n$ 的不动点个数”。
+    \item \textbf{性质二（高次幂的可加性）}：记 $\tau(x) := x^p$。以 $\mathbb{F}_3$（模 $3$）为例，$(x+y)^3 = x^3 + 3x^2y + 3xy^2 + y^3 \equiv x^3 + y^3 \pmod 3$，交叉项被 $p$ 整除而消失；而在普通整数中 $(1+1)^3 = 8 \neq 1^3+1^3 = 2$。这种 $\tau(x+y)=\tau(x)+\tau(y)$ 的可加性，使弗罗贝尼乌斯映射能够在特征 $p$ 下催生独特的半线性代数结构（注：它并非真正满足 Leibniz 法则的导数，数论中“算术导数”一词通常另指 Buium 等人的 $p$-导数）。
+  \end{itemize}
+\end{enumerate}
+
+\subsection{从“数”到“几何曲线”：思想的来龙去脉与完整对应}
+
+初看之下，整数 $\mathbb{Z}$、有理数 $\mathbb{Q}$ 属于算术，几何曲线属于图形。要理清 $\mathbb{Z}$、$\mathbb{Q}$、$\mathbb{F}_q[T]$、$\mathbb{F}_q(T)$、\allowbreak$\operatorname{Spec}\mathbb{Z}$ 与几何曲线之间的关系，首先要明确一个核心定位：\textbf{在代数几何中，与几何曲线相对应的是整数环的素谱 $\operatorname{Spec}\mathbb{Z}$（一维算术概形，常称“算术曲线”）；而整数 $\mathbb{Z}$ 与有理数 $\mathbb{Q}$，则扮演着定义在这个空间上的“函数”。}
+
+这一思想经历了一场跨越百年的三次观念演进：
+
+\begin{enumerate}
+  \item \textbf{第一幕：从几何向数论借工具（Dedekind--Weber，1882）}。19 世纪末，Dedekind 和 Weber \cite{dedekindweber1882} 研究复代数曲线时发现，曲线去掉若干点后的正则函数环与代数数域的整数环 $\mathcal{O}_K$ 在“Dedekind 整环的理想唯一分解”等结构性质上高度相似。他们首次把数论的理想理论搬进几何，用纯代数方法重建了代数曲线的基础。
+  \item \textbf{第二幕：在有限域上“无图作画”（Artin、Hasse、Weil，1920s--1940s）}。随后，数学家研究有限域 $\mathbb{F}_q$ 上的函数域 $\mathbb{F}_q(T)$ 及其有限扩张（Artin 研究二次函数域，Hasse 研究椭圆曲线，Weil 则研究一般光滑射影曲线）。虽然有限域只有有限个点、无法画出连续图形，但凭借与复曲线平行的代数结构，他们依然将其作为“几何曲线”来研究，并攻克了函数域黎曼猜想。这表明\textbf{“几何曲线”的本质在于其内在的代数结构，而不依赖肉眼可见的连续图像}。
+  \item \textbf{第三幕：把“空间”彻底代数化}（Grothendieck 的素谱 $\operatorname{Spec}$，1950s--1960s）。Grothendieck 将这一对应推向了统一：给定任意交换环 $R$，收集其全体素理想构成拓扑空间与环层空间 $\operatorname{Spec} R$，环中的元素便自然成为该空间上的截面（“函数”）。
+\end{enumerate}
+
+由此也可厘清：\textbf{“几何曲线”偏重直观称呼，在现代数学中对应严格定义的“1 维代数簇”或“1 维概形”}：
+\begin{itemize}
+  \item \textbf{严格定义与条件}：在经典几何中，它是 $\mathbb{R}^2$ 或 $\mathbb{C}^2$（及更一般射影空间）中只有 $1$ 个独立参数的方程图形（例如 $\mathbb{C}^2$ 里的黎曼面）；在 Grothendieck 概形论中，则定义为 Krull 维数为 $1$（素理想真包含链最长只有 $1$ 步）的概形。按照这一定义，$\operatorname{Spec}\mathbb{Z}$ 中的素理想链最长只有 $(0) \subsetneq (p)$ 这两层，因此它\textbf{严格是一个一维概形（常被称为“算术曲线”），但并不是任何传统域上的曲线}。
+  \item \textbf{三大直观抓手}：理解这一概念可以抓住三点——（1）\textbf{只有一个自由度}；（2）\textbf{只有“两层包含关系”}（“整条线 $\supset$ 孤立点”，没有平面里“面 $\supset$ 线 $\supset$ 点”的三层结构）；（3）\textbf{局部展开与守恒律}（对于适当的正规、完整曲线及其有理函数，在每一点附近均可作单参数局部幂级数展开，且全曲线的零点与极点阶数总和守恒）。
+\end{itemize}
+
+在这一视角下，“整数怎么变成函数”可以用\textbf{“模 $p$ 取余就是代入求值”}来直观理解：
+\begin{itemize}
+  \item \textbf{“点”与“求值”}：$\operatorname{Spec}\mathbb{Z}$ 上的闭点是全体素数 $(2), (3), (5), (7), \dots$（外加泛型点 $(0)$）。对于整数 $n \in \mathbb{Z}$，想知道它在点 $(p)$ 处的取值，只需计算 $n \bmod p$。例如把 $n = 12 = 2^2 \times 3$ 视作函数：在 $(2)$ 处有 $2$ 阶零点，在 $(3)$ 处有 $1$ 阶零点，在 $(5)$ 处 $12 \equiv 2 \neq 0 \pmod 5$ 取值非零。这与 $\mathbb{F}_5[T]$ 中的多项式 $f(T) = T^2(T-1)$ 在 $T=0$ 有 $2$ 阶零点、在 $T=1$ 有 $1$ 阶零点、在 $T=3$ 处取值非零相平行。
+  \item \textbf{“有理数”与“有理函数”}：允许除法后得到有理数 $12/5 \in \mathbb{Q}$，它在点 $(5)$ 处分母为零，相当于在 $(5)$ 处有 $1$ 阶\textbf{极点}——对应 $\mathbb{F}_5(T)$ 中的分式 $f(T) = \frac{T^2(T-1)}{T-3}$（在 $T=3$ 处有极点）。
+  \item \textbf{“局部展开”与“零极点守恒”}：在曲线上取点 $T=2$ 并令步长 $u = T-2$，任何有理函数都可展开为单变量幂级数 $c_m u^m + c_{m+1}u^{m+1}+\cdots$；在 $\operatorname{Spec}\mathbb{Z}$ 上把步长换成素数 $p$，就得到\textbf{$p$-进展开}（如在 $p=3$ 处，$12 = 1\cdot 3^1 + 1\cdot 3^2$ 最低次为 $3^1$，即 $1$ 阶零点；$5/9 = 2\cdot 3^{-2} + 1\cdot 3^{-1}$ 最低次为 $3^{-2}$，即 $2$ 阶极点）。而在紧致射影曲线 $\mathbb{P}^1$ 上，所有有限点与无穷远点 $\infty$ 的零极点阶数之和恒为 $0$：例如 $\mathbb{F}_5(T)$ 中的 $f(T)=\frac{T^2(T-1)}{T-3}$ 在有限点合计为 $+2+1-1=+2$，在 $T\to\infty$ 时行为如 $T^2$（对应 $\infty$ 处的 $2$ 阶极点，记作 $-2$），总和 $(+2)+(+1)+(-1)+(-2)=0$。相应地，对有理数 $x=12/5=2^2\cdot 3^1\cdot 5^{-1}$ 统计有限素点大小 $|x|_2 = \frac{1}{4}$、$|x|_3 = \frac{1}{3}$、$|x|_5 = 5$，乘积得 $\frac{5}{12}$；补上无穷远处的普通绝对值 $|x|_\infty = \frac{12}{5}$ 后，乘积公式 $\prod_{v \le \infty} |x|_v = 1$ 精确成立（取对数即带权总和为 $0$）。
+\end{itemize}
+
+表~\ref{tab:correspondence} 总结了数域与函数域两大世界在几何化视角下的启发式对应关系。
+
+\begin{table}[!htbp]
+\centering
+\caption{数域世界与函数域世界的几何对应（启发式对照）}
+\label{tab:correspondence}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{几何角色} & \textbf{数域世界（算术侧）} & \textbf{函数域世界（几何侧）} \\
+\midrule
+\textbf{几何曲线（画布本身）} & $\operatorname{Spec}\mathbb{Z}$（一维算术概形）；结合 Arakelov 无穷远度量数据记为 $\overline{\operatorname{Spec}\mathbb{Z}}$ & 仿射直线 $\mathbb{A}^1_{\mathbb{F}_q} = \operatorname{Spec}\mathbb{F}_q[T]$；补上 $\infty$ 后得到紧化射影直线 $\mathbb{P}^1_{\mathbb{F}_q}$ \\
+\textbf{曲线上的“点”} & 全体素数 $2, 3, 5, 7, \dots$（有限点）及实绝对值 $|\cdot|_\infty$（阿基米德位，非概形闭点） & 不可约多项式如 $\mathbb{F}_5[T]$ 中的 $(T), (T-1), (T^2+2), \dots$（有限点）及无穷远点 $\infty$ \\
+\textbf{“正规函数”（无有限极点）} & 整数环 $\mathbb{Z}$（例：$12 = 2^2 \times 3$） & 多项式环 $\mathbb{F}_q[T]$（例：$T^2(T-1)$） \\
+\textbf{“有理函数”（允许极点）} & 有理数域 $\mathbb{Q}$（例：$12/5$ 在素数 $5$ 处有极点） & 函数域 $\mathbb{F}_q(T)$（例：$\mathbb{F}_5(T)$ 中 $\frac{T^2(T-1)}{T-3}$ 在 $T=3$ 处有极点） \\
+\textbf{函数的零点与极点} & 素因数分解的指数（正指数为零点阶数，负指数为极点阶数） & 因式分解的次数（分子为零点，分母为极点） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tits 与一元体（\texorpdfstring{$\mathbb{F}_1$}{F₁}）的探索}
+
+\subsection{Tits 是如何产生 \texorpdfstring{$\mathbb{F}_1$}{F₁} 这个想法的？}
+1957 年，数学家 Jacques Tits 在论文 \textit{Sur les analogues alg\'ebriques des groupes semi-simples complexes} \cite{tits1957} 中首次提出了“特征为 $1$ 的域”的设想。Tits 当时在研究有限域 $\mathbb{F}_q$ 上的\textbf{谢瓦莱群}（Chevalley groups，即分裂单代数群如 $SL_n$ 的有限域版本；类似的 $q \to 1$ 计数现象也适用于更一般的约化群如 $GL_n$）以及它们作用的组合几何结构——\textbf{建筑物}（Buildings，由向量空间的子空间嵌套链构成的几何体）。
+
+Tits 注意到一个引人瞩目的\textbf{“$q=1$ 特化”}现象（文献中也常口头简称为“$q \to 1$ 极限”）：有限域几何对象的计数公式往往能约分成关于 $q$ 的多项式。由于素数幂 $q = p^k \ge 2$ 是离散的，并不能真作连续趋近，也不可在约分前直接代入 $q=1$（否则出现 $0/0$）；其严谨含义是将 $q$ 视为形式多项式变量，先做代数约分，再在 $q=1$ 处求值（记作 $\left.\cdots\right|_{q=1}$），结果往往退化为纯粹的组合公式。
+
+这一现象最直观地体现在两个层面：
+\begin{enumerate}
+  \item \textbf{子空间计数退化为子集计数（高斯二项式系数）}：$n$ 维空间 $\mathbb{F}_q^n$ 中 $k$ 维子空间的个数为
+  \[
+  \binom{n}{k}_q = \frac{(q^n-1)(q^{n-1}-1)\cdots(q^{n-k+1}-1)}{(q^k-1)(q^{k-1}-1)\cdots(q-1)}.
+  \]
+  约去公因式后在 $q=1$ 处求值，即得普通组合数 $\left.\binom{n}{k}_q\right|_{q=1} = \binom{n}{k}$。以 $n=3, k=1$ 为例，$\mathbb{F}_q^3$ 中的一维直线（即射影平面 $\mathbb{P}^2(\mathbb{F}_q)$ 的点）共有 $\frac{q^3-1}{q-1} = q^2+q+1$ 条（$q=2$ 时为 $7$ 条，即法诺平面）；而特化 $\left.(q^2+q+1)\right|_{q=1} = 1+1+1 = 3$。在组合层面上，可以将其直观理解为：一旦剥离加法，所有线性组合消失，只剩 $3$ 个孤立的基点（这一直观解释本身依赖于具体的 $\mathbb{F}_1$ 模型）。
+  \item \textbf{旗流形计数与外尔群（Weyl group）}：设 $GL_n(\mathbb{F}_q)$ 为可逆矩阵群，$B(\mathbb{F}_q)$ 为其中的可逆上三角矩阵构成的 \textbf{Borel 子群}。商集 $GL_n(\mathbb{F}_q)/B(\mathbb{F}_q)$ 在几何上参数化了 $\mathbb{F}_q^n$ 中的全部\textbf{完全旗}（嵌套子空间链 $\{0\} = V_0 \subset V_1 \subset \cdots \subset V_n = \mathbb{F}_q^n$，$\dim V_k = k$；其中由标准基张成的基准链称\textbf{标准旗}，恰好被 $B(\mathbb{F}_q)$ 保持不变；“旗”这一名称源于对“旗杆 $V_1 \subset$ 旗面 $V_2$”的几何形象比喻）。
+
+  定义 $q$-整数 $[k]_q := 1+q+\cdots+q^{k-1}$ 与 \textbf{$q$-阶乘} $[n]_q! := [1]_q[2]_q\cdots[n]_q$，则完全旗的总数（即建筑物中“房间”的数量）恰好等于
+  \[
+  \left|GL_n(\mathbb{F}_q)/B(\mathbb{F}_q)\right| = [n]_q!, \qquad \lim_{q \to 1} [n]_q! = \left.[n]_q!\right|_{q=1} = n! = |S_n|.
+  \]
+  其中 $S_n$（在群论中作为极大全环面正规化子商 $N(T)/T$ 的标准代表元——置换矩阵）正是 $GL_n$ 的\textbf{外尔群}（更一般地为考克斯特群）。从 Tits 建筑物来看，由有限个（$[n]_q!$ 个）房间拼成、且每个余一维面属于 $q+1$ 个房间的建筑物，在 $q=1$ 退化下正对应于单独一个\textbf{公寓（apartment，内含 $n!$ 个房间）}，其对称群就是外尔群 $S_n$（具体 $n=2$ 的 Bruhat 分解算例见附录~\ref{app:bruhat}）。
+\end{enumerate}
+Tits 由此猜测：组合数学与对称群或许可以被视为某种虚拟“一元体 $\mathbb{F}_1$”上的线性代数与射影几何。
+
+\subsection{\texorpdfstring{$\mathbb{F}_1$}{F₁} 到底是什么？}
+按照经典抽象代数的定义，一个“域”必须至少包含两个不同的元素：加法单位元 $0$ 和乘法单位元 $1$（$0 \neq 1$）。因此，字面意义上“只有一个元素的域”并不存在。
+
+数学界所研究的 $\mathbb{F}_1$，实际上是在不同公理化尝试中\textbf{剥离或弱化“加法结构”、只保留“集合、乘法与组合对称性”的启发式几何基底} \cite{lorscheid2018}。在最基础的组合模型下：$\mathbb{F}_1$ 上的“向量空间”对应\textbf{带基点的有限集合}（基点 $0$ 继承自零向量，作为所有变换固定的原点与乘法归零的终点）；“可逆矩阵群 $GL_n(\mathbb{F}_1)$”对应\textbf{置换群 $S_n$}；“射影空间 $\mathbb{P}^{n-1}(\mathbb{F}_1)$”对应\textbf{$n$ 元有限集合}。
+
+\subsection{\texorpdfstring{$\mathbb{F}_1$}{F₁} 在数论中的定位：探索“绝对基底”的研究方案}
+
+在早期科普叙述中，有时会听到一种过强的说法：“因为 $\operatorname{Spec}\mathbb{Z}$ 下方没有传统基底域，所以必须先构造 $\mathbb{F}_1$ 才能让数论几何化、构造二维曲面或定义算术微分”。\textbf{从现代代数几何的严格立场来看，这一推论并不成立}，需要明确两点事实：
+\begin{enumerate}
+  \item \textbf{现代代数几何并不要求所有概形都定义在“域”上}：概形论允许任意交换环或任意概形作为基底。例如代数簇可以定义在有限域上，算术曲面（如椭圆曲线的整模型）可以直接定义在 $\operatorname{Spec}\mathbb{Z}$ 上，相对微分 $\Omega^1_{X/S}$ 也可以在任意相对态射 $X \to S$ 上定义。事实上，$\operatorname{Spec}\mathbb{Z}$ 本身就已经是一个标准的一维算术概形。
+  \item \textbf{概形范畴中的乘积 $\operatorname{Spec}\mathbb{Z} \times \operatorname{Spec}\mathbb{Z}$ 是存在的}：由于任意交换环 $R$ 都唯一地接收一个环同态 $\mathbb{Z} \to R$（即 $\mathbb{Z}$ 是交换环范畴中的始对象），在经典概形范畴中以 $\operatorname{Spec}\mathbb{Z}$ 为底做纤维积，会得到
+  \[
+  \operatorname{Spec}\mathbb{Z} \times_{\operatorname{Spec}\mathbb{Z}} \operatorname{Spec}\mathbb{Z} \simeq \operatorname{Spec}\mathbb{Z}.
+  \]
+  它没有产生二维曲面（因为 $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z} \simeq \mathbb{Z}$），但这与“无法定义概形乘积”不是一回事。
+\end{enumerate}
+
+因此，更为准确、稳妥的定位是：$\operatorname{Spec}\mathbb{Z}$ 本身已经具有一维算术概形的结构；然而，传统代数几何通常是在给定基底概形之后研究相对几何性质。数学家希望进一步寻找一种更基础的几何框架，使整数环 $\mathbb{Z}$ 也能够被理解为某种“绝对基底”之上的几何对象，从而尝试获得类似“非平凡自乘积”或“绝对微分”的新结构。对一元体 $\mathbb{F}_1$ 的研究，正是这类尝试之一——\textbf{它并不是构造算术几何的必要前提，而是试图揭示数论深层几何结构的一条研究路线。}
+
+\section{Arakelov 几何与 Weil 猜想：从曲线 \texorpdfstring{$\zeta$}{ζ} 函数到 \texorpdfstring{$\zeta(s)$}{ζ(s)}}
+
+\subsection{Arakelov 几何与算术紧化的真正含义}
+仅由素数构成的 $\operatorname{Spec}\mathbb{Z}$ 在数论分析上还不完整：除了每个素数 $p$ 对应的 $p$-进赋范（有限素点），$\mathbb{Q}$ 还有一个对应实数绝对值的\textbf{无穷远素点（阿基米德位）}。\textbf{Arakelov 几何} \cite{arakelov1974} 的核心做法，是在阿基米德位置引入度量与解析数据，将有限素点上的代数结构与无穷远处的解析结构纳入统一的算术交叉理论框架。
+
+这种补充常被记作 $\overline{\operatorname{Spec}\mathbb{Z}}$ 并被描述为算术曲线的“Arakelov 紧化”，但必须强调：\textbf{阿基米德处的度量数据并不是普通概形中的闭点}，它不是普通代数几何意义下的概形紧化。不过，在赋值与高度的计算上，两者确有精确的类比：例如对有理数 $x = 6 = 2 \times 3$，它在有限素数处的 $p$-进赋范为 $|6|_2 = 1/2$、$|6|_3 = 1/3$、$|6|_p = 1$（$p \ge 5$），相乘得 $1/6$；只有补上无穷远处的普通绝对值 $|6|_\infty = 6$，才有乘积公式 $\prod_{v \le \infty} |6|_v = 1$（好比紧致曲线上所有函数的零极点阶数之和为 $0$）。
+
+\subsection{从有限域曲线 $\zeta$ 函数到黎曼 $\zeta(s)$ 的类比桥接}
+在此基础上，$\mathbb{F}_1$ 几何设想究竟如何将经典黎曼猜想与有限域上的 Weil、Deligne 定理联系起来？我们可以分三步看清这一经典类比：
+
+\begin{enumerate}
+  \item \textbf{局部 $\zeta$ 函数与有理性定理}：设 $C$ 是有限域 $\mathbb{F}_q$ 上的一条光滑射影曲线，记 $\#C(\mathbb{F}_{q^n})$ 为 $C$ 在扩域 $\mathbb{F}_{q^n}$ 上的有理点个数，定义局部 $\zeta$ 函数为
+  \[
+  Z(C, T) = \exp\left(\sum_{n=1}^{\infty} \frac{\#C(\mathbb{F}_{q^n})}{n} T^n\right).
+  \]
+  对于曲线，$Z(C, T)$ 必为有理函数 $P(T)/Q(T)$（其中 $Q(T) = (1-T)(1-qT)$）——这一结论最早由 F. K. Schmidt（1931）利用曲线上的 Riemann--Roch 定理证明 \cite{schmidt1931}；随后 Dwork（1960）利用 $p$-进分析证明了任意高维代数簇的有理性 \cite{dwork1960}。例如射影直线 $\mathbb{P}^1$ 在 $\mathbb{F}_{q^n}$ 上恒有 $q^n+1$ 个点，代入可得 $Z(\mathbb{P}^1, T) = \frac{1}{(1-T)(1-qT)}$（分子 $P(T)=1$）；若是椭圆曲线 $E/\mathbb{F}_q$，分子则为二次多项式 $P(T) = 1 - a_q T + qT^2$。
+  \item \textbf{Weil 定理与 Deligne 定理（有限域黎曼猜想）}：针对有限域上的曲线（对应第 $1$ 阶上同调 $H^1$），Weil（1948）证明了分子多项式 $P(T) = 0$ 的所有根都满足 $|T| = q^{-1/2}$ \cite{weil1948}。做变量代换 $T = q^{-s}$ 并记 $\zeta_C(s) := Z(C, q^{-s})$，则 $|T| = q^{-1/2}$ 等价于 $\operatorname{Re}(s) = 1/2$——零点全部落在临界线上。此后，Deligne（1974）将黎曼猜想部分推广至任意 $d$ 维光滑射影簇 \cite{deligne1974}（一般混合层与完整理论于 Weil II \cite{deligne1980} 完成）：一般高维簇的 $\zeta$ 函数拆分为多个上同调因子 $P_i(T)$，其根满足 $|T| = q^{-i/2}$（等价于特征值满足 $|\alpha_{ij}| = q^{i/2}$）；当 $i=1$（曲线）时即还原为 Weil 的 $q^{-1/2}$。
+  \item \textbf{闭点欧拉乘积与 $\operatorname{Spec}\mathbb{Z}$ 的形式对接}：将 $\zeta_C(s)$ 改写为遍历曲线 $C$ 上所有闭点 $x \in C$ 的乘积形式：
+  \[
+  \zeta_C(s) = \prod_{x \in C} \frac{1}{1 - |k(x)|^{-s}},
+  \]
+  其中 $|k(x)|$ 为点 $x$ 处剩余域的大小。形式上把 $C$ 替换为 $\operatorname{Spec}\mathbb{Z}$，闭点正是全体素数 $p$，剩余域 $\mathbb{F}_p$ 的大小为 $p$，代入上式便对应于经典的\textbf{黎曼 $\zeta$ 函数}：
+  \[
+  \zeta(s) = \prod_{p} \frac{1}{1 - p^{-s}}.
+  \]
+\end{enumerate}
+
+这正是 Yuri Manin（1990 年代关于 $\mathbb{F}_1$ 与绝对动机的设想 \cite{manin1995}）与 Alain Connes 多年来探索的启发式路线 \cite{mo23394}。
+
+\takeaway{历史上的根本障碍}{正如 James Borger 在 2010 年 MathOverflow 讨论中指出的，当时 $\mathbb{F}_1$ 几何几乎尚未产生实质性的经典定理与直接应用；同帖中的另一条评论（Javier）进一步指出，在当时考虑的若干主要 $\mathbb{F}_1$ 几何框架下，$\operatorname{Spec}\mathbb{Z}$ 的有限型（finite type）性与 $\mathbb{F}_1$ 光滑性的定义仍然存在明显困难——而有限型与光滑性恰恰是 Weil 与 Deligne 证明所依赖的前提 \cite{mo23394}。}
+
+\section{Drinfeld Shtuka 理论}
+
+\subsection{Frobenius 映射、半线性结构与正式定义}
+在有限域曲线的算术研究中，Vladimir Drinfeld 在 1970 年代发明了 \textbf{Shtuka}（俄语 штука，意为“东西 / 玩意儿”，法语拼作 \textit{chtouca}）。结合 David Goss 的综述 \cite{goss2003} 与现代代数几何的规范表述，其核心机制如下：
+
+\begin{enumerate}
+  \item \textbf{Frobenius 映射的半线性结构}：在特征 $p$ 下，Frobenius 映射 $F(x) = x^p$ 同时满足加法线性 $F(x+y)=F(x)+F(y)$ 与乘法同态 $F(xy)=F(x)F(y)$。尽管它受到数学物理中 KdV 方程（Krichever 利用复微分算子 $d/dt$ 与曲线上层的对应关系 \cite{krichever1977}）的启发，但\textbf{它并非真正意义上的微分算子}：真正的导数 $D$ 必须满足 Leibniz 法则 $D(xy)=xD(y)+yD(x)$ 且在特征 $p$ 下有 $D(x^p)=0$，而 $F(x^p)=x^{p^2}$。Frobenius 映射所产生的是一种不同于经典微分的\textbf{半线性结构}。
+  \item \textbf{Shtuka 的正式数学定义框架}：设 $X$ 为定义在有限域 $\mathbb{F}_q$ 上的光滑射影曲线，$S$ 为任意一个 $\mathbb{F}_q$-概形（参数空间），记 $\mathrm{Frob}_S$ 为 $S$ 上的 $q$-次弗罗贝尼乌斯自态射（在 $\mathbb{F}_q$-概形上因 $c^q=c$ 故为 $\mathbb{F}_q$-态射），并令
+  \[
+  \Phi := \mathrm{id}_X \times \mathrm{Frob}_S : X \times_{\mathbb{F}_q} S \longrightarrow X \times_{\mathbb{F}_q} S
+  \]
+  表示仅作用在参数空间 $S$ 上的部分 $q$-弗罗贝尼乌斯态射。那么，定义在 $S$ 上、带两个修改点（称为“腿”，legs，即两个态射 $x_0, x_\infty: S \to X$）的秩 $d$ \textbf{Shtuka}，是由 $X \times_{\mathbb{F}_q} S$ 上的一个秩 $d$ 向量丛 $\mathcal{E}$、其 Frobenius 拉回 $\Phi^*\mathcal{E}$，以及在两条腿（图像 $\Gamma_{x_0}, \Gamma_{x_\infty}$）之外给定的同构
+  \[
+  \Phi^*\mathcal{E} \;\cong\; \mathcal{E} \quad (\text{away from the two legs } \Gamma_{x_0} \cup \Gamma_{x_\infty})
+  \]
+  所构成的对象（常拆解为通过中间向量丛 $\mathcal{E}'$ 连接的两个单射 $\mathcal{E} \hookrightarrow \mathcal{E}' \hookleftarrow \Phi^*\mathcal{E}$；两个包含映射的核均为零，真正携带修改信息的是它们的\textbf{余核}（cokernel）：$\mathcal{E}'/\Phi^*\mathcal{E}$ 支在零腿 $\Gamma_{x_0}$ 上，$\mathcal{E}'/\mathcal{E}$ 支在极腿 $\Gamma_{x_\infty}$ 上，二者在各自支集上均局部自由、秩为 $1$）。
+  \item \textbf{Drinfeld 模与 Langlands 对应}：当底曲线取 $X = \mathbb{P}^1_{\mathbb{F}_q}$、参数空间取一点 $S = \operatorname{Spec} L$ 且将极腿固定在 $\infty$ 时，秩 $d$ \textbf{Drinfeld 模} \cite{drinfeld1974} 所对应的正是秩 $d$ Shtuka 的一种特殊情形。以 $\mathbb{F}_q[\theta]$ 上最简单的秩 $1$ Drinfeld 模——Carlitz 模 $C_\theta = \theta + \tau$ 为例（注意区分 Drinfeld 模的特征参数 $\theta$ 与曲线坐标 $t$），它在一种常用约定下对应的 Shtuka 体现为由函数 $f = t - \theta$ 给出的修改，零点在 $t=\theta$、极点在 $\infty$ \cite{goss2003}。通过研究曲线上全体 Shtuka 构成的模空间，Drinfeld（针对 $GL_2$ \cite{drinfeld1977, drinfeld1983}）、Laurent Lafforgue（针对一般 $GL_n$ \cite{lafforgue2002}）以及 Vincent Lafforgue（针对一般约化群建立“自守形式 $\to$ Galois 参数”方向 \cite{vlafforgue2018}）推进了函数域上的整体朗兰兹纲领。
+\end{enumerate}
+
+\section{Scholze 的 \texorpdfstring{$p$}{p}-adic Shtuka 与 \texorpdfstring{$\operatorname{Spec}\mathbb{Z}$}{Spec Z} 构想}
+
+将特征 $p$ 的 Shtuka 理论推广至混合特征（数域）领域，是近十余年算术几何最重要的前沿方向之一，但必须严格区分\textbf{已经建立的局部理论}与\textbf{仍属研究纲领的全局构想} \cite{scholze2018}：
+
+\begin{itemize}
+  \item \textbf{已建立的混合特征局部理论}：在 Peter Scholze 及其合作者建立的 $p$-adic 几何（类完美空间、diamonds 与 Fargues--Fontaine 曲线）中，混合特征下的局部 $p$-adic Shtuka 理论已经取得实质性进展，例如相对于 $\operatorname{Spf}\mathbb{Z}_p$ 的结构及其与志村簇、局部 Langlands 对应的联系。
+  \item \textbf{仍属研究纲领的全局构想}：至于将整个数域的上同调统一理解为“相对于 $\operatorname{Spec}\mathbb{Z}$ 的 Shtuka”（同时涵盖所有素数 $p$ 与阿基米德无穷远位），则是一个远未完成的宏大设想。Scholze 在 2018 年国际数学家大会（ICM）报告的第 9 节中明确将其作为值得探索的未来研究方向 \cite{scholze2018}，而非已经建立的全局理论。
+\end{itemize}
+
+\section{2026 年的 Absolute Shtuka 声明与事实边界}
+
+\subsection{声明内容与概念推测}
+在 2026 年 12 月之前，数学文献中并不存在“absolute shtuka”这一标准术语 \cite{mo518553}。该词出自 Anthropic 数学家 Levent Alp\"oge 于 2026 年 12 月 7 日的公开声明 \cite{peakmath2026}：他宣称与一位匿名合作者借助 AI（Claude）获得了若干重大数学结果，列出的项目包括 $abc$ 猜想、有效 Roth 定理、有效 Mordell 猜想、Vojta 猜想、有效 Zilber--Pink 结果、一个被称为“absolute shtuka”的\textbf{可信候选概念（plausible candidate）}，以及 \textbf{ERH}（Extended Riemann Hypothesis，即针对一般数域 Dedekind $\zeta$ 函数的扩大黎曼猜想）、Artin 与 Dedekind 相关结果。
+
+由于具体定义尚未公开，外界只能作谨慎推测 \cite{mo518553}：
+\begin{itemize}
+  \item Alp\"oge 在说明中称该候选概念“在精神上归功于 Peter Scholze 及其合作者”，外界推测其或许与 Scholze 设想的“相对于 $\operatorname{Spec}\mathbb{Z}$ 的 shtuka”存在关联。
+  \item 从 Manin 的绝对动机 \cite{manin1995} 以及部分 $\mathbb{F}_1$ 几何研究的术语传统来看，“absolute”可能意味着一种不再依赖传统基底、甚至试图在 $\mathbb{F}_1$ 意义下构造（或结合 Arakelov 视角）的几何框架；不过，由于定义未公开，这一解释目前仍然属于推测。
+  \item 值得特别指出的是，在 MathOverflow 的在线讨论材料 \cite{mo518553} 中，有学者提出了一个关键质疑：在函数域上，shtuka 主要服务于朗兰兹纲领，对于 $abc$ 这类丢番图问题的函数域版本（Mason--Stothers 定理）并无直接帮助；因此，一个新的 shtuka 概念何以能同时导出 $abc$ 猜想与 ERH，仍是外界最核心的疑问之一。
+\end{itemize}
+
+\subsection{当前检验状态与审慎评估}
+结合公开信息及 2026 年 12 月 9 日 Michael O. Rubinstein 组织的分析报告 \textit{Forty-one statements and a missing definition} \cite{fortyone2026}，必须明确两点事实边界：
+
+\begin{enumerate}
+  \item \textbf{尚未公开定义与证明}：截至 2026 年 12 月 10 日，Alp\"oge 已公开发布若干 Lean 形式化文件，其中包括 $41$ 个定理陈述文件，但\textbf{这些文件仅包含陈述而尚未提供相应的完整证明}。更重要的是，作为核心的“absolute shtuka”候选概念尚未公开具体定义，也没有相应的正式构造文件 \cite{fortyone2026, mo518553}。因此，目前不能将这些声明视为已经经过 Lean 验证或数学界独立验证的定理。
+  \item \textbf{若未来成立，魔法背后必有苦工（推测）}：呼应本文开篇 Atiyah 对 Serre 所言——倘若未来真的存在这样一个能统一导出 $abc$ 猜想与 ERH 的优雅定义，按数学史的规律推测，它也绝不会平白绕过问题本身的难度，而是必须把高度理论、辅助多项式与精密解析估计等艰苦工作，提前证明并封装进那个“正确定义”的合法性之中。
+\end{enumerate}
+
+\section{总结：认识层次对照与“正确定义”的含义}
+
+纵观从 $\mathbb{F}_1$ 到 Shtuka 的思想演变，核心主线可以概括为
+\[
+\mathbb{F}_1 \;\longrightarrow\; \text{算术几何（Arakelov）} \;\longrightarrow\; \text{Shtuka} \;\longrightarrow\; \text{Absolute Shtuka（未验证构想）}。
+\]
+其中最后一个箭头目前仅代表研究构想与未验证声明，而非已经打通的理论延伸。表~\ref{tab:summary} 按认识层次对全篇核心概念作出区分。
+
+\begin{table}[!htbp]
+\centering
+\caption{核心概念的理论层次与当前状态对照}
+\label{tab:summary}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{概念 / 理论} & \textbf{当前层次} & \textbf{核心角色与现状说明} \\
+\midrule
+Arakelov 几何 & 成熟理论 & 在阿基米德位引入度量与解析数据，建立算术交叉理论框架。 \\
+Shtuka（Drinfeld） & 成熟理论 & 曲线上带有 $\Phi^*\mathcal{E} \cong \mathcal{E}$ 结构的向量丛，驱动函数域 $GL_n$ 及部分约化群朗兰兹对应。 \\
+一元体 $\mathbb{F}_1$ & 发展中纲领 & 弱化加法的虚拟基底尝试，旨在探索 $\operatorname{Spec}\mathbb{Z}$ 的绝对基底，非算术几何之必要前提。 \\
+$\operatorname{Spec}\mathbb{Z}$ 上 Shtuka & 发展中纲领 & 局部 $p$-adic Shtuka 已建立；全局 $\operatorname{Spec}\mathbb{Z}$ 理论仍属 Scholze 2018 年提出的愿景。 \\
+Absolute Shtuka & 未验证声明 & 2026 年 12 月 Alp\"oge 提出的候选概念，尚未公开定义与证明文件，待学界检验。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\appendix
+\section{附录：\texorpdfstring{$GL_2(\mathbb{F}_q)$}{GL₂(F\_q)} 的 Bruhat 分解与群阶验证}
+\label{app:bruhat}
+
+为便于读者具体核验正文第 2.1 节的 $[n]_q!$ 公式，此处给出 $n=2$ 时的 Bruhat 分解与群阶计算。设 $B = B(\mathbb{F}_q)$ 为可逆上三角矩阵群，$S_2$ 嵌入为置换矩阵群 $\{I, w_0\}$，其中 $w_0 = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$。对任意可逆矩阵 $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) \in GL_2(\mathbb{F}_q)$：若 $c=0$，则 $M \in B I B$；若 $c \neq 0$，则可验证分解
+\[
+\begin{pmatrix} 1 & a/c \\ 0 & 1 \end{pmatrix}
+\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\begin{pmatrix} c & d \\ 0 & b - ad/c \end{pmatrix}
+= \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in B w_0 B,
+\]
+从而 $GL_2(\mathbb{F}_q) = B I B \sqcup B w_0 B$。进一步对一般 $n$，将矩阵群大小 $|GL_n(\mathbb{F}_q)| = \prod_{i=0}^{n-1}(q^n - q^i) = q^{\frac{n(n-1)}{2}}(q-1)^n [n]_q!$ 与上三角矩阵群大小 $|B(\mathbb{F}_q)| = (q-1)^n q^{\frac{n(n-1)}{2}}$ 相除，即得商集大小 $|GL_n(\mathbb{F}_q)/B(\mathbb{F}_q)| = [n]_q!$。
+
+\begin{thebibliography}{99}
+\bibitem{dedekindweber1882} R. Dedekind and H. Weber, \textit{Theorie der algebraischen Functionen einer Ver\"anderlichen}, J. Reine Angew. Math. 92 (1882), 181--290. \url{https://eudml.org/doc/148492}
+\bibitem{schmidt1931} F. K. Schmidt, \textit{Analytische Zahlentheorie in K\"orpern der Charakteristik $p$}, Math. Z. 33 (1931), 1--32.
+\bibitem{weil1948} A. Weil, \textit{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Hermann, Paris (1948).
+\bibitem{tits1957} J. Tits, \textit{Sur les analogues alg\'ebriques des groupes semi-simples complexes}, Colloque d'alg\`ebre sup\'erieure, Bruxelles (1957), 261--289. \url{https://www.semanticscholar.org/paper/Sur-les-analogues-alg%C3%A9briques-des-groupes-complexes-Tits/d3c846140be79e30c77d1b2e3763ee2d0268779a}
+\bibitem{dwork1960} B. Dwork, \textit{On the rationality of the zeta function of an algebraic variety}, Amer. J. Math. 82 (1960), 631--648.
+\bibitem{deligne1974} P. Deligne, \textit{La conjecture de Weil. I}, Publ. Math. IH\'ES 43 (1974), 273--307.
+\bibitem{deligne1980} P. Deligne, \textit{La conjecture de Weil. II}, Publ. Math. IH\'ES 52 (1980), 137--252.
+\bibitem{arakelov1974} S. Yu. Arakelov, \textit{Intersection theory of divisors on an arithmetic surface}, Math. USSR-Izv. 8 (1974), 1167--1180.
+\bibitem{drinfeld1974} V. G. Drinfeld, \textit{Elliptic modules}, Math. USSR-Sb. 23 (1974), 561--592.
+\bibitem{drinfeld1977} V. G. Drinfeld, \textit{Proof of the global Langlands conjecture for $GL(2)$ over a function field}, Funct. Anal. Appl. 11 (1977), 223--225. \url{https://www.mathnet.ru/eng/faa2090}
+\bibitem{drinfeld1983} V. G. Drinfeld, \textit{Two-dimensional $l$-adic representations of the fundamental group of a curve over a finite field and automorphic forms on $GL(2)$}, Amer. J. Math. 105 (1983), 85--114.
+\bibitem{krichever1977} I. M. Krichever, \textit{Integration of nonlinear equations by the methods of algebraic geometry}, Funct. Anal. Appl. 11 (1977), 12--26.
+\bibitem{stothers1981} W. W. Stothers, \textit{Polynomial identities and Hauptmoduln}, Quart. J. Math. Oxford Ser. (2) 32 (1981), 349--370.
+\bibitem{mason1984} R. C. Mason, \textit{Diophantine Equations over Function Fields}, London Math. Soc. Lecture Note Ser. 96, Cambridge Univ. Press (1984).
+\bibitem{manin1995} Yu. I. Manin, \textit{Lectures on zeta functions and motives (according to Deninger and Kurokawa)}, Ast\'erisque 228 (1995), 121--163. \url{https://www.numdam.org/item/AST_1995__228__121_0/}
+\bibitem{lafforgue2002} L. Lafforgue, \textit{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. 147 (2002), 1--241.
+\bibitem{goss2003} D. Goss, \textit{What Is... a Shtuka?}, Notices of the AMS 50, No. 1 (2003), 36--37.
+\bibitem{lorscheid2018} O. Lorscheid, \textit{$\mathbb{F}_1$ for everyone}, Jahresber. Dtsch. Math.-Ver. 120 (2018), 83--116. \url{https://arxiv.org/pdf/1801.05337}
+\bibitem{vlafforgue2018} V. Lafforgue, \textit{Chtoucas pour les groupes r\'eductifs et param\'etrisation de Langlands globale}, J. Amer. Math. Soc. 31 (2018), 719--891. \url{https://arxiv.org/abs/1209.5352}
+\bibitem{scholze2018} P. Scholze, \textit{$p$-adic geometry}, Proc. ICM 2018, pp. 899--933 (arXiv:1712.03708). \url{https://arxiv.org/abs/1712.03708}
+\bibitem{mo23394} MathOverflow Discussion (在线讨论材料), \textit{Applications of algebraic geometry over a field with one element} (2010--2016). \url{https://mathoverflow.net/questions/23394/applications-of-algebraic-geometry-over-a-field-with-one-element}
+\bibitem{peakmath2026} A. Holmstrom, \textit{The field with one element discovered?!!?}, PeakMath (Dec 8, 2026). \url{https://www.peakmath.org/the-field-with-one-element-discovered/}
+\bibitem{fortyone2026} M. O. Rubinstein (org.), Claude, AGY, and Codex, \textit{Forty-one statements and a missing definition} (Dec 9, 2026). \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}
+\bibitem{mo518553} MathOverflow Discussion (在线讨论材料), \textit{Would a shtuka over Spec Z prove effective results in number theory?} (Dec 2026). \url{https://mathoverflow.net/questions/518553/would-an-absolute-shtuka-prove-effective-results-in-number-theory}
+\end{thebibliography}
+
+\end{document}

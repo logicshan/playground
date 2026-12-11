@@ -1,0 +1,961 @@
+% !TEX program = xelatex
+% 注意：本文件不用 ctex/xeCJK，两个汉字之间的源码换行会变成空格。
+% 正文里同一段的中文已接成一行；以后编辑时，两个汉字之间不要换行。
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex} \usepackage{fontspec} \usepackage{babel} \babelprovide[import, main]{chinese} \babelfont{rm}[AutoFakeSlant=0.2]{Noto Serif CJK SC} \babelfont{sf}{Noto Sans CJK SC} \babelfont{tt}{Noto Sans Mono CJK SC}
+
+\ifxetex \XeTeXlinebreaklocale "zh" \XeTeXlinebreakskip = 0pt plus 1pt \fi
+
+\usepackage[a4paper,margin=22mm]{geometry} \usepackage{amsmath,amssymb,amsthm,mathtools} \usepackage{booktabs} \usepackage{tikz} \usepackage{xcolor} \definecolor{primary}{RGB}{25,68,122} \usepackage{hyperref} \hypersetup{ colorlinks=true, linkcolor=primary, citecolor=primary, urlcolor=primary, bookmarksnumbered } \def\UrlBreaks{\do\/\do-\do_\do.\do?\do&\do=\do:\do~}
+
+\usepackage{indentfirst} \linespread{1.3} \setlength{\emergencystretch}{5em} \renewcommand{\arraystretch}{1.25} \setlength{\parskip}{6pt plus 2pt minus 1pt} \setlength{\parindent}{2em}
+% 页眉不要把节标题全大写（article 的 headings 样式默认 \MakeUppercase）。
+% 注意：这里必须用 \markright——\markboth{标题}{} 在新版 LaTeX 下会让页眉为空
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+\theoremstyle{definition} \newtheorem{definition}{定义}[section] \newtheorem{example}[definition]{例} \theoremstyle{plain} \newtheorem{theorem}[definition]{定理} \newtheorem{proposition}[definition]{命题} \theoremstyle{remark} \newtheorem*{remark}{注}
+
+% ---------- 作图用的颜色与命令 ----------
+\usetikzlibrary{calc}
+\colorlet{cF}{blue!75!black}   % 旗 F=(p,L)
+\colorlet{cG}{red!75!black}    % 旗 F'=(p',L')
+\colorlet{cA}{green!50!black}  % 公寓
+% (1) 六种相对位置的小图
+\newcommand{\Fpt}[1]{\fill[cF] #1 circle (2.3pt);}
+\newcommand{\Gpt}[1]{\fill[cG] #1 circle (2.3pt);}
+\newcommand{\FGpt}[1]{\fill[cF] #1 circle (2.3pt); \draw[cG,thick] #1 circle (4pt);}
+\newcommand{\FGline}[2]{\draw[cF,very thick] #1 -- #2; \draw[cG,very thick,dash pattern=on 4pt off 4pt] #1 -- #2;}
+\newcommand{\panel}[1]{\draw[gray!40,rounded corners] (0,0) rectangle (3.6,2.6); \node[align=center] at (1.8,-0.55) {#1};}
+% (2) 公寓（三角形）中的旗：三点 p,x,y；三线 L=px, M=py, N=xy
+\newcommand{\triBase}{%
+  \draw[gray!30,rounded corners] (-0.55,-0.85) rectangle (2.15,1.85);
+  \coordinate (p) at (0,0); \coordinate (x) at (1.6,0); \coordinate (y) at (0.8,1.3);
+  \coordinate (La) at (-0.3,0);      \coordinate (Lb) at (1.9,0);
+  \coordinate (Ma) at (-0.16,-0.26); \coordinate (Mb) at (0.96,1.56);
+  \coordinate (Na) at (1.76,-0.26);  \coordinate (Nb) at (0.64,1.56);
+  \draw[gray!45,thick] (La)--(Lb) (Ma)--(Mb) (Na)--(Nb);
+  \foreach \v in {p,x,y} {\fill[gray!60] (\v) circle (1.5pt);}
+  \begin{scope}[every node/.style={font=\scriptsize,text=gray!60!black}]
+    \node[below left]  at (p) {$p$};
+    \node[below right] at (x) {$x$};
+    \node[above right] at (y) {$y$};
+    \node[below] at (0.8,0)    {$L$};
+    \node[left]  at (0.4,0.65) {$M$};
+    \node[right] at (1.2,0.65) {$N$};
+  \end{scope}}
+\newcommand{\Fl}[1]{\draw[cF,very thick] (#1a)--(#1b);}
+\newcommand{\Gl}[1]{\draw[cG,very thick] (#1a)--(#1b);}
+\newcommand{\FGl}[1]{\draw[cF,very thick] (#1a)--(#1b); \draw[cG,very thick,dash pattern=on 3pt off 3pt] (#1a)--(#1b);}
+\newcommand{\Fp}[1]{\fill[cF] (#1) circle (2.2pt);}
+\newcommand{\Gp}[1]{\fill[cG] (#1) circle (2.2pt);}
+\newcommand{\FGp}[1]{\fill[cF] (#1) circle (2.2pt); \draw[cG,thick] (#1) circle (3.8pt);}
+
+\newcommand{\F}{\mathbb{F}} \newcommand{\R}{\mathbb{R}} \newcommand{\Q}{\mathbb{Q}} \newcommand{\Z}{\mathbb{Z}} \DeclareMathOperator{\GL}{GL} \DeclareMathOperator{\SL}{SL} \DeclareMathOperator{\Stab}{Stab}
+
+\title{\textbf{\color{primary}旗、Coxeter 群与 Weyl 群}\\[4pt]
+\large 读 Tits 建筑之前需要弄清的三个概念} \author{} \date{}
+
+\begin{document}
+\maketitle
+
+\section*{导读：三者在建筑中的位置}
+
+Tits 建筑（building）是一种组合几何空间，用来“几何化”李型群，例如 $\GL_n(k)$，其中 $k$ 可以是任意域，包括有限域。建筑由许多“房间”（chamber）拼成，并被许多“公寓”（apartment）覆盖。三个概念各管一件事：
+\begin{itemize}
+  \item \textbf{旗（flag）}：对 $\GL_n(k)$ 来说，建筑的\emph{房间就是完全旗}，更一般的单形就是一般的旗。
+  \item \textbf{Coxeter 群}：由“反射”生成的群。 \emph{每一套公寓都是一个 Coxeter 复形}，形状由 Coxeter 群决定。
+  \item \textbf{Weyl 群}：从李群或代数群内部自然产生的 Coxeter 群。对 $\GL_n$ 来说它就是对称群 $S_n$。它\emph{度量两个房间（两个旗）的相对位置}。
+\end{itemize}
+\noindent 一句话记住：\textbf{房间是旗，公寓是 Coxeter 复形，Weyl 群是群 $G$ 自带的那个 Coxeter 群。}
+
+\medskip
+\noindent 全文路线图：
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  nd/.style={draw=gray!70,rounded corners=10pt,fill=gray!8,align=center,minimum width=2.8cm,minimum height=1.15cm,inner sep=3pt},
+  ar/.style={->,thick,shorten >=2pt,shorten <=2pt},
+  lb/.style={font=\footnotesize,inner sep=2pt}]
+  \node[nd] (cox) at (0,2.5)    {Coxeter 群\\[-1pt]{\footnotesize 抽象反射群}};
+  \node[nd] (wey) at (5.2,2.5)  {Weyl 群\\[-1pt]{\footnotesize $N_G(T)/T$}};
+  \node[nd] (grp) at (10.4,2.5) {李型群 $G$\\[-1pt]{\footnotesize 如 $\GL_n(k)$}};
+  \node[nd] (flg) at (0,0)      {旗\\[-1pt]{\footnotesize 子空间递增链}};
+  \node[nd] (apt) at (5.2,0)    {公寓\\[-1pt]{\footnotesize 平坦的反射镶嵌}};
+  \node[nd,draw=cF,fill=cF!8] (bld) at (10.4,0) {Tits 建筑\\[-1pt]{\footnotesize 公寓粘合而成}};
+  \draw[ar] (cox) -- node[lb,above] {晶体型特例} (wey);
+  \draw[ar] (grp) -- node[lb,above] {取 $N_G(T)/T$} (wey);
+  \draw[ar] (wey) -- node[lb,right] {Coxeter 复形} (apt);
+  \draw[ar] (flg) -- node[lb,above] {完全旗即房间} (apt);
+  \draw[ar] (apt) -- node[lb,above] {沿房间粘合} (bld);
+  \draw[ar] (grp) -- node[lb,right] {作用于其上} (bld);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{背景：建筑是为什么而发明的}
+\paragraph{名称。}“建筑”是 Jacques Tits（1930--2021）起的名字，法文原文是 immeuble（楼房），配套的术语 appartement（公寓）、chambre（房间）也取自房地产。英文译作 building、apartment、chamber；中文有“建筑”“厦”“楼房”等译法，本文统一用“建筑”。
+
+\paragraph{动机一：给群找几何。}19 世纪的射影几何已经说明，$\GL_n(k)$ 可以通过它在射影空间上的作用来理解：点、线、旗等几何对象的稳定子正是群的重要子群（如 $B$ 和抛物子群），几何关系则对应子群之间的关系。正交群、辛群也有类似的几何，即二次型或辛形式的迷向子空间。但 $G_2,F_4,E_6,E_7,E_8$ 这些例外群没有像正交群、辛群那样由一个双线性型的迷向子空间直接给出的几何。Tits 在 1950 年代反过来做：不从几何出发，而从群出发，把抛物子群当作几何对象，把子群之间的包含关系当作“关联”，对所有这些群统一地造出几何。对 $\GL_n$ 这样造出来的，正是旗的几何。
+
+\paragraph{动机二：有限单群。}Chevalley 在 1955 年对每个复单李代数和每个域 $k$ 构造了群 $G(k)$，后来 Steinberg、Suzuki、Ree 又补充了“扭曲”的版本。取 $k=\F_q$，得到大量有限单群，称为\textbf{李型群}。按有限单群分类定理，非交换有限单群除交错群和 26 个散在单群以外，都是李型群。Tits 发现这些群有共同的结构，即 BN 对（1962 年，见第 4 节），而 BN 对的几何化身就是建筑。
+
+\paragraph{之后的发展。}
+\begin{itemize}
+  \item 1960 年代，Tits 给出建筑的公理化定义（第 4 节给出的是简化版）。
+  \item 1974 年，Tits 在专著 \emph{Buildings of Spherical Type and Finite BN-Pairs} 中证明：不可约、厚（每面墙被至少三个房间共享）的球型（$W$ 有限）建筑，若秩至少为 3，基本上都来自代数群或其变体（如除环上的典型群）。秩 2 的情况完全不同：例如非 Desargues 射影平面的旗也构成 $A_2$ 型建筑，但它不能由任何 $\mathbb P^2(D)$ 得到（附录~\ref{sec:projplane}）。
+  \item 1972 年起，Bruhat 与 Tits 把这套想法用到 $p$-进域上的群：公寓变成欧氏空间的镶嵌，即仿射 Coxeter 复形。这就是 Bruhat--Tits 建筑（第 4 节“仿射情形一瞥”）。
+  \item 2008 年，Tits 与 J.~G.~Thompson 共获 Abel 奖，表彰他们在代数、特别是在塑造现代群论方面的深刻成就。
+\end{itemize}
+
+%=====================================================
+\section{旗（flag）}
+
+\subsection{定义}
+\begin{definition}
+设 $V$ 是域 $k$ 上的 $n$ 维向量空间。$V$ 中的一个\textbf{旗}是一串严格递增的非平凡子空间 \[ 0 \subsetneq V_1 \subsetneq V_2 \subsetneq \cdots \subsetneq V_r \subsetneq V . \] 若 $r=n-1$，即 $\dim V_i = i$ 对所有 $i$ 成立，就称为\textbf{完全旗}。
+\end{definition}
+
+“旗”这个名字来自画面感：一个点（旗杆底）在一条直线（旗杆）上，直线又在一个平面（旗面）里。
+
+\begin{remark}[约定与射影语言]
+\begin{itemize}
+  \item 不少书把旗写成 $0=V_0\subset V_1\subset\cdots\subset V_n=V$，把两端的 $0$ 和 $V$ 也写进去。它们在每个旗里都出现、不带信息，本文不写；两种写法说的是同一件事。
+  \item 旗中出现的维数集合 $\{\dim V_1,\dots,\dim V_r\}\subseteq\{1,\dots,n-1\}$ 称为它的\textbf{型}。完全旗的型是全集，型更小的称为\textbf{部分旗}。
+  \item $V$ 的 $d$ 维子空间就是射影空间 $\mathbb P(V)$ 中的 $(d-1)$ 维子空间。所以 $n=3$ 时一维、二维子空间分别是射影平面的点和线（附录~\ref{sec:projplane}）；$n=4$ 时，完全旗就是 $\mathbb P^3$ 中的“点 $\subset$ 线 $\subset$ 平面”。
+\end{itemize}
+\end{remark}
+
+\begin{example}[$n=3$，射影平面]
+$k^3$ 的一维子空间对应射影平面 $\mathbb{P}^2(k)$ 中的\emph{点}，二维子空间对应其中的\emph{直线}。所以 $k^3$ 的一个完全旗 $V_1\subset V_2$ 就是一对“点 $p$ 在直线 $L$ 上”，记作 $(p,L)$，其中 $p\in L$。射影平面的严格定义、直观解释和图形见附录~\ref{sec:projplane}。
+\end{example}
+
+\subsection{旗与群：\texorpdfstring{$G/B$}{G/B}} 标准完全旗是 $E_\bullet:\ \langle e_1\rangle \subset \langle e_1,e_2\rangle\subset\cdots$。可以验证：
+\begin{itemize}
+  \item $G=\GL_n(k)$ 在全体完全旗上\emph{传递}地作用，因为任意完全旗都可以选一组适配基底；
+  \item $E_\bullet$ 的稳定子群是\textbf{上三角矩阵群} $B$，称为 Borel 子群。
+\end{itemize}
+因此 \[ \{\text{完全旗}\} \;\longleftrightarrow\; G/B . \] 部分旗（不完全的旗）的稳定子群是包含 $B$（或其共轭）的“分块上三角”群，称为\textbf{抛物子群}。这条“旗 $\leftrightarrow$ 子群陪集”的对应，就是后面把群变成几何的出发点。
+
+\begin{example}[Fano 平面]\label{ex:fano}
+取 $k=\F_2$，$n=3$。$\mathbb{P}^2(\F_2)$ 是 Fano 平面：7 个点，7 条线，每条线上 3 个点。完全旗个数为 $7\times 3 = 21$。另一方面 $|\GL_3(\F_2)|=168$，$|B|=8$（对角元只能取 $1$，上方三个元任取），确实 $168/8=21$。
+\end{example}
+
+%=====================================================
+\section{从反射群到 Coxeter 群}
+
+\subsection{反射}\label{subsec:reflection} 在欧氏空间 $\R^n$ 中，关于法向量为 $\alpha$ 的超平面（镜面）$\alpha^\perp$ 的\textbf{反射}是 \[ s_\alpha(x) = x - \frac{2(x,\alpha)}{(\alpha,\alpha)}\,\alpha . \]
+\noindent\textbf{公式的几何含义。}把任意向量 $x$ 分解为平行于 $\alpha$ 的分量 $x_\parallel=\frac{(x,\alpha)}{(\alpha,\alpha)}\alpha$ 和落在镜面内的分量 $x_\perp=x-x_\parallel$。反射就是保留 $x_\perp$ 不变、把 $x_\parallel$ 反向：\[ s_\alpha(x) = x_\perp - x_\parallel = (x-x_\parallel)-x_\parallel = x - 2x_\parallel = x - \frac{2(x,\alpha)}{(\alpha,\alpha)}\,\alpha . \] 因此 $s_\alpha(\alpha)=-\alpha$，镜面内的向量 $v$ 保持不动（$s_\alpha(v)=v$），且 $s_\alpha^2=1$。若两个镜面夹角为 $\pi/m$，则两个反射的乘积是转角为 $2\pi/m$ 的旋转，阶为 $m$。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+  \draw[dashed,gray,thick] (-2.2,0) -- (3.0,0) node[right,gray!70!black] {镜面 $\alpha^\perp$};
+  \draw[dotted,gray] (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \draw[->,gray!70!black,thick] (0,0) -- (0,1.45) node[above] {法向量 $\alpha$};
+  \draw[->,cF,very thick] (0,0) -- (2.1,1.1) node[right] {$x=x_\perp+x_\parallel$};
+  \draw[->,cG,very thick] (0,0) -- (2.1,-1.1) node[right] {$s_\alpha(x)=x_\perp-x_\parallel$};
+  \draw[dotted,gray,thick] (2.1,1.1) -- (2.1,-1.1);
+  \node[right,font=\footnotesize,gray!70!black] at (2.1,0.55) {$+x_\parallel$};
+  \node[right,font=\footnotesize,gray!70!black] at (2.1,-0.55) {$-x_\parallel$};
+  \fill (0,0) circle (1.8pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{example}[正三角形的对称群]
+正三角形的对称群有 6 个元素，由两条对称轴的反射 $s,t$ 生成。两轴夹角为 $\pi/3$，所以 \[ s^2 = t^2 = 1,\qquad (st)^3 = 1 . \] 这三条关系已经足以完全确定这个群，它同构于 $S_3$。
+\end{example}
+
+Coxeter 在 1930 年代对欧氏空间中的有限反射群做了分类，并证明它们都有上面这种“只用两两乘积的阶”写出的表现。 Tits 把它抽象成公理定义。
+
+\begin{remark}[历史与正多面体]
+Coxeter 在 1934 年的论文 \emph{Discrete groups generated by reflections} 中分类了欧氏空间中由反射生成的有限群和离散群，并证明它们都有上述表现；1935 年他又反过来证明，凡是有这种表现的有限群，都是这些反射群。他的出发点之一是正多面体：正多面体的对称群由穿过中心的对称面上的反射生成。若正多面体的 Schläfli 符号是 $\{p,q\}$（每个面是正 $p$ 边形，每个顶点处有 $q$ 个面），它的对称群就是 Coxeter 图为三点链、两条边上分别取 $m=p$ 与 $m=q$ 的 Coxeter 群。例如：正四面体 $\{3,3\}$ 给出型 $A_3$，即 $S_4$，阶 24；正方体 $\{4,3\}$ 给出型 $B_3$，阶 48；正十二面体 $\{5,3\}$ 给出型 $H_3$，阶 120。Tits 在 1960 年代把它发展成一般理论，Bourbaki《李群与李代数》第 4--6 章（1968）作了系统整理。
+\end{remark}
+
+\subsection{定义}
+\begin{definition}[Coxeter 系]
+设 $S$ 是一个集合，对每对 $s\neq t\in S$ 给定 $m_{st}=m_{ts}\in\{2,3,4,\dots\}\cup\{\infty\}$。称 \[ W=\big\langle\, S \;\big|\; s^2=1,\ (st)^{m_{st}}=1 \ (s\ne t)\,\big\rangle \] 为 \textbf{Coxeter 群}，$(W,S)$ 为 \textbf{Coxeter 系}。$m_{st}=\infty$ 表示不加这条关系。 $|S|$ 称为\textbf{秩}。
+\end{definition}
+
+\textbf{Coxeter 图}：以 $S$ 为顶点；$m_{st}=2$（$s,t$ 交换）时不连线；$m_{st}=3$ 时连一条线； $m_{st}\ge 4$ 时连线并标上 $m_{st}$；$m_{st}=\infty$ 时连线并标 $\infty$。
+
+\begin{remark}
+抽象定义并没有失去“反射”的本意。Tits 证明了每个 Coxeter 群都可以忠实地实现为某个实向量空间上由（线性）反射生成的群。所以 Coxeter 群就是\emph{反射群的公理化}。
+\end{remark}
+
+\subsection{例子}
+\begin{enumerate}
+  \item \textbf{对称群 $S_n$（型 $A_{n-1}$）。}取 $s_i=(i\ i{+}1)$，$1\le i\le n-1$。则 $m_{s_is_{i+1}}=3$，$|i-j|\ge2$ 时 $m_{s_is_j}=2$。Coxeter 图是一条有 $n-1$ 个点的链。
+  \item \textbf{二面体群 $I_2(m)$。}即正 $m$ 边形的对称群，$S=\{s,t\}$，$m_{st}=m$，阶为 $2m$。注意记号：有些书把这个群记作 $D_m$ 或 $D_{2m}$，它与 Coxeter 型 $D_m$ 不是一回事。例如正五边形的对称群是 $I_2(5)$，阶为 10；型 $D_5$ 的 Coxeter 群阶为 $2^4\cdot5!=1920$。
+  \item \textbf{无限二面体群（型 $\widetilde A_1$）。}取 $m_{st}=\infty$。它可以实现为直线 $\R$ 上关于所有整点的反射生成的群。
+  \item \textbf{型 $\widetilde A_2$。}三个生成元，两两 $m=3$。它可以实现为平面上用正三角形密铺时，关于所有三角形边所在直线的反射生成的群（无限群）。
+\end{enumerate}
+
+\subsection{长度与 Coxeter 复形} \textbf{长度} $\ell(w)$ 是把 $w$ 写成生成元乘积所需的最少个数。在 $S_n$ 中，$\ell(w)$ 等于 $w$ 的逆序数。
+
+\textbf{Coxeter 复形} $\Sigma(W,S)$ 是 $W$ 的“几何化身”。它的
+\begin{itemize}
+  \item \textbf{房间} $\leftrightarrow$ $W$ 的元素；
+  \item 房间 $w$ 与 $ws$ 称为 \textbf{$s$-相邻}，它们共享一面“墙”；
+  \item 一般的单形 $\leftrightarrow$ 陪集 $wW_J$，其中 $J\subseteq S$，$W_J=\langle J\rangle$，包含关系反向：陪集越大，对应的单形越小；房间（极大单形）对应单点陪集 $wW_\emptyset=\{w\}$，空单形对应整个 $W$。
+\end{itemize}
+对有限反射群，这正是镜面把单位球面切成的那些胞腔。从房间 $1$ 走到房间 $w$，每次只穿过一面墙，最少要走 $\ell(w)$ 步。
+
+\begin{example}[$S_3$ 的 Coxeter 复形是六边形]
+在平面 $x_1+x_2+x_3=0$ 中，$S_3$ 的 3 条镜面线把单位圆切成 6 段弧。所以 Coxeter 复形是一个六边形： 6 条边是房间，6 个顶点分成两种类型交替出现（实心点是 $s$-型顶点，空心点是 $t$-型顶点；按惯例单形 $wW_J$ 的型记为 $S\setminus J$，所以 $s$-相邻的房间 $w,ws$ 共享的是空心的 $t$-型顶点）。
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+  \foreach \i in {0,...,5} { \coordinate (P\i) at (60*\i:1); }
+  \draw[thick] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+  \foreach \i in {0,2,4} { \fill (P\i) circle (2pt); }
+  \foreach \i in {1,3,5} { \draw[fill=white] (P\i) circle (2pt); }
+  \node at (30:1.15)  {$1$};
+  \node at (90:1.12)  {$s$};
+  \node at (150:1.18) {$st$};
+  \node at (210:1.22) {$sts$};
+  \node at (270:1.12) {$ts$};
+  \node at (330:1.15) {$t$};
+\end{tikzpicture}
+\end{center}
+相邻的边相差右乘一个生成元。最远的房间是 $sts=tst$，长度为 $3$。
+\end{example}
+
+%=====================================================
+\section{Weyl 群}
+
+\begin{remark}[历史与动机]
+Killing（1888--1890）和 É.~Cartan（1894）分类了复数域上的单李代数，根系就是在这项工作中出现的。Weyl 在 1925--1926 年研究紧李群的表示时用到这样一个事实：紧连通李群 $G$ 的每个元素都共轭于极大环面 $T$ 中的某个元素，而 $T$ 中两个元素在 $G$ 中共轭，当且仅当它们相差 $W=N_G(T)/T$ 的作用。所以研究在共轭下不变的函数（例如特征标）时，只需看 $T$ 上的 $W$-不变函数，连续群的问题就化成了“环面加一个有限群”的问题。Weyl 用这个想法导出了特征标公式和维数公式，这个有限群因此以他命名。直观地说，$W$ 就是“把共轭限制到 $T$ 上之后剩下的那部分对称”。
+\end{remark}
+
+\subsection{来源：根系} 研究半单李代数或李群时，Weyl 等人发现其结构可以由一个有限向量集合——\textbf{根系} $\Phi\subset\R^n$——来编码。根系满足若干公理，其中最关键的两条是（$s_\alpha$ 是第 \ref{subsec:reflection} 节定义的关于 $\alpha$ 的反射）： \[ s_\alpha(\Phi)=\Phi \quad(\forall\,\alpha\in\Phi), \qquad \frac{2(\beta,\alpha)}{(\alpha,\alpha)}\in\Z \quad(\forall\,\alpha,\beta\in\Phi). \] 此外还要求 $\Phi$ 有限、张成整个空间、且 $\alpha$ 的倍数中只有 $\pm\alpha$ 在 $\Phi$ 中；上面第二条中的整性条件正是后文晶体型判据（$m_{st}\in\{2,3,4,6\}$）的来源。
+\begin{definition}
+根系 $\Phi$ 的 \textbf{Weyl 群}是 $W(\Phi)=\langle s_\alpha : \alpha\in\Phi\rangle$。
+\end{definition}
+在代数群中有一个等价、更“内在”的定义：取极大环面 $T$，则 \[ W = N_G(T)/T . \]
+
+这里 $N_G(T)=\{g\in G : gTg^{-1}=T\}$ 是 $T$ 在 $G$ 中的\textbf{正规化子}（使 $T$ 整体不变的 $g$ 的全体）；\textbf{极大环面}是 $G$ 中按包含关系极大的环面（在 $\mathbb{C}$ 上同构于 $(\mathbb{C}^\times)^r$，对一般域 $k$ 上的 $\GL_n(k)$ 就是同构于 $(k^\times)^n$ 的对角矩阵群）；\textbf{置换矩阵}是每行每列恰有一个 $1$、其余元为 $0$ 的矩阵，即置换 $\sigma\in S_n$ 的矩阵实现 $(P_\sigma)_{ij}=\delta_{i,\sigma(j)}$，乘法对应置换的复合。选定极大环面 $T$ 在建筑中有双重作用：一方面通过 $N_G(T)/T$ 给出具体的 Weyl 群；另一方面，$T$ 逐点固定标准公寓中的每个房间（只伸缩基向量而不改变它们张成的子空间），把 $T$ 换成共轭环面 $gTg^{-1}$ 就等价于切换到另一套坐标系（另一间公寓）。
+
+\begin{example}[$G=\GL_n$]
+$T$ 是对角矩阵群，$N_G(T)$ 是单项式矩阵（每行每列恰有一个非零元）构成的群。于是 $N_G(T)/T\cong\{\text{置换矩阵}\}\cong S_n$。对应的根系是 $A_{n-1}=\{e_i-e_j: i\ne j\}$，反射 $s_{e_i-e_j}$ 的作用就是交换第 $i,j$ 个坐标。 $e_i-e_{i+1}$ 给出的生成元正是 $s_i=(i\ i{+}1)$。
+\end{example}
+
+\subsection{与 Coxeter 群的关系}
+\begin{theorem}
+每个 Weyl 群都是有限 Coxeter 群。反过来，一个有限 Coxeter 群是某个根系的 Weyl 群，当且仅当它是\textbf{晶体型}的，即所有 $m_{st}\in\{2,3,4,6\}$。
+\end{theorem}
+
+这里的 Weyl 群指有限根系的 Weyl 群；仿射 Weyl 群是无限的，见第~\ref{subsec:building} 节。
+
+有限不可约（Coxeter 图连通的）Coxeter 群的完整分类如下：
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+是 Weyl 群（晶体型） & $A_n,\ B_n(=C_n),\ D_n,\ E_6,\ E_7,\ E_8,\ F_4,\ G_2(=I_2(6))$ \\
+不是 Weyl 群 & $H_3,\ H_4,\ I_2(m)\ (m=5\text{ 或 }m\ge7)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+例如 $H_3$ 是正二十面体的对称群。它含有 $m=5$，与任何格都不相容（晶体学限制：格的对称中不可能出现 5 次旋转），所以不来自李群。
+
+\begin{remark}[晶体学条件从哪里来]
+设 $W$ 保持一个格 $\Lambda$（例如根系张成的格 $\Z\Phi$：由 $s_\alpha(\beta)=\beta-\frac{2(\beta,\alpha)}{(\alpha,\alpha)}\alpha$ 和整性条件，$W$ 把 $\Z\Phi$ 映到自身），$s,t$ 是两个镜面夹角为 $\pi/m$ 的反射。$st$ 在两个法向量张成的平面上是转角 $2\pi/m$ 的旋转，在其正交补上是恒等，所以它在 $\R^r$ 上的迹是 $2\cos(2\pi/m)+(r-2)$。另一方面 $st$ 保持 $\Lambda$，在 $\Lambda$ 的一组基下是整数矩阵，迹是整数。于是 $2\cos(2\pi/m)\in\Z$，即 $\cos(2\pi/m)\in\{0,\pm\tfrac12,\pm1\}$，所以 $m\in\{1,2,3,4,6\}$（$m=1$ 即 $s=t$）。这也是晶体学中“晶格只允许 2、3、4、6 次旋转对称”的原因。两面镜子\emph{平行}的情形（$m_{st}=\infty$）在有限群里不会出现，它只出现在无限的仿射 Weyl 群中，例如 $\widetilde A_1$ 中相邻整点处的两面镜子。
+\end{remark}
+
+\noindent 包含关系可以概括为： \[ \{\text{Weyl 群}\}\subsetneq\{\text{有限 Coxeter 群}\}\subsetneq\{\text{Coxeter 群}\}. \] 仿射 Weyl 群（如 $\widetilde A_1,\widetilde A_2$）是无限的 Coxeter 群，它们出现在 $p$-进群的建筑中。
+
+%=====================================================
+\section{三者汇合：Bruhat 分解、BN 对与建筑}
+
+\subsection{Bruhat 分解}
+\begin{theorem}[Bruhat 分解]
+$\displaystyle \GL_n(k)=\bigsqcup_{w\in S_n} B\,w\,B$，其中 $w$ 取遍置换矩阵，并且这个并是无交的。
+\end{theorem}
+直观上，这就是“行列 Gauss 消元”：用上三角矩阵从左右两边消元，任何可逆矩阵都能化成唯一的一个置换矩阵。
+
+\begin{example}[$\GL_2$]
+$\GL_2=B\sqcup BsB$，其中 $s=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。矩阵 $g$ 落在 $B$ 中当且仅当 $g_{21}=0$。 $k^2$ 中的完全旗就是直线，即 $\mathbb P^1(k)$ 中的点：$B$ 对应直线 $\langle e_1\rangle$ 本身，$BsB/B$ 对应其余直线。当 $k=\F_q$ 时，个数为 $1+q$。
+\end{example}
+
+\subsection{相对位置：Weyl 群度量两个旗}\label{subsec:relpos} 由 Bruhat 分解，两个完全旗 $F=gE_\bullet$、$F'=g'E_\bullet$ 之间有唯一的 $w\in W$ 使得 $g^{-1}g'\in BwB$。称 $\delta(F,F')=w$ 为它们的 \textbf{Weyl 距离}（相对位置）。具体地，它由维数表 $\big(\dim(V_i\cap V'_j)\big)_{i,j}$ 决定。
+
+\begin{example}[射影平面中两个旗的相对位置]\label{ex:relpos}
+\textbf{要说明什么。}第~\ref{subsec:relpos} 节用 Bruhat 分解抽象地定义了 Weyl 距离 $\delta$。本例取 $G=\GL_3(k)$，$W=S_3=\{1,s,t,st,ts,sts\}$，把 $\delta$ 翻译成射影平面上看得见的几何，说明三件事：
+\begin{enumerate}
+  \item \textbf{分类}：两个完全旗的相对位置恰有 6 种，与 $W$ 的 6 个元素一一对应。
+  \item \textbf{几何含义}：$\delta(F,F')$ 记录了从 $F$ 走到 $F'$ 的最短画廊每一步换的是什么，$\ell(\delta)$ 就是最少步数。Coxeter 关系 $sts=tst$ 表现为：一般位置下恰有两条最短画廊。
+  \item \textbf{计数}：当 $k=\F_q$ 时，与 $F$ 相对位置为 $w$ 的旗恰有 $q^{\ell(w)}$ 个，即 $|BwB/B|=q^{\ell(w)}$；对 $w$ 求和就得到完全旗的总数 $|G/B|$。
+\end{enumerate}
+
+\noindent\textbf{前提。}
+\begin{enumerate}
+  \item \textbf{维数取 $n=3$}：第~\ref{subsec:relpos} 节的定义对一般的 $n$ 都成立，本例只看 $n=3$，即 $G=\GL_3(k)$，$W=S_3$。一般 $n$ 的结论见本例末尾。
+  \item \textbf{域与空间}：$k$ 是任意域，$V=k^3$。结论 1、2 对任意域成立；只有结论 3 要求 $k=\F_q$ 是 $q$ 元有限域。
+  \item \textbf{射影平面}：$\mathbb P^2(k)$ 的\emph{点}是 $V$ 的一维子空间，\emph{线}是 $V$ 的二维子空间，“点 $p$ 在线 $L$ 上”（记作 $p\in L$）指 $p\subset L$。由维数公式 $\dim(U+U')=\dim U+\dim U'-\dim(U\cap U')$ 可得两条\textbf{关联公理}：两个不同的点恰在一条线上；两条不同的线恰交于一点。
+  \item \textbf{旗}：完全旗 $0\subsetneq V_1\subsetneq V_2\subsetneq V$ 记作 $(p,L)$，其中 $p=V_1$，$L=V_2$，所以总有 $p\in L$。\emph{固定}一个旗 $F=(p,L)$，让 $F'=(p',L')$ 跑遍全部完全旗。
+  \item \textbf{相邻}：两个不同的旗若线相同、点不同，称为 \textbf{$s$-相邻}（“换点不换线”）；若点相同、线不同，称为 \textbf{$t$-相邻}（“换线不换点”）。这里 $s=(1\,2)$，$t=(2\,3)$ 是 $S_3$ 的 Coxeter 生成元：作为置换矩阵（约定 $P_w e_a=e_{w(a)}$），$s$ 把标准旗 $E_\bullet=(\langle e_1\rangle,\langle e_1,e_2\rangle)$ 变成 $(\langle e_2\rangle,\langle e_1,e_2\rangle)$，只换了点；$t$ 把它变成 $(\langle e_1\rangle,\langle e_1,e_3\rangle)$，只换了线。
+  \item \textbf{乘积的读法}：$\delta$ 按第~\ref{subsec:relpos} 节定义，即 $F=gE_\bullet$、$F'=g'E_\bullet$ 时 $g^{-1}g'\in B\,\delta(F,F')\,B$。若 $F=F_0,F_1,\dots,F_m=F'$ 是一条最短画廊，第 $i$ 步为 $s_i$-相邻（$s_i\in\{s,t\}$），则 $\delta(F,F')=s_1s_2\cdots s_m$，即按行走的先后顺序\emph{从左往右}写。例如 $st$ 表示先换点、后换线。
+  \item \textbf{计数用到的事实}（仅 $k=\F_q$）：每条线上有 $q+1$ 个点，过每个点有 $q+1$ 条线，全平面共 $q^2+q+1$ 条线。证明见下文②。
+\end{enumerate}
+
+\noindent 固定 $F$，下表列出 $F'$ 的 6 种相对位置，以及 $k=\F_q$ 时每种的个数。这 6 行\emph{两两互斥且穷尽}：第 4、5 行不能同时成立，否则两个不同的点 $p,p'$ 同在两条不同的线 $L,L'$ 上，违反关联公理；第 6 行的条件已经蕴含 $p\ne p'$ 且 $L\ne L'$。
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+几何条件 & $\delta(F,F')$ & 长度 & 个数 \\
+\midrule
+$p=p',\ L=L'$ & $1$ & 0 & $1$ \\
+$p\ne p',\ L=L'$ & $s$ & 1 & $q$ \\
+$p=p',\ L\ne L'$ & $t$ & 1 & $q$ \\
+$p\ne p',\ L\ne L',\ p'\in L$ & $st$ & 2 & $q^2$ \\
+$p\ne p',\ L\ne L',\ p\in L'$ & $ts$ & 2 & $q^2$ \\
+$p'\notin L,\ p\notin L'$（一般位置） & $sts=tst$ & 3 & $q^3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent 读这张表要把两件事分开：\textbf{①} 从 $F$ 怎样一步步走到 $F'$，这决定 $\delta$；\textbf{②} 在 $\F_q$ 上每一步有几种选法，这决定个数。先看 6 种情形的样子：{\color{cF}蓝色}为 $F=(p,L)$，{\color{cG}红色}为 $F'=(p',L')$；蓝红交替的线表示两线重合，带红圈的蓝点表示两点重合。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+%---------------- 第一行 ----------------
+% (1) delta = 1
+\begin{scope}
+  \panel{$\delta=1$\\ 长度 0，$1$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \FGline{(-0.5,1.0)}{(4.1,1.0)}
+  \end{scope}
+  \FGpt{(1.8,1.0)}
+  \node[above=4pt] at (1.8,1.0) {{\color{cF}$p$}$=${\color{cG}$p'$}};
+  \node[anchor=north east] at (3.5,0.95) {{\color{cF}$L$}$=${\color{cG}$L'$}};
+\end{scope}
+% (2) delta = s
+\begin{scope}[xshift=4.2cm]
+  \panel{$\delta=s$\\ 长度 1，$q$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \FGline{(-0.5,1.0)}{(4.1,1.0)}
+  \end{scope}
+  \Fpt{(1.0,1.0)} \node[cF,above=3pt] at (1.0,1.0) {$p$};
+  \Gpt{(2.6,1.0)} \node[cG,above=3pt] at (2.6,1.0) {$p'$};
+  \node[anchor=north east] at (3.5,0.95) {{\color{cF}$L$}$=${\color{cG}$L'$}};
+\end{scope}
+% (3) delta = t
+\begin{scope}[xshift=8.4cm]
+  \panel{$\delta=t$\\ 长度 1，$q$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \draw[cF,very thick] (-0.5,1.0) -- (4.1,1.0);
+    \draw[cG,very thick] (1.0,-0.2) -- (3.0,2.8);
+  \end{scope}
+  \FGpt{(1.8,1.0)}
+  \node[above left=3pt] at (1.8,1.0) {{\color{cF}$p$}$=${\color{cG}$p'$}};
+  \node[cF,anchor=south east] at (3.5,1.0) {$L$};
+  \node[cG,right] at (2.75,2.4) {$L'$};
+\end{scope}
+%---------------- 第二行 ----------------
+% (4) delta = st
+\begin{scope}[yshift=-3.6cm]
+  \panel{$\delta=st$（$p'\in L$）\\ 长度 2，$q^2$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \draw[cF,very thick] (-0.5,1.0) -- (4.1,1.0);
+    \draw[cG,very thick] (1.8,-0.2) -- (3.3,2.8);
+  \end{scope}
+  \Fpt{(1.0,1.0)} \node[cF,below=3pt] at (1.0,1.0) {$p$};
+  \Gpt{(2.4,1.0)} \node[cG,below right=2pt] at (2.4,1.0) {$p'$};
+  \node[cF,anchor=south] at (0.5,1.0) {$L$};
+  \node[cG,left] at (3.0,2.4) {$L'$};
+\end{scope}
+% (5) delta = ts
+\begin{scope}[xshift=4.2cm,yshift=-3.6cm]
+  \panel{$\delta=ts$（$p\in L'$）\\ 长度 2，$q^2$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \draw[cF,very thick] (-0.5,1.0) -- (4.1,1.0);
+    \draw[cG,very thick] (0.4,-0.2) -- (2.4,2.8);
+  \end{scope}
+  \Fpt{(1.2,1.0)} \node[cF,below right=2pt] at (1.2,1.0) {$p$};
+  \Gpt{(1.68,1.72)} \node[cG,right=3pt] at (1.68,1.72) {$p'$};
+  \node[cF,anchor=south east] at (3.5,1.0) {$L$};
+  \node[cG,right] at (2.2,2.4) {$L'$};
+\end{scope}
+% (6) delta = sts = tst
+\begin{scope}[xshift=8.4cm,yshift=-3.6cm]
+  \panel{$\delta=sts=tst$\\ 长度 3，$q^3$ 个}
+  \begin{scope} \clip (0,0) rectangle (3.6,2.6);
+    \draw[gray,thick,dashed] (0.11,0.46) -- (3.1,2.8);   % 直线 M=pp'
+    \draw[cF,very thick] (-0.5,1.0) -- (4.1,1.0);
+    \draw[cG,very thick] (3.0,-0.2) -- (1.5,2.8);
+  \end{scope}
+  \draw[gray,fill=white,thick] (2.4,1.0) circle (2.3pt);
+  \node[gray,below right=2pt] at (2.4,1.0) {$x$};
+  \Fpt{(0.8,1.0)} \node[cF,below=3pt] at (0.8,1.0) {$p$};
+  \Gpt{(1.95,1.9)} \node[cG,right=3pt] at (1.95,1.9) {$p'$};
+  \node[cF,anchor=south east] at (3.5,1.0) {$L$};
+  \node[cG,left] at (1.62,2.4) {$L'$};
+  \node[gray,anchor=south west] at (0.1,2.05) {$M$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{① 为什么是 $1,s,t,st,ts,sts$。} 把 $\delta(F,F')$ 理解为：从 $F$ 走到 $F'$，最少要做几次“换点”（$s$）或“换线”（$t$）。每做一次得到的仍是旗，并且与上一个旗相邻；这样一串依次相邻的旗称为\textbf{画廊}（gallery）。
+\begin{itemize}
+  \item $\delta=1$（0 步）：什么都不换。
+  \item $\delta=s$（1 步）：线 $L$ 不动，把 $p$ 换成 $L$ 上的另一点 $p'$。
+  \item $\delta=t$（1 步）：点 $p$ 不动，把 $L$ 换成过 $p$ 的另一条线 $L'$。
+  \item $\delta=st$（2 步）：$(p,L)\xrightarrow{s}(p',L)\xrightarrow{t}(p',L')$。中间的旗是 $(p',L)$，所以 $p'\in L$。
+  \item $\delta=ts$（2 步）：$(p,L)\xrightarrow{t}(p,L')\xrightarrow{s}(p',L')$。中间的旗是 $(p,L')$，所以 $p\in L'$。
+  \item $\delta=sts=tst$（3 步）：若 $p'\notin L$ 且 $p\notin L'$，两步走不到，必须走三步，而且恰有两条三步路线。记 $x=L\cap L'$ 为两线交点，$M=pp'$ 为过 $p,p'$ 的直线：
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=gray,rounded corners=8pt,fill=gray!8,inner sep=4pt,minimum height=0.75cm},
+  galstep/.style={->,thick,shorten >=2pt,shorten <=2pt}]
+  \node[box,draw=cF,fill=cF!8] (F) at (0,0) {$F=(p,L)$};
+  \node[box] (a1) at (3.1,1.0)  {$(x,L)$};
+  \node[box] (a2) at (6.2,1.0)  {$(x,L')$};
+  \node[box] (b1) at (3.1,-1.0) {$(p,M)$};
+  \node[box] (b2) at (6.2,-1.0) {$(p',M)$};
+  \node[box,draw=cG,fill=cG!8] (G) at (9.3,0) {$F'=(p',L')$};
+  \draw[galstep] (F)  -- node[above left]  {$s$} (a1);
+  \draw[galstep] (a1) -- node[above]       {$t$} (a2);
+  \draw[galstep] (a2) -- node[above right] {$s$} (G);
+  \draw[galstep] (F)  -- node[below left]  {$t$} (b1);
+  \draw[galstep] (b1) -- node[below]       {$s$} (b2);
+  \draw[galstep] (b2) -- node[below right] {$t$} (G);
+  \node[gray!60!black,font=\footnotesize] at (4.65,0) {$x=L\cap L'$，\ $M=pp'$};
+\end{tikzpicture}
+\end{center}
+两条路线殊途同归，这就是关系 $sts=tst$，即 $(st)^3=1$ 的几何含义。
+
+\paragraph{② 为什么是 $1,q,q,q^2,q^2,q^3$。} 在 $\mathbb P^2(\F_q)$ 中，每条线上恰有 $q+1$ 个点，过每个点恰有 $q+1$ 条线，全平面共有 $q^2+q+1$ 条线。（$\F_q^2$ 的一维子空间有 $(q^2-1)/(q-1)=q+1$ 个，第二条由对偶得到；$\F_q^3$ 的二维子空间与一维子空间一样多，都是 $(q^3-1)/(q-1)=q^2+q+1$ 个。）固定 $F=(p,L)$，逐行来数：
+\begin{itemize}
+  \item $1$：只有 $F$ 自己，共 $1$ 个。
+  \item $s$：在 $L$ 的 $q+1$ 个点中选 $p'\ne p$，共 $q$ 个。
+  \item $t$：在过 $p$ 的 $q+1$ 条线中选 $L'\ne L$，共 $q$ 个。
+  \item $st$：先在 $L$ 上选 $p'\ne p$（$q$ 种），再过 $p'$ 选 $L'\ne L$（$q$ 种），共 $q^2$ 个。
+  \item $ts$：先过 $p$ 选 $L'\ne L$（$q$ 种），再在 $L'$ 上选 $p'\ne p$（$q$ 种），共 $q^2$ 个。
+  \item $sts$：先选不过 $p$ 的线 $L'$，共 $(q^2+q+1)-(q+1)=q^2$ 条；再在 $L'$ 上选 $p'\ne x$，共 $q$ 种，这时自动有 $p'\notin L$。合计 $q^3$ 个。
+\end{itemize}
+规律是：沿最短画廊每走一步，都是在 $q+1$ 个候选中去掉来时的那一个，恰有 $q$ 种选法，所以相对位置为 $w$ 的旗有 $q^{\ell(w)}$ 个。（背后是建筑的一般事实：类型为既约字的画廊一定最短；固定一个既约字，从 $F$ 出发到每个终点的这种画廊恰有一条。）
+
+\paragraph{放进同一个公寓。}（“公寓”与“建筑公理 (2)”的严格定义见第~\ref{subsec:building} 节；这里先用三角形直观感受六种位置。）在 $L$ 上另取一点 $x\ne p$，再取一点 $y\notin L$，记 $M=py$，$N=xy$，于是 $L=px$。三点三线构成一个三角形，其中“点在线上”的旗恰有 6 个。它们依次相邻，围成一个六边形，这正是 $S_3$ 的 Coxeter 复形。下图中间是这个六边形：实心点表示点，空心点表示线，每条边是一个房间，边上标的是它到 $F$ 的 Weyl 距离；四周画出每个房间对应的旗，颜色约定同上。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+% ---------- 中央六边形（Coxeter 复形 = 公寓） ----------
+\foreach \i in {0,...,5} { \coordinate (H\i) at (60*\i:1.5); }
+\draw[thick] (H1)--(H2)--(H3)--(H4)--(H5)--(H0);
+\draw[cF,line width=2pt] (H0)--(H1);
+\foreach \i in {0,2,4} { \fill (H\i) circle (2.2pt); }
+\foreach \i in {1,3,5} { \draw[fill=white] (H\i) circle (2.2pt); }
+\foreach \ang/\lab in {0/p,60/L,120/x,180/N,240/y,300/M} { \node at (\ang:1.85) {$\lab$}; }
+\foreach \ang/\lab in {30/1,90/s,150/st,210/sts,270/ts,330/t} {
+  \node at (\ang:0.95) {$\lab$};
+  \draw[gray,dotted,thick] (\ang:1.45) -- (\ang:2.2); }
+% ---------- 六个房间对应的旗 ----------
+\begin{scope}[shift={(2.49,1.40)}]
+  \triBase \FGl{L} \FGp{p}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=1$：$F'=(p,L)$};
+\end{scope}
+\begin{scope}[shift={(-0.8,3.3)}]
+  \triBase \FGl{L} \Fp{p} \Gp{x}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=s$：$F'=(x,L)$};
+\end{scope}
+\begin{scope}[shift={(-4.09,1.40)}]
+  \triBase \Fl{L} \Gl{N} \Fp{p} \Gp{x}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=st$：$F'=(x,N)$};
+\end{scope}
+\begin{scope}[shift={(-4.09,-2.40)}]
+  \triBase \Fl{L} \Gl{N} \Fp{p} \Gp{y}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=sts$：$F'=(y,N)$};
+\end{scope}
+\begin{scope}[shift={(-0.8,-4.3)}]
+  \triBase \Fl{L} \Gl{M} \Fp{p} \Gp{y}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=ts$：$F'=(y,M)$};
+\end{scope}
+\begin{scope}[shift={(2.49,-2.40)}]
+  \triBase \Fl{L} \Gl{M} \FGp{p}
+  \node[font=\scriptsize] at (0.8,-0.62) {$\delta=t$：$F'=(p,M)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent 读图要点：
+\begin{itemize}
+  \item 沿六边形走一步，就是换掉旗的一个分量：穿过空心点（线不变）是“换点”$s$，穿过实心点（点不变）是“换线”$t$。
+  \item $\ell(\delta)$ 就是在六边形上从房间 $1$ 走到该房间的最短步数。从 $F$ 出发，逆时针依次是 $1,s,st,sts$，顺时针依次是 $1,t,ts,sts$。
+  \item 对面的房间 $(y,N)$ 就是一般位置（这里 $L'=N$，$x=L\cap N$，$M=py$）。①中的两条三步路线，正是从 $F$ 出发沿两个方向绕到它，合起来恰好是整个六边形。
+  \item 为什么一张图就够：任何 $F'$ 都和 $F$ 同在某个这样的三角形公寓里（这正是后文建筑公理 (2)），而在公寓里，$F'$ 只能是这 6 个房间之一。
+\end{itemize}
+
+\medskip
+\noindent 共 $6=|S_3|$ 种情形。个数之和为 $1+2q+2q^2+q^3=(q^2+q+1)(q+1)$，正是完全旗的总数。当 $q=2$ 时得到 $21$，与例~\ref{ex:fano} 一致。
+
+\noindent\textbf{推广到一般 $n$}（$G=\GL_n(k)$，$W=S_n$）：结论 1–3 都照样成立，具体算法见例~\ref{ex:dimtable}。两个完全旗的相对位置与 $S_n$ 的 $n!$ 个元素一一对应，具体由维数表 $\big(\dim(V_i\cap V'_j)\big)_{i,j}$ 决定；$\ell(\delta)$ 是最短画廊的步数；当 $k=\F_q$ 时相对位置为 $w$ 的旗有 $q^{\ell(w)}$ 个，所以 \[ |G/B|=\sum_{w\in S_n} q^{\ell(w)} . \] 本例的 $n=3$ 是能画在平面上的最小非平凡情形（$n=2$ 时 $W=S_2$ 只有 $1,s$ 两种位置）。
+\end{example}
+
+\begin{example}[$n=4$：用维数表算 $\delta$]\label{ex:dimtable}
+\textbf{要说明什么。}对一般的 $n$，两个完全旗的相对位置 $\delta\in S_n$ 不必画图，可以从维数表直接算出来。本例给出算法，并在 $n=4$ 时完整算一遍。
+
+\noindent\textbf{前提。}$k$ 是任意域，$V=k^n$，$e_1,\dots,e_n$ 是标准基，$E_\bullet$ 是标准旗 $E_i=\langle e_1,\dots,e_i\rangle$。完全旗记作 $V_\bullet=(V_1\subset\cdots\subset V_{n-1})$，并约定 $V_0=0$，$V_n=V$。置换 $w\in S_n$ 对应置换矩阵 $P_w$，乘积 $s_1s_2$ 对应矩阵乘积，即先作用 $s_2$ 再作用 $s_1$；$s_i=(i\ i{+}1)$。$\delta$ 按第~\ref{subsec:relpos} 节定义。
+
+\noindent\textbf{维数表与 $\delta$ 的关系。}对两个完全旗 $V_\bullet,V'_\bullet$，记 $r(i,j)=\dim(V_i\cap V'_j)$，$0\le i,j\le n$。
+\begin{enumerate}
+  \item \textbf{公式}：若 $\delta(V_\bullet,V'_\bullet)=w$，则 \[ r(i,j)=\#\{a\le j:\ w(a)\le i\}. \] 证明：用 $G$ 的作用可设 $V_\bullet=E_\bullet$，于是 $V'_\bullet=b\,P_wE_\bullet$，其中 $b\in B$。$b$ 保持每个 $E_i$，所以 $r(i,j)=\dim(E_i\cap P_wE_j)$，而 $P_wE_j=\langle e_{w(1)},\dots,e_{w(j)}\rangle$，数一数其中落在 $E_i$ 里的基向量即可。
+  \item \textbf{反解}：对每个 $j$，$r(i,j)-r(i,j-1)$ 随 $i$ 增大从 $0$ 跳到 $1$，跳变恰好发生在 $i=w(j)$。等价地，二阶差分 \[ D(i,j)=r(i,j)-r(i-1,j)-r(i,j-1)+r(i-1,j-1) \] 构成的矩阵恰好就是置换矩阵 $P_w$：$D(i,j)=1$ 当且仅当 $i=w(j)$。
+  \item \textbf{长度与画廊}：$\ell(w)$ 等于 $w$ 的逆序数。把 $w$ 写成既约字 $s_{i_1}\cdots s_{i_m}$，就得到从 $V_\bullet$ 到 $V'_\bullet$ 的最短画廊，第 $k$ 步只换掉第 $i_k$ 个子空间 $V_{i_k}$，其余不动（$s_i$-相邻就是“只差 $V_i$”）。$n=3$ 时，$s=s_1$ 换点，$t=s_2$ 换线，正是例~\ref{ex:relpos} 的约定。
+\end{enumerate}
+
+\noindent\textbf{具体计算。}取 $n=4$，$V_\bullet=E_\bullet$，再取 $f_1=e_1+e_2$，$f_2=e_3$，$f_3=e_4$，令 $V'_j=\langle f_1,\dots,f_j\rangle$。用射影空间 $\mathbb P^3(k)$ 的语言，$V'_\bullet$ 是“点 $\subset$ 线 $\subset$ 平面”：点 $\langle e_1+e_2\rangle$ 落在线 $E_2$ 上但不等于 $E_1$。维数表（行为 $i$，列为 $j$）和它的二阶差分如下：
+\[
+r=\begin{array}{c|cccc}
+ & j=1 & 2 & 3 & 4\\ \hline
+i=1 & 0 & 0 & 0 & 1\\
+2 & 1 & 1 & 1 & 2\\
+3 & 1 & 2 & 2 & 3\\
+4 & 1 & 2 & 3 & 4
+\end{array}
+\qquad\Longrightarrow\qquad
+D=\begin{pmatrix} 0&0&0&1\\ 1&0&0&0\\ 0&1&0&0\\ 0&0&1&0 \end{pmatrix}=P_w .
+\]
+例如第 1 列：$V'_1=\langle e_1+e_2\rangle$ 不在 $E_1$ 里，但在 $E_2$ 里，所以 $r(\cdot,1)=(0,1,1,1)$，跳变在 $i=2$，得 $w(1)=2$。同理 $w(2)=3$，$w(3)=4$，$w(4)=1$，即 \[ w=\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix}=s_1s_2s_3 . \] 逆序对是 $(2,1),(3,1),(4,1)$，所以 $\ell(w)=3$。对应的最短画廊每步只换一个子空间（换掉的用方框标出）：
+\[
+\begin{aligned}
+E_\bullet &= (\langle e_1\rangle,\ \langle e_1,e_2\rangle,\ \langle e_1,e_2,e_3\rangle)\\
+&\xrightarrow{\ s_1\ } (\boxed{\langle f_1\rangle},\ \langle e_1,e_2\rangle,\ \langle e_1,e_2,e_3\rangle)\\
+&\xrightarrow{\ s_2\ } (\langle f_1\rangle,\ \boxed{\langle f_1,e_3\rangle},\ \langle e_1,e_2,e_3\rangle)\\
+&\xrightarrow{\ s_3\ } (\langle f_1\rangle,\ \langle f_1,e_3\rangle,\ \boxed{\langle f_1,e_3,e_4\rangle}) = V'_\bullet .
+\end{aligned}
+\]
+每一步得到的仍是旗，与上一步只差一个子空间，三步对应 $s_1,s_2,s_3$，从左往右读出 $\delta=s_1s_2s_3$，与维数表的结果一致。当 $k=\F_q$ 时，与 $E_\bullet$ 处于这种相对位置的旗恰有 $q^{\ell(w)}=q^3$ 个。
+
+\noindent\textbf{两个检验。}
+\begin{itemize}
+  \item \textbf{回到 $n=3$}：维数表中真正有信息的是 $r(1,1)=\dim(p\cap p')$、$r(2,1)=[\,p'\in L\,]$、$r(1,2)=[\,p\in L'\,]$、$r(2,2)=\dim(L\cap L')$。它们正是例~\ref{ex:relpos} 表中“几何条件”一栏所比较的四件事。例如 $w=st$ 时 $w=(2,3,1)$，公式给出 $r(2,1)=1$、$r(1,2)=0$，即 $p'\in L$、$p\notin L'$，与该表一致。
+  \item \textbf{一般位置}：$r(i,j)=\max(0,\,i+j-n)$ 对所有 $i,j$ 成立（各子空间“尽可能横截”），对应最长元 $w_0=(n,n-1,\dots,1)$，长度 $\binom n2$，在 $\F_q$ 上有 $q^{\binom n2}$ 个，它们构成最大的 Bruhat 胞腔。
+\end{itemize}
+\end{example}
+
+\subsection{BN 对：群论版本的抽象}
+\begin{definition}[BN 对 / Tits 系]
+设群 $G$ 有子群 $B,N$，满足：
+\begin{enumerate}
+  \item $G=\langle B,N\rangle$，且 $T:=B\cap N$ 是 $N$ 的正规子群；
+  \item $W:=N/T$ 由一个对合元素（即满足 $s^2=1$ 的元素）集合 $S$ 生成；
+  \item 对任意 $s\in S$ 和 $w\in W$，有 $sBw\subseteq BwB\cup BswB$；
+  \item 对任意 $s\in S$，有 $sBs\ne B$。
+\end{enumerate}
+\end{definition}
+\begin{theorem}[Tits]
+满足上述公理时，$(W,S)$ 是一个 Coxeter 系，并且 $G=\bigsqcup_{w\in W}BwB$。
+\end{theorem}
+对 $\GL_n$：$B$ 是上三角矩阵群，$N$ 是单项式矩阵群，$T$ 是对角矩阵群，$W=S_n$。这条定理说明：\textbf{Weyl 群就是群 $G$ 自带的那个 Coxeter 群}。
+
+\subsection{建筑}\label{subsec:building}
+\begin{definition}[建筑，简化版]\label{def:building}
+一个\textbf{建筑}是一个单纯复形 $\Delta$（由单形按公共面粘合而成的组合对象；这里只需知道它的单形是旗、极大单形是完全旗），连同一族称为\textbf{公寓}的子复形，满足：
+\begin{enumerate}
+  \item 每个公寓都是同一个 Coxeter 系 $(W,S)$ 的 Coxeter 复形；
+  \item 任意两个房间（极大单形）都同时包含在某个公寓中；
+  \item 若两个公寓 $\Sigma,\Sigma'$ 有一个公共房间，则存在同构 $\Sigma\to\Sigma'$，它固定 $\Sigma\cap\Sigma'$ 中的每一点。
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[如何理解公理 (2)]
+\textbf{字面意思。}公寓是 Coxeter 复形，是“平”的：房间对应 $W$ 的元素，画廊对应 $W$ 中的字，距离就是长度 $\ell$，一切都清楚。建筑是许多公寓粘起来的，整体是“弯”的，而且会分叉：一面墙可以被不止两个房间共享（例如 Heawood 图中每个顶点连 3 条边，而公寓里只连 2 条）。公理 (2) 说：\emph{无论挑哪两个房间，总能找到一个平的公寓把它们同时装进去}。这和“任意两点在同一条直线上”是同一个道理，也像地图册里“任意两座城市总能出现在同一页地图上”。
+
+\textbf{作用：让 Weyl 距离有定义。}要比较房间 $C$ 和 $D$：由公理 (2) 取一个同时包含它们的公寓 $\Sigma$；由公理 (1) 把 $\Sigma$ 等同于 Coxeter 复形 $\Sigma(W,S)$，设此时 $C\leftrightarrow w$，$D\leftrightarrow w'$；令 \[ \delta(C,D)=w^{-1}w'\in W . \] 包含 $C,D$ 的公寓一般不唯一（见命题~\ref{prop:axiom2} 后的说明）。公理 (3) 保证换一个公寓不会改变结果。所以两条公理分工明确：\textbf{公理 (2) 管存在}，总有公寓可以用来比较；\textbf{公理 (3) 管一致}，用哪个公寓比较结果都一样。对 $\GL_n(k)$，这样定义的 $\delta$ 就是第~\ref{subsec:relpos} 节用 Bruhat 分解定义的那个。
+
+\textbf{房间与公寓的多对多关系。}一间公寓由固定数量的房间按 Coxeter 复形拼成，但反过来\emph{一个房间可以同时属于多间公寓}——整座建筑正是无数间公寓沿着公共房间粘合而成的。例如在 $\GL_3(\R)$ 中，固定一个房间 $F=(p,L)$，只要在 $L$ 上另取一点 $x\ne p$、在 $L$ 外任取一点 $y$，就得到一间包含 $F$ 的六边形公寓；更换 $x$ 或 $y$ 就换了一间新公寓，但 $F$ 这条边同时躺在这无穷多个六边形里，就像一扇门同时通向多套公寓：
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[gray!75,thick] (0,0.75) -- (0,-0.75) -- (-1.30,-1.50) -- (-2.60,-0.75) -- (-2.60,0.75) -- (-1.30,1.50) -- cycle;
+  \draw[gray!75,thick,dashed] (0,0.75) -- (1.30,1.50) -- (2.60,0.75) -- (2.60,-0.75) -- (1.30,-1.50) -- (0,-0.75);
+  \draw[cF,line width=2.5pt] (0,0.75) -- (0,-0.75);
+  \fill (0,0.75) circle (2.2pt); \draw[fill=white,thick] (0,-0.75) circle (2.2pt);
+  \node at (-1.45,0) {公寓 $\Sigma$};
+  \node at (1.45,0) {公寓 $\Sigma'$};
+  \node[cF,fill=white,inner sep=2pt,font=\footnotesize] at (0,0) {共有房间 $F$};
+\end{tikzpicture}
+\end{center}
+\end{remark}
+
+\begin{example}[$\GL_n(k)$ 的建筑——把前面所有概念串起来]\leavevmode
+\begin{itemize}
+  \item \textbf{顶点}：$k^n$ 的非零真子空间。
+  \item \textbf{单形}：旗。\textbf{房间}：完全旗，它们与 $G/B$ 一一对应。
+  \item \textbf{公寓}：取一个“标架”，即 $n$ 条直线 $\langle e_1\rangle,\dots,\langle e_n\rangle$，其中 $e_1,\dots,e_n$ 是一组基；只用 $e_i$ 的子集张成的子空间构成的那些旗组成一个公寓。其中完全旗恰有 $n!$ 个，对应于 $S_n$。这个公寓同构于 $S_n$ 的 Coxeter 复形。
+  \item 两个房间之间的“距离”就是上面的 Weyl 距离 $\delta\in S_n$。
+\end{itemize}
+取 $n=3$：建筑就是射影平面的\emph{点--线关联图}，房间是“点在线上”的边。一个公寓由三个不共线的点和它们两两连成的三条线组成，恰好是一个六边形，即前面画出的 $S_3$ 的 Coxeter 复形。
+
+\medskip
+\noindent\textbf{$n=3$ 的公寓为什么是六边形。}取 $k=\R$ 和坐标轴标架 $e_1,e_2,e_3$，即 $x,y,z$ 轴。先对一下两套说法：在向量空间 $\R^3$ 里说的“直线、平面”，就是射影平面 $\mathbb P^2(\R)$ 里的“点、线”。
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$\R^3$ 中的子空间 & 向量空间语言 & 射影平面语言 \\
+\midrule
+一维，如 $x$ 轴 $=\langle e_1\rangle$ & 过原点的直线 & 点 \\
+二维，如 $xy$ 平面 $=\langle e_1,e_2\rangle$ & 过原点的平面 & 线 \\
+\bottomrule
+\end{tabular}
+\end{center}
+用这组基的一部分张成的非零真子空间恰有 6 个：3 条坐标轴和 3 个坐标平面，它们就是公寓的 6 个顶点。按“直线 $\subset$ 平面就连一条边”的规则：
+\begin{itemize}
+  \item 每条坐标轴恰在 2 个坐标平面里，例如 $x$ 轴在 $xy$ 平面和 $zx$ 平面里，不在 $yz$ 平面里；
+  \item 每个坐标平面恰含 2 条坐标轴，例如 $xy$ 平面含 $x$ 轴和 $y$ 轴，不含 $z$ 轴。
+\end{itemize}
+所以这个图有 6 个顶点、6 条边，每个顶点的度数都是 2，而且边只连接“直线”与“平面”。度数全为 2 的图是若干个圈的无交并；这里每个圈都在直线与平面之间交替，长度是偶数且至少为 4，而 6 个顶点放不下一个 4-圈加一个 2-圈（没有重边），所以它只能是一个 6-圈：
+\[ x\text{ 轴}\to xy\text{ 平面}\to y\text{ 轴}\to yz\text{ 平面}\to z\text{ 轴}\to zx\text{ 平面}\to x\text{ 轴}. \]
+6 条边就是 6 个完全旗。置换 $\sigma\in S_3$ 对应的旗是 $\big(\langle e_{\sigma(1)}\rangle,\ \langle e_{\sigma(1)},e_{\sigma(2)}\rangle\big)$，即 $\sigma E_\bullet$，它与标准旗 $E_\bullet=(x\text{ 轴},\,xy\text{ 平面})$ 的 Weyl 距离就是 $\sigma$。下图中每条边旁标出 $\sigma$ 的一行记法 $\sigma(1)\sigma(2)\sigma(3)$ 和它写成生成元的既约字（$s=s_1=(1\,2)$，$t=s_2=(2\,3)$）；实心点是一维子空间（射影点），空心点是二维子空间（射影线），与例~\ref{ex:relpos} 的约定相同。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \i/\a in {0/90,1/30,2/-30,3/-90,4/-150,5/150} { \coordinate (Q\i) at (\a:2.0); }
+  \draw[thick,gray!70] (Q1)--(Q2)--(Q3)--(Q4)--(Q5);
+  \draw[cF,line width=2.4pt] (Q0)--(Q1);
+  \draw[cG,line width=1.8pt] (Q1)--(Q2);
+  \draw[cA,line width=1.8pt] (Q5)--(Q0);
+  \foreach \i in {0,2,4} { \fill (Q\i) circle (2.6pt); }
+  \foreach \i in {1,3,5} { \draw[thick,fill=white] (Q\i) circle (2.6pt); }
+  \node[above=3pt]       at (Q0) {$x$ 轴 $\langle e_1\rangle$};
+  \node[right=3pt]       at (Q1) {$xy$ 平面 $\langle e_1,e_2\rangle$};
+  \node[right=3pt]       at (Q2) {$y$ 轴 $\langle e_2\rangle$};
+  \node[below=3pt]       at (Q3) {$yz$ 平面 $\langle e_2,e_3\rangle$};
+  \node[left=3pt]        at (Q4) {$z$ 轴 $\langle e_3\rangle$};
+  \node[left=3pt]        at (Q5) {$zx$ 平面 $\langle e_1,e_3\rangle$};
+  \foreach \a/\perm/\wrd in {60/123/1, 0/213/s, -60/231/st, -120/321/sts, 180/312/ts, 120/132/t} {
+    \node[font=\footnotesize,align=center] at (\a:1.2) {$\perm$\\[-2pt]$\wrd$}; }
+  \node[cF,font=\footnotesize] at (60:2.45) {$E_\bullet$};
+\end{tikzpicture}
+\end{center}
+\noindent 相邻的两个房间（两条相接的边）共享一个顶点，按共享顶点的类型分两种情形：
+\begin{itemize}
+  \item \textbf{在“直线”处相接：共直线、换平面。}例如{\color{cF}$(x\text{ 轴},\,xy\text{ 平面})$}与{\color{cA}$(x\text{ 轴},\,zx\text{ 平面})$}共用 $x$ 轴，只是包含它的平面换了，好比以 $x$ 轴为门轴，把门从一面墙转到另一面墙。在射影语言里这是“点不变、换线”，即 $t$-相邻；对应的置换是 $\sigma\mapsto\sigma t$，这里从 $123$ 到 $132$。
+  \item \textbf{在“平面”处相接：共平面、换直线。}例如{\color{cF}$(x\text{ 轴},\,xy\text{ 平面})$}与{\color{cG}$(y\text{ 轴},\,xy\text{ 平面})$}共用 $xy$ 平面，只是平面里选的直线从 $x$ 轴换成了 $y$ 轴。在射影语言里这是“线不变、换点”，即 $s$-相邻；对应的置换是 $\sigma\mapsto\sigma s$，这里从 $123$ 到 $213$。实现这一步的群元素可以取交换 $e_1,e_2$ 的置换矩阵，它是 $\R^3$ 关于平面 $x=y$ 的\emph{反射}；也可以取 $xy$ 平面内转 $90^\circ$ 的旋转（$e_1\mapsto e_2$，$e_2\mapsto-e_1$）。两者只差一个对角矩阵 $\mathrm{diag}(-1,1,1)\in T$，所以在 $W=N_G(T)/T$ 中是同一个元素 $s$。这正是 $W$ 要模掉 $T$ 的原因：$T$ 只改变基向量的长度和符号，不改变它们张成的子空间。
+\end{itemize}
+注意：“正六边形”只是画法。公寓本身是一个组合对象，只有“6 个顶点、6 条边、围成一圈”这些关联信息；对一般的域 $k$，也谈不上角度和长度。
+
+
+\medskip
+\noindent 下面以 Fano 平面（$k=\F_2$）为例把整个建筑画出来。点编号为 $1$--$7$，每条线用它上面的三个点来命名，例如 $235$；左图中 $456$ 画成内切圆，其余 6 条线画成线段。右图是\textbf{关联图}：实心点表示 7 个点，空心点表示 7 条线，点在线上就连一条边。这张图就是 $\GL_3(\F_2)$ 的建筑，称为 \textbf{Heawood 图}，共 14 个顶点、21 条边。图中\textcolor{cA}{绿色}的是一个公寓：取 $p=2,\ x=3,\ y=1$，则 $L=235,\ M=124,\ N=136$。它就是左图的外三角形，也就是例~\ref{ex:relpos} 中六边形图的那个公寓；\textcolor{cF}{蓝色}边是房间 $F=(p,L)$。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+% ================= (a) Fano 平面 =================
+\begin{scope}[yshift=-0.4cm]
+  \coordinate (A) at (90:1.7);  \coordinate (B) at (210:1.7); \coordinate (C) at (330:1.7);
+  \coordinate (D) at ($(A)!0.5!(B)$); \coordinate (E) at ($(B)!0.5!(C)$);
+  \coordinate (Fm) at ($(C)!0.5!(A)$); \coordinate (G) at (0,0);
+  \draw[thick] (A)--(E) (B)--(Fm) (C)--(D);   % 157, 267, 347
+  \draw[thick] (G) circle (0.85);             % 456
+  \draw[cA,line width=1.8pt] (A)--(B)--(C)--cycle;  % 124, 235, 136：公寓
+  \draw[cF,line width=2.4pt] (B)--(C);              % 房间 F 所在的线 L
+  \foreach \v in {D,E,Fm,G} { \fill (\v) circle (2.2pt); }
+  \foreach \v in {A,B,C} { \fill[cA] (\v) circle (2.6pt); }
+  \fill[cF] (B) circle (2.8pt);
+  \node[above=3pt]       at (A)  {$1$ \textcolor{cA}{$(y)$}};
+  \node[below left=1pt]  at (B)  {$2$ \textcolor{cF}{$(p)$}};
+  \node[below right=1pt] at (C)  {\textcolor{cA}{$(x)$} $3$};
+  \node[above left=1pt]  at (D)  {$4$};
+  \node[below=3pt]       at (E)  {$5$};
+  \node[above right=1pt] at (Fm) {$6$};
+  \node at (60:0.3) {$7$};
+  \node at (0,-2.95) {(a) Fano 平面 $\mathbb P^2(\F_2)$};
+\end{scope}
+% ================= (b) Heawood 图 =================
+\begin{scope}[xshift=6.9cm]
+  \coordinate (hP2) at (154.29:2.5);
+  \coordinate (hL124) at (128.57:2.5);
+  \coordinate (hP1) at (102.86:2.5);
+  \coordinate (hL136) at (77.14:2.5);
+  \coordinate (hP3) at (51.43:2.5);
+  \coordinate (hL235) at (25.71:2.5);
+  \coordinate (hP5) at (0.00:2.5);
+  \coordinate (hL157) at (-25.71:2.5);
+  \coordinate (hP7) at (-51.43:2.5);
+  \coordinate (hL347) at (-77.14:2.5);
+  \coordinate (hP4) at (-102.86:2.5);
+  \coordinate (hL456) at (-128.57:2.5);
+  \coordinate (hP6) at (-154.29:2.5);
+  \coordinate (hL267) at (-180.00:2.5);
+  % 普通的边
+  \draw[gray!70,thick] (hP4)--(hL124);
+  \draw[gray!70,thick] (hP6)--(hL136);
+  \draw[gray!70,thick] (hP1)--(hL157);
+  \draw[gray!70,thick] (hP5)--(hL157);
+  \draw[gray!70,thick] (hP7)--(hL157);
+  \draw[gray!70,thick] (hP5)--(hL235);
+  \draw[gray!70,thick] (hP2)--(hL267);
+  \draw[gray!70,thick] (hP6)--(hL267);
+  \draw[gray!70,thick] (hP7)--(hL267);
+  \draw[gray!70,thick] (hP3)--(hL347);
+  \draw[gray!70,thick] (hP4)--(hL347);
+  \draw[gray!70,thick] (hP7)--(hL347);
+  \draw[gray!70,thick] (hP4)--(hL456);
+  \draw[gray!70,thick] (hP5)--(hL456);
+  \draw[gray!70,thick] (hP6)--(hL456);
+  % 公寓（绿色六边形）与房间 F（蓝色）
+  \draw[cA,line width=1.8pt] (hP1)--(hL124);
+  \draw[cA,line width=1.8pt] (hP2)--(hL124);
+  \draw[cA,line width=1.8pt] (hP1)--(hL136);
+  \draw[cA,line width=1.8pt] (hP3)--(hL136);
+  \draw[cA,line width=1.8pt] (hP3)--(hL235);
+  \draw[cF,line width=2.4pt] (hP2)--(hL235);
+  \filldraw[fill=black,draw=cA,thick] (hP2) circle (2.4pt);
+  \node at (154.29:2.9) {$2$};
+  \filldraw[fill=white,draw=cA,thick] (hL124) circle (2.4pt);
+  \node at (128.57:2.9) {\scriptsize$124$};
+  \filldraw[fill=black,draw=cA,thick] (hP1) circle (2.4pt);
+  \node at (102.86:2.9) {$1$};
+  \filldraw[fill=white,draw=cA,thick] (hL136) circle (2.4pt);
+  \node at (77.14:2.9) {\scriptsize$136$};
+  \filldraw[fill=black,draw=cA,thick] (hP3) circle (2.4pt);
+  \node at (51.43:2.9) {$3$};
+  \filldraw[fill=white,draw=cA,thick] (hL235) circle (2.4pt);
+  \node at (25.71:2.9) {\scriptsize$235$};
+  \filldraw[fill=black,draw=black,thick] (hP5) circle (2.4pt);
+  \node at (0.00:2.9) {$5$};
+  \filldraw[fill=white,draw=black,thick] (hL157) circle (2.4pt);
+  \node at (-25.71:2.9) {\scriptsize$157$};
+  \filldraw[fill=black,draw=black,thick] (hP7) circle (2.4pt);
+  \node at (-51.43:2.9) {$7$};
+  \filldraw[fill=white,draw=black,thick] (hL347) circle (2.4pt);
+  \node at (-77.14:2.9) {\scriptsize$347$};
+  \filldraw[fill=black,draw=black,thick] (hP4) circle (2.4pt);
+  \node at (-102.86:2.9) {$4$};
+  \filldraw[fill=white,draw=black,thick] (hL456) circle (2.4pt);
+  \node at (-128.57:2.9) {\scriptsize$456$};
+  \filldraw[fill=black,draw=black,thick] (hP6) circle (2.4pt);
+  \node at (-154.29:2.9) {$6$};
+  \filldraw[fill=white,draw=black,thick] (hL267) circle (2.4pt);
+  \node at (-180.00:2.9) {\scriptsize$267$};
+  \node at (0,-3.35) {(b) Heawood 图 = $\GL_3(\F_2)$ 的建筑};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent 从右图可以直接读出建筑的几个特征：
+\begin{itemize}
+  \item \textbf{房间}：图中 21 条边对应 21 个完全旗，与例~\ref{ex:fano} 的计数一致。
+  \item \textbf{厚度}：每个顶点的度数都是 $3=q+1$。在公寓（六边形）里每个顶点只连 2 条边，所以公寓是“薄”的；在建筑里多于 2 条，所以建筑是“厚”的。
+  \item \textbf{没有 4-圈}：如果有，就会有两个点同时在两条不同的线上，这与“两点决定一条线”矛盾。所以最短圈长为 $6=2m_{st}$，任意两顶点的距离都不超过 $3$，而 $3$ 正是 $S_3$ 中最长元的长度。
+  \item \textbf{公寓}：每个 6-圈都由三个不共线的点和它们的连线构成，所以公寓恰好有 $\binom73-7=28$ 个。任取两条边，总有一个 6-圈同时经过它们，这正是建筑公理 (2)。
+\end{itemize}
+
+\medskip
+\noindent\textbf{二分图与建筑的维数。}在 $n=3$ 时，点（一维子空间）只和线（二维子空间）连边，同类顶点之间没有边，所以这个关联图是一张\textbf{二分图}。建筑作为单纯复形，其\textbf{维数}等于其中极大单形（房间）的维数：$\GL_n(k)$ 的完全旗有 $n-1$ 个非零真子空间（即 $n-1$ 个顶点），对应一个 $(n-2)$ 维单形，因此 $\GL_n(k)$ 的球面建筑是 \textbf{$(n-2)$ 维}的——$n=2$ 时为 $0$ 维（离散点集），$n=3$ 时为 $1$ 维（上述二分图），$n=4$ 时为 $2$ 维（24 个三角形拼成的球面的粘合体）。
+\end{example}
+
+\begin{proposition}[$\GL_n(k)$ 中的公理 (2)]\label{prop:axiom2}
+设 $k$ 是任意域，$V=k^n$。对任意两个完全旗 $V_\bullet,V'_\bullet$，存在 $V$ 的一组基 $v_1,\dots,v_n$，使得每个 $V_i$ 和每个 $V'_j$ 都由这组基的一部分张成。换句话说，标架 $\langle v_1\rangle,\dots,\langle v_n\rangle$ 对应的公寓同时包含 $V_\bullet$ 和 $V'_\bullet$。
+\end{proposition}
+\begin{proof}[证明]
+设 $V_\bullet=gE_\bullet$，$V'_\bullet=g'E_\bullet$，其中 $g,g'\in G=\GL_n(k)$。由 Bruhat 分解，存在 $w\in S_n$ 和 $b,b'\in B$，使 $g^{-1}g'=b\,P_w\,b'$。因为 $B$ 固定标准旗 $E_\bullet$，所以 \[ V_\bullet=gE_\bullet=(gb)E_\bullet,\qquad V'_\bullet=g\,b\,P_w\,b'E_\bullet=(gb)\,P_wE_\bullet . \] 令 $v_a=(gb)e_a$，$a=1,\dots,n$，这是 $V$ 的一组基。由 $E_i=\langle e_1,\dots,e_i\rangle$ 和 $P_wE_j=\langle e_{w(1)},\dots,e_{w(j)}\rangle$ 得 \[ V_i=\langle v_1,\dots,v_i\rangle,\qquad V'_j=\langle v_{w(1)},\dots,v_{w(j)}\rangle . \] 它们都由 $v_a$ 的子集张成。
+\end{proof}
+
+\begin{proof}[线性代数直接构造法（对维数 $n$ 归纳）]
+不依赖 Bruhat 分解，也可以直接构造这组基。当 $n=1$ 时显然；设对 $n-1$ 维空间成立。取 $V_1$ 在 $V'_\bullet$ 中首次出现的最小下标 $m$（即 $V_1\subseteq V'_m$ 但 $V_1\not\subseteq V'_{m-1}$），任取非零向量 $v_1\in V_1$，则 $V'_m = V'_{m-1}\oplus\langle v_1\rangle$。把两个旗投影到 $n-1$ 维商空间 $\overline{V}=V/V_1$：$\overline{V}_\bullet$ 去掉 $\overline{V}_1=0$ 后仍是完全旗；$\overline{V}'_\bullet$ 中仅有 $\overline{V}'_m=\overline{V}'_{m-1}$ 重合，去掉重复项后也是 $\overline{V}$ 中的完全旗。由归纳假设，$\overline{V}$ 中有一组基 $\bar{v}_2,\dots,\bar{v}_n$ 同时生成 $\overline{V}_\bullet$ 和 $\overline{V}'_\bullet$。对每个 $\bar{v}_a$，设它在 $\overline{V}'_\bullet$ 中首次出现的层为 $\overline{V}'_{j_a}$（$j_a\ne m$）：若 $j_a<m$，因 $V'_{j_a}\cap V_1=0$，在 $V'_{j_a}$ 中取唯一原像 $v_a$；若 $j_a>m$，因 $V_1\subset V'_{j_a}$，任取原像 $v_a$ 均落在 $V'_{j_a}$ 中。这样得到的 $v_1,\dots,v_n$ 即同时生成 $V_\bullet$ 与 $V'_\bullet$ 的共同基底。
+\end{proof}
+
+\noindent 几点说明：
+\begin{itemize}
+  \item \textbf{公理 (2) 就是 Bruhat 分解的几何说法。}证明只用了 $G=\bigcup_w BwB$；反过来，由公理 (2) 也能推出每个 $g$ 落在某个 $BwB$ 中。所以“任意两个房间共处一个公寓”与“$G=\bigcup_w BwB$”说的是同一件事。
+  \item \textbf{在公寓里读出 $\delta$。}在上面的基下，$V_\bullet$ 对应公寓中的房间 $1$，$V'_\bullet$ 对应房间 $w$，于是 $\delta(V_\bullet,V'_\bullet)=1^{-1}w=w$，与 $g^{-1}g'\in BwB$ 一致。这正是定义~\ref{def:building} 后面那条注中的定义。
+  \item \textbf{公寓一般不唯一。}基 $v_a$ 依赖于 $b$ 的选取，不同的选取可能给出不同的标架。例如 $n=3$、$F'=F$ 时，任何包含 $F=(p,L)$ 的三角形都行：在 $L$ 上任取 $x\ne p$，在 $L$ 外任取 $y$，都得到一个公寓。
+  \item \textbf{$n=3$ 时的直观说法}：任给两个旗 $(p,L)$、$(p',L')$，总能找到一个三角形，使两者都是它的“顶点在边上”。一般位置时取三点 $p,\ p',\ x=L\cap L'$，因为 $p'\notin L$，这三点不共线；例~\ref{ex:relpos} 六边形图中 $F$ 与对面房间 $(y,N)$ 就是这种情形。在 Heawood 图上，这就是“任意两条边都在某个 6-圈上”。
+\end{itemize}
+
+\begin{remark}[一般情形：用 BN 对构造公寓]
+对一般具有 BN 对 $(G,B,N,S)$ 的群，构造公寓都有统一的群论算法：以房间集合 $G/B$ 为背景，先用 Weyl 群 $W=N/T$ 作用在基准房间 $B$ 上，切出标准公寓 $\Sigma_0=\{wB \mid w\in W\}$；由于 $G$ 传递地作用在所有公寓上，建筑里的任意一间公寓都由标准公寓左平移得到，即 $\Sigma = g\cdot\Sigma_0 = \{gwB \mid w\in W\}$（$g\in G$）。在 $\GL_n(k)$ 中，这恰好等价于选取一组标架 $\langle v_1\rangle,\dots,\langle v_n\rangle$（即取一个共轭极大环面 $gTg^{-1}$），把这 $n$ 条直线张出的全部旗收集在一起。
+\end{remark}
+
+\begin{remark}[$W$ 怎样作用在公寓上；实数情形]
+\begin{itemize}
+  \item 取 $n=3$ 和标架 $\langle e_1\rangle,\langle e_2\rangle,\langle e_3\rangle$。六边形公寓的顶点依次是 $\langle e_1\rangle,\ \langle e_1,e_2\rangle,\ \langle e_2\rangle,\ \langle e_2,e_3\rangle,\ \langle e_3\rangle,\ \langle e_1,e_3\rangle$。$W=S_3$ 用置换矩阵置换 $e_i$，从而作用在公寓上：对换 $(1\,2)$ 固定相对的两个顶点 $\langle e_3\rangle$ 与 $\langle e_1,e_2\rangle$，是一个反射；3-循环 $(1\,2\,3)$ 把每个顶点往前推两格，是转角 $120^\circ$ 的旋转。$W$ 在公寓的 6 个房间上单传递，并且保持顶点的型：点仍是点，线仍是线。
+  \item 正六边形共有 12 个对称，$W$ 只给出其中 6 个。另外 6 个（转角 $60^\circ$ 的旋转和过对边中点的反射）把点和线互换，它们来自对偶（附录~\ref{sec:projplane} 的对偶原理），不来自 $G$ 的作用。
+  \item 公寓对应的是\emph{标架}，即 $n$ 条直线组成的无序集合，而不是基：把基向量重新排序或各乘一个非零数，得到的是同一个公寓。
+  \item $k=\R$ 时，建筑有无穷多个房间和公寓，每面墙被无穷多个房间共享（一条线上的点、过一点的线都构成一个 $\mathbb{RP}^1$）。把 $\GL_n$ 换成 $\SL_n$，建筑不变：$\SL_n(k)$ 在完全旗上也是传递的，Weyl 群仍是 $S_n$。
+\end{itemize}
+\end{remark}
+
+\begin{example}[仿射情形一瞥]
+$\SL_2(\Q_p)$ 的 Bruhat--Tits 建筑是一棵每个顶点度数都为 $p+1$ 的树。它的公寓是树中双向无限的测地线，也就是无限二面体群 $\widetilde A_1$ 的 Coxeter 复形：一条被整点切分的直线。类似地，$\SL_3(\Q_p)$ 的公寓是 $\widetilde A_2$ 型的正三角形密铺平面。
+\end{example}
+
+%=====================================================
+\section{总结}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{2.4cm}p{5.4cm}p{6.0cm}}
+\toprule
+概念 & 本质 & 在建筑中的角色 \\
+\midrule
+旗 & 子空间的递增链；完全旗 $\leftrightarrow G/B$ & 单形；完全旗就是房间 \\
+Coxeter 群 & 由反射生成，由 $s^2=1$ 与 $(st)^{m_{st}}=1$ 定义 & 公寓的形状（Coxeter 复形） \\
+Weyl 群 & $N_G(T)/T$，即根系反射群，是晶体型有限 Coxeter 群 & 群 $G$ 自带的 Coxeter 群；房间之间的相对位置 $\delta$ \\
+Bruhat 分解 / BN 对 & $G=\bigsqcup BwB$ & 把群 $G$ 变成建筑的桥梁 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 逻辑链条： \[ \underbrace{\text{群 }G}_{\GL_n(k)} \xrightarrow{\ \text{稳定子 }B\ } \underbrace{\text{旗}}_{\text{房间}} \xrightarrow{\ \text{Bruhat}\ } \underbrace{W=N/T}_{\text{Weyl 群}} \xrightarrow{\ \text{Tits}\ } \underbrace{(W,S)}_{\text{Coxeter 系}} \xrightarrow{\ \ } \underbrace{\text{公寓}}_{\text{Coxeter 复形}} \xrightarrow{\ \text{粘合}\ } \text{建筑}. \]
+
+\section*{延伸阅读}
+\begin{itemize}
+  \item J.~E.~Humphreys, \emph{Reflection Groups and Coxeter Groups}，讲 Coxeter 群与 Weyl 群。
+  \item K.~S.~Brown, \emph{Buildings}，入门友好，大量用到 $\GL_n$ 的例子。
+  \item P.~Abramenko, K.~S.~Brown, \emph{Buildings: Theory and Applications}，系统的参考书。
+\end{itemize}
+
+%=====================================================
+\appendix
+\section{射影平面}\label{sec:projplane}
+正文从例~\ref{ex:fano} 起一直在用射影平面 $\mathbb P^2(k)$：完全旗就是“点在线上”。本附录给出严格定义，再解释它的来历、直觉和好处。
+
+\subsection{严格定义}
+\begin{definition}[域上的射影平面]\label{def:P2}
+设 $k$ 是任意域，$V=k^3$。\textbf{射影平面} $\mathbb P^2(k)$ 由以下数据组成：
+\begin{itemize}
+  \item \textbf{点}：$V$ 的一维子空间；
+  \item \textbf{线}：$V$ 的二维子空间；
+  \item \textbf{关联}：点 $p$ 在线 $L$ 上（记作 $p\in L$）指 $p\subset L$。
+\end{itemize}
+等价地，点集是 $(k^3\setminus\{0\})/\!\sim$，其中 $v\sim\lambda v$（$\lambda\in k^\times$）。非零向量 $(x,y,z)$ 所在的点记作 $[x:y:z]$，称为\textbf{齐次坐标}：齐次坐标只在相差一个非零倍数的意义下确定，例如 $[1:2:3]=[2:4:6]$。每个二维子空间都是某个非零线性型的核 $\{ax+by+cz=0\}$，线性型同样只在相差非零倍数的意义下确定，所以线也可以用齐次坐标 $[a:b:c]$ 记录。
+\end{definition}
+
+\begin{proposition}[关联性质]\label{prop:P2axioms}
+$\mathbb P^2(k)$ 满足：
+\begin{enumerate}
+  \item[(P1)] 任意两个不同的点恰在一条线上；
+  \item[(P2)] 任意两条不同的线恰交于一点；
+  \item[(P3)] 存在四个点，其中任意三点不共线。
+\end{enumerate}
+\end{proposition}
+\begin{proof}[证明]
+(P1) 两个不同的一维子空间 $p,p'$ 张成的 $p+p'$ 是二维的，而且是包含两者的唯一二维子空间。(P2) 两个不同的二维子空间 $L,L'$ 满足 $L+L'=V$，由维数公式 $\dim(L\cap L')=2+2-3=1$。(P3) 取 $[1:0:0],[0:1:0],[0:0:1],[1:1:1]$，其中任意三个向量线性无关。
+\end{proof}
+\noindent 具体计算可以用叉积：过点 $[v],[w]$ 的线的系数是 $v\times w$，两条线 $[a],[a']$ 的交点是 $a\times a'$。这是因为 $v\times w$ 与 $v,w$ 都“正交”，即满足 $(v\times w)\cdot v=(v\times w)\cdot w=0$；这个恒等式对任意域都成立。
+
+\begin{definition}[抽象射影平面]
+一个\textbf{射影平面}是三元组 $(\mathcal P,\mathcal L,I)$，其中 $\mathcal P$ 称为点集，$\mathcal L$ 称为线集，$I\subseteq\mathcal P\times\mathcal L$ 称为关联关系，并满足 (P1)–(P3)。
+\end{definition}
+\noindent 几点说明：
+\begin{itemize}
+  \item 把定义~\ref{def:P2} 中的域换成除环 $D$，同样得到射影平面 $\mathbb P^2(D)$。一个射影平面同构于某个 $\mathbb P^2(D)$，当且仅当其中 Desargues 定理成立。确实存在不满足 Desargues 定理的射影平面，例如 9 阶射影平面恰有 4 个，其中只有一个是 $\mathbb P^2(\F_9)$。
+  \item 若射影平面有限，则存在整数 $n\ge2$，使每条线上恰有 $n+1$ 个点、过每点恰有 $n+1$ 条线，点和线都恰有 $n^2+n+1$ 个；$n$ 称为它的\textbf{阶}。$\mathbb P^2(\F_q)$ 的阶是 $q$：点数为 $(q^3-1)/(q-1)=q^2+q+1$。对每个素数幂 $q$ 都有 $q$ 阶射影平面；已知 6 阶和 10 阶射影平面不存在，12 阶是否存在至今未知。
+  \item 最小的射影平面是 $\mathbb P^2(\F_2)$，即 Fano 平面：7 个点，7 条线，每线 3 点（例~\ref{ex:fano}）。
+\end{itemize}
+
+\subsection{来龙去脉：从透视画到无穷远直线}
+文艺复兴时期的画家发现，要把三维景物画在画布上，现实中平行的直线在画面里往往不再平行，而是交于地平线上的一个\textbf{灭点}；不同方向的平行线族交于地平线上不同的灭点（图~\ref{fig:perspective}）。地平线本身并不对应地面上的任何点，它是“无穷远处”在画面上的像。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \fill[gray!6] (-3.4,0) rectangle (3.4,2);
+  \draw[thick,gray] (-3.4,2) -- (3.4,2) node[right,black] {地平线};
+  \coordinate (V) at (0,2); \coordinate (W) at (-2.6,2);
+  % 铁轨（一族平行线）
+  \draw[cF,very thick] (-1.2,0) -- (V); \draw[cF,very thick] (1.2,0) -- (V);
+  \foreach \y in {0.15,0.55,0.9,1.2,1.43,1.6,1.73,1.82} { \draw[cF!60] ({-1.2*(1-\y/2)},\y) -- ({1.2*(1-\y/2)},\y); }
+  % 另一族平行线
+  \draw[cG,very thick] (-3.1,0) -- (W); \draw[cG,very thick] (-1.9,0) -- (W);
+  \fill (V) circle (2pt) node[above] {灭点 $V$};
+  \fill (W) circle (2pt) node[above] {灭点 $W$};
+\end{tikzpicture}
+\caption{透视：{\color{cF}铁轨}是一族平行线，交于灭点 $V$；{\color{cG}另一族}平行线交于另一个灭点 $W$。所有灭点都在地平线上。}\label{fig:perspective}
+\end{figure}
+
+数学家把这个现象正式化：Desargues（1639）和 Poncelet（1822）在平面上添加“无穷远点”，让平行线也相交，由此研究图形在投影下不变的性质，形成了射影几何。Möbius（1827）和 Plücker（约 1830）引入齐次坐标，把射影几何变成代数，这正是定义~\ref{def:P2} 的写法。Fano（1892）研究了只有有限个点的射影几何，7 点的 Fano 平面就以他命名。
+
+\subsection{直觉}
+\paragraph{直觉一：眼睛看屏幕。}把眼睛放在原点 $O$，在 $z=1$ 处放一块屏幕（图~\ref{fig:eye}）。每条过 $O$ 的视线，也就是一个一维子空间，就是 $\mathbb P^2$ 的一个点。若视线 $[x:y:z]$ 满足 $z\ne0$，它与屏幕交于一点 $(x/z,\,y/z)$，所以 $[x:y:1]$ 对应屏幕上的普通点 $(x,y)$。落在平面 $z=0$ 里的视线与屏幕平行，永远碰不到屏幕，它们就是\textbf{无穷远点} $[x:y:0]$。$\mathbb P^2$ 的一条线是过 $O$ 的一个平面：它与屏幕交出一条普通直线，再加上它在 $z=0$ 里的那一条视线，即一个无穷远点。平面 $z=0$ 本身也是一条线，称为\textbf{无穷远直线}。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0.55cm,0.33cm)},z={(0cm,1cm)},font=\small]
+  % 平面 z=0
+  \draw[cA!70,dashed] (-2,-1.6,0)--(2,-1.6,0)--(2,1.6,0)--(-2,1.6,0)--cycle;
+  % 屏幕 z=1
+  \fill[cF!8] (-2,-1.6,1.4)--(2,-1.6,1.4)--(2,1.6,1.4)--(-2,1.6,1.4)--cycle;
+  \draw[cF!70] (-2,-1.6,1.4)--(2,-1.6,1.4)--(2,1.6,1.4)--(-2,1.6,1.4)--cycle;
+  \node[cF,right] at (2,1.6,1.4) {屏幕 $z=1$};
+  \node[cA,right] at (2,1.6,0) {平面 $z=0$：无穷远直线};
+  % 两条普通视线
+  \draw[thick] (-0.3,-0.15,-0.42) -- (1.4,0.7,1.96);
+  \fill[cG] (1,0.5,1.4) circle (2pt) node[cG,above left] {$[x:y:1]$};
+  \draw[thick] (0.3,0.2,-0.42) -- (-1.44,-0.96,1.68);
+  \fill[cG] (-1.2,-0.8,1.4) circle (2pt);
+  % 平行于屏幕的视线
+  \draw[cA,very thick] (-1.9,1.2,0) -- (1.9,-1.2,0);
+  \node[cA,below] at (1.9,-1.2,0) {视线 $[x:y:0]$：无穷远点};
+  \fill (0,0,0) circle (2pt) node[below left] {$O$（眼睛）};
+\end{tikzpicture}
+\caption{射影平面的点 = 过 $O$ 的视线。碰到屏幕的视线是普通点，与屏幕平行的视线是无穷远点。为看得清楚，屏幕画得比实际高一些。}\label{fig:eye}
+\end{figure}
+
+\paragraph{直觉二：仿射平面加一条无穷远直线。}由直觉一，\[ \mathbb P^2(k)=\underbrace{\{[x:y:1]\}}_{\cong\,k^2}\ \sqcup\ \underbrace{\{[x:y:0]\}}_{\text{无穷远直线 }\cong\,\mathbb P^1(k)} . \] 普通直线 $ax+by+c=0$ 齐次化为 $ax+by+cz=0$，它与无穷远直线 $z=0$ 交于 $[b:-a:0]$，这正是这条直线的方向。所以\emph{平行线有相同的方向，交于同一个无穷远点}；不同方向的平行线族交于不同的无穷远点，所有这些点合起来就是无穷远直线，这就是图~\ref{fig:perspective} 中的地平线。例如平行线 $y=0$ 与 $y=1$ 齐次化为 $[0:1:0]$ 和 $[0:1:-1]$，交点是 $(0,1,0)\times(0,1,-1)=(-1,0,0)$，即 $[1:0:0]$：水平方向的无穷远点。在 $\F_q$ 上，这给出点数的另一种算法：$q^2$ 个普通点加上 $q+1$ 个无穷远点，共 $q^2+q+1$ 个。
+
+\paragraph{直觉三：实射影平面的形状。}$k=\R$ 时，每条过原点的直线与单位球面交于一对对径点，所以 $\mathbb{RP}^2$ 就是把球面上每对对径点粘成一点得到的曲面。它是闭曲面，但不可定向：从中挖掉一个圆盘，剩下的是 Möbius 带。
+
+\subsection{好处}
+\begin{enumerate}
+  \item \textbf{没有例外。}仿射平面里两条直线“通常”交于一点，但平行线例外；射影平面里任意两条不同的线恰交于一点。更一般地有 \textbf{Bézout 定理}：在代数闭域上，两条没有公共分支的射影平面曲线，次数分别为 $m,n$，按重数计恰交于 $mn$ 个点。在仿射平面里这条定理不成立，例如两条平行线的交点个数是 $0$ 而不是 $1$。
+  \item \textbf{对偶原理。}(P1) 与 (P2) 互为对偶：把“点”和“线”互换、“在……上”和“经过”互换，一条变成另一条；(P3) 的对偶也能由 (P1)–(P3) 推出。所以射影平面中每个定理都自动附送一个对偶定理。代数上，点 $[x:y:z]$ 与线 $[a:b:c]$ 地位完全对称，关联条件 $ax+by+cz=0$ 对两者也是对称的。在建筑里，对偶就是交换 $s$（换点）与 $t$（换线），即 Coxeter 图 $A_2$ 的对称；这就是例~\ref{ex:relpos} 表中 $s$ 与 $t$、$st$ 与 $ts$ 的个数分别相同的原因。
+  \item \textbf{圆锥曲线统一。}在实射影平面里，椭圆、抛物线、双曲线是同一条曲线 $x^2+y^2=z^2$，区别只在于选哪条线作为无穷远直线：与无穷远直线交 0 点的是椭圆，相切的是抛物线，交 2 点的是双曲线（图~\ref{fig:conic}）。
+  \item \textbf{对称群整齐。}$\GL_3(k)$ 作用在子空间上，从而作用在 $\mathbb P^2(k)$ 上，标量矩阵作用平凡，所以真正起作用的是 $\mathrm{PGL}_3(k)=\GL_3(k)/k^\times$。\textbf{射影几何基本定理}的一个版本说：$\mathrm{PGL}_3(k)$ 在“任意三点不共线的有序四点组”上的作用是单传递的。所以可以随时把这样的四点移到 $[1:0:0],[0:1:0],[0:0:1],[1:1:1]$ 来计算。它在完全旗上也是传递的，这正是第~\ref{subsec:relpos} 节之前 $\{\text{完全旗}\}\leftrightarrow G/B$ 的来源。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+  \draw[gray!50,->] (-1.6,0)--(1.6,0); \draw[gray!50,->] (0,-1.5)--(0,1.8);
+  \draw[cF,very thick] (0,0) circle (1);
+  \node[anchor=north,align=center,text width=4.3cm] at (0,-1.65) {(a) 取 $z=0$ 为无穷远直线\\ 令 $z=1$：$x^2+y^2=1$\\ 交无穷远直线 0 点：\textbf{椭圆}};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+  \draw[gray!50,->] (-1.6,0)--(1.6,0); \draw[gray!50,->] (0,-1.5)--(0,1.8);
+  \draw[cF,very thick,domain=-1.3:1.3,samples=60] plot (\x,{(\x)^2});
+  \node[anchor=north,align=center,text width=4.3cm] at (0,-1.65) {(b) 记 $u=z-y$，$v=z+y$，曲线为 $x^2=uv$\\ 取 $u=0$ 为无穷远直线，令 $u=1$：$v=x^2$\\ 与无穷远直线相切于 1 点：\textbf{抛物线}};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+  \draw[gray!50,->] (-1.6,0)--(1.6,0); \draw[gray!50,->] (0,-1.5)--(0,1.8);
+  \draw[gray,dashed] (-1.45,-1.45)--(1.45,1.45); \draw[gray,dashed] (-1.45,1.45)--(1.45,-1.45);
+  \draw[cF,very thick,domain=-1.15:1.15,samples=60] plot (\x,{sqrt(1+(\x)^2)});
+  \draw[cF,very thick,domain=-1.15:1.15,samples=60] plot (\x,{-sqrt(1+(\x)^2)});
+  \node[anchor=north,align=center,text width=4.3cm] at (0,-1.65) {(c) 取 $y=0$ 为无穷远直线\\ 令 $y=1$：$z^2-x^2=1$\\ 交无穷远直线 2 点：\textbf{双曲线}};
+\end{scope}
+\end{tikzpicture}
+\caption{同一条射影曲线 $x^2+y^2=z^2$ 在三种仿射图中的样子。(c) 中两条虚线是渐近线，方向 $z=\pm x$ 正是曲线的两个无穷远点 $[1:0:\pm1]$。}\label{fig:conic}
+\end{figure}
+
+\subsection{例子：Fano 平面里“弯曲”的那条线}
+\begin{example}[完全四点形的对角点]\label{ex:fanoquad}
+\textbf{前提}：$k$ 是任意域。射影平面中任意三点不共线的四个点 $a,b,c,d$ 称为\textbf{完全四点形}，它们两两连成 6 条线。这 6 条线配成 3 对“对边”：$ab$ 与 $cd$、$ac$ 与 $bd$、$ad$ 与 $bc$；每对对边的交点称为\textbf{对角点}。
+
+\textbf{结论}：三个对角点共线，当且仅当 $\operatorname{char}k=2$。
+
+\textbf{证明}：由基本定理，可设四点为 $e_1,e_2,e_3,e_1+e_2+e_3$。线 $e_1e_2$ 是 $z=0$，线 $e_3(e_1+e_2+e_3)$ 是 $x=y$，交点为 $[1:1:0]$；同理另两个对角点是 $[1:0:1]$ 和 $[0:1:1]$。三点共线当且仅当 \[ \det\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}=-2=0 , \] 即 $\operatorname{char}k=2$。
+
+\textbf{在 Fano 平面中}（图~\ref{fig:fanoquad}，编号与 Heawood 图那一例相同）：取四点形 $1,2,3,7$，它的 6 条线恰好是图中 6 条直线段 $124,136,235,157,267,347$。对角点是 $124\cap347=4$、$136\cap267=6$、$235\cap157=5$，它们共线，构成第 7 条线 $456$。在实平面里三个对角点永远不共线，所以这条线没法画成直线，只好画成圆。“Fano 平面里有一条弯的线”并不是画法上的随意，而是 $\F_2$ 中 $2=0$ 的几何体现。
+\end{example}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \coordinate (A) at (90:1.9);  \coordinate (B) at (210:1.9); \coordinate (C) at (330:1.9);
+  \coordinate (D) at ($(A)!0.5!(B)$); \coordinate (E) at ($(B)!0.5!(C)$);
+  \coordinate (Fm) at ($(C)!0.5!(A)$); \coordinate (G) at (0,0);
+  \draw[cF,thick] (A)--(B)--(C)--cycle (A)--(E) (B)--(Fm) (C)--(D);
+  \draw[cG,very thick] (G) circle (0.95);
+  \foreach \v in {A,B,C,G} { \fill[cF] (\v) circle (2.6pt); }
+  \foreach \v in {D,E,Fm} { \fill[cG] (\v) circle (2.6pt); }
+  \node[above=3pt] at (A) {$1$};
+  \node[below left=1pt] at (B) {$2$};
+  \node[below right=1pt] at (C) {$3$};
+  \node at (60:0.32) {$7$};
+  \node[cG,above left=1pt] at (D) {$4$};
+  \node[cG,below=3pt] at (E) {$5$};
+  \node[cG,above right=1pt] at (Fm) {$6$};
+\end{tikzpicture}
+\caption{Fano 平面 = {\color{cF}完全四点形 $1,2,3,7$ 及其 6 条线} + {\color{cG}3 个对角点 $4,5,6$ 及它们所在的线}。}\label{fig:fanoquad}
+\end{figure}
+
+\noindent\textbf{小结：射影平面的特点。}
+\begin{itemize}
+  \item 点和线地位对称：两点定一线，两线交一点，没有例外。
+  \item 平行线交于无穷远点，所有无穷远点组成一条普通的线；“无穷远”不再特殊，任何一条线都可以选作无穷远直线。
+  \item 有限域上有有限射影平面，点数 $q^2+q+1$；它的旗、公寓、计数正是正文中 $\GL_3(\F_q)$ 建筑的全部内容。
+  \item 域的性质会反映为几何性质，例如 $\operatorname{char}k=2$ 等价于对角点共线。
+\end{itemize}
+
+
+\end{document}
